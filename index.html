@@ -1,0 +1,4579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>抖音 GPT 创作墙</title>
+  <style>
+    /* =========================================================
+       视觉设计 Token：沿用暖炭黑底、暖白正文、暖金色主行动色
+       ========================================================= */
+    :root {
+      --bg-canvas: #111110;
+      --bg-surface: #191816;
+      --bg-surface-hover: #21201D;
+      --bg-inset: #131211;
+      --bg-card-alt: #1C1A17;
+
+      --border-subtle: rgba(244, 238, 228, 0.08);
+      --border-medium: rgba(244, 238, 228, 0.16);
+      --border-strong: rgba(244, 238, 228, 0.28);
+      --line-flow: rgba(242, 236, 226, 0.22);
+
+      --text-main: #F2EFE9;
+      --text-sub: #A8A298;
+      --text-muted: #868077;
+
+      --accent: #E2AE6E;
+      --accent-hover: #EBC088;
+      --accent-ink: #17130E;
+      --accent-soft: rgba(226, 174, 110, 0.11);
+      --accent-border: rgba(226, 174, 110, 0.42);
+
+      --sage: #87B99B;
+      --sage-soft: rgba(135, 185, 155, 0.12);
+      --sage-border: rgba(135, 185, 155, 0.34);
+
+      --danger: #E07B7B;
+      --danger-soft: rgba(224, 123, 123, 0.12);
+      --danger-border: rgba(224, 123, 123, 0.38);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+
+      --fs-lg: 18px;
+      --fs-base: 14.5px;
+      --fs-sm: 13px;
+      --fs-xs: 12px;
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.34);
+      --shadow-float: 0 18px 42px rgba(0, 0, 0, 0.48);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(ellipse 80% 420px at 50% -120px, rgba(226, 174, 110, 0.065), transparent 72%);
+      background-repeat: no-repeat;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: var(--fs-base);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================
+       存储异常警告条
+       ========================================================= */
+    .storage-alert {
+      display: none;
+      background: var(--danger-soft);
+      border-bottom: 1px solid var(--danger-border);
+      color: #F7C7C7;
+      font-size: var(--fs-sm);
+      padding: 10px 20px;
+      text-align: center;
+    }
+
+    .storage-alert.show {
+      display: block;
+    }
+
+    /* =========================================================
+       顶部导航栏
+       ========================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 24px;
+      background: rgba(17, 17, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .local-note {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .save-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .local-note.is-error {
+      color: #F7C7C7;
+    }
+
+    .local-note.is-error .save-dot {
+      background: var(--danger);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-sub);
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      transition: color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--text-main);
+      background: rgba(244, 238, 228, 0.06);
+    }
+
+    .nav-link-accent {
+      color: var(--accent);
+    }
+
+    .nav-link-accent:hover {
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+    }
+
+    /* =========================================================
+       按钮系统
+       ========================================================= */
+    .btn-primary {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--accent-ink);
+      background: var(--accent);
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline-accent {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .btn-outline-accent:hover {
+      background: rgba(226, 174, 110, 0.18);
+      border-color: rgba(226, 174, 110, 0.62);
+    }
+
+    .btn-ghost {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-sub);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(244, 238, 228, 0.025);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-main);
+      border-color: var(--border-medium);
+      background: rgba(244, 238, 228, 0.055);
+    }
+
+    .btn-subtle {
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .btn-subtle:hover {
+      color: var(--text-main);
+      border-color: var(--border-medium);
+      background: rgba(244, 238, 228, 0.04);
+    }
+
+    .btn-subtle.is-selected {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .btn-danger-text {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .btn-danger-text:hover {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    /* =========================================================
+       主工作台布局：左侧流程图 + 右侧操作面板
+       ========================================================= */
+    .page-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 96px;
+    }
+
+    .app-layout {
+      display: grid;
+      grid-template-columns: minmax(326px, 396px) minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* 移动端折叠流程图开关（桌面端隐藏） */
+    .mobile-flow-toggle {
+      display: none;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-sub);
+      font-size: var(--fs-sm);
+      font-weight: 500;
+    }
+
+    .mobile-flow-toggle:hover {
+      border-color: var(--border-medium);
+      color: var(--text-main);
+    }
+
+    /* =========================================================
+       左侧：可点击流程图
+       ========================================================= */
+    .flow-column {
+      position: sticky;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flow-canvas {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flow-node {
+      position: relative;
+      width: 100%;
+      max-width: 344px;
+      text-align: center;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .flow-node:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-medium);
+      transform: translateY(-1px);
+    }
+
+    .flow-node.is-active {
+      background: #1F1C17;
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 1px rgba(226, 174, 110, 0.18), var(--shadow-card);
+    }
+
+    .flow-node.is-last-stopped {
+      border-color: var(--border-strong);
+    }
+
+    .flow-node.is-active.is-last-stopped {
+      border-color: var(--accent);
+    }
+
+    .stop-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .node-title {
+      font-size: var(--fs-base);
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.38;
+    }
+
+    .flow-node.is-active .node-title {
+      color: var(--accent-hover);
+    }
+
+    .node-sub {
+      margin-top: 3px;
+      font-size: var(--fs-xs);
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    .flow-branch-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .flow-branch-row .flow-node {
+      max-width: none;
+      padding: 12px 10px;
+    }
+
+    .flow-svg {
+      width: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .flow-svg-branch {
+      height: 30px;
+    }
+
+    .flow-svg-v {
+      height: 20px;
+    }
+
+    .flow-line {
+      fill: none;
+      stroke: var(--line-flow);
+      stroke-width: 1.25;
+      stroke-linecap: round;
+    }
+
+    .flow-arrow {
+      fill: var(--line-flow);
+    }
+
+    /* =========================================================
+       右侧：续做栏 + 当前选题工作区
+       ========================================================= */
+    .workspace-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+      scroll-margin-top: 84px;
+    }
+
+    .resume-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .resume-card.is-empty-queue {
+      border-color: var(--border-medium);
+    }
+
+    .resume-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .resume-label {
+      font-size: var(--fs-xs);
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .resume-snippet {
+      font-size: var(--fs-base);
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .resume-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* 始终可见的当前选题头 */
+    .topic-banner {
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topic-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-inset);
+      color: var(--text-sub);
+    }
+
+    .pill-series {
+      border-color: var(--border-medium);
+      color: var(--text-main);
+    }
+
+    .pill-accent {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .pill-sage {
+      color: var(--sage);
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+    }
+
+    .topic-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      word-break: break-word;
+    }
+
+    .topic-angle {
+      margin-top: 6px;
+      font-size: var(--fs-base);
+      color: var(--accent);
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .topic-source-line {
+      margin-top: 8px;
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: var(--fs-lg);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .panel-desc {
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    /* 提示词原样框 & 重点行动区 */
+    .prompt-hero {
+      background: var(--bg-inset);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .prompt-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-hero-label {
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .prompt-verbatim {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+      padding: 12px 14px;
+      background: rgba(244, 238, 228, 0.028);
+      border-left: 2px solid var(--accent-border);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .prompt-hint {
+      margin-top: 12px;
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    .prompt-hint p + p {
+      margin-top: 5px;
+    }
+
+    .quote-box {
+      background: var(--bg-inset);
+      border-left: 2px solid var(--accent-border);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 15px 18px;
+      font-size: var(--fs-base);
+      color: #DDD8CE;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* 分段切换控件 */
+    .segmented-control {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      gap: 2px;
+    }
+
+    .segmented-option {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-sub);
+      padding: 6px 14px;
+      border-radius: 5px;
+      transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .segmented-option:hover {
+      color: var(--text-main);
+    }
+
+    .segmented-option.is-active {
+      color: var(--accent-hover);
+      background: #28241E;
+    }
+
+    /* 表单系统 */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-sub);
+      margin-bottom: 7px;
+    }
+
+    .form-label span.opt {
+      font-weight: 400;
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+    }
+
+    .input-field, .textarea-field, .select-field {
+      width: 100%;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: var(--fs-base);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .input-field::placeholder, .textarea-field::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-field:focus, .textarea-field:focus, .select-field:focus {
+      border-color: var(--accent-border);
+      background: #151412;
+    }
+
+    .textarea-field {
+      resize: vertical;
+      min-height: 86px;
+      line-height: 1.7;
+    }
+
+    .select-field option {
+      background: #191816;
+      color: var(--text-main);
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .helper-note {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      margin-top: 7px;
+      line-height: 1.55;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 20px 0;
+    }
+
+    /* 按需展开区域 */
+    .fold-box {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: rgba(19, 18, 17, 0.55);
+      margin-top: 16px;
+    }
+
+    .fold-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 15px;
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .fold-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .fold-summary:hover {
+      color: var(--text-main);
+    }
+
+    .fold-body {
+      padding: 4px 15px 15px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* 截图上传与预览 */
+    .screenshot-zone {
+      border: 1px dashed var(--border-medium);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      background: var(--bg-inset);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .screenshot-zone.is-dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .shot-thumb {
+      position: relative;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #0D0C0B;
+    }
+
+    .shot-thumb img {
+      width: 100%;
+      height: 92px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .shot-thumb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 4px 7px;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(17, 17, 16, 0.92);
+    }
+
+    .shot-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .shot-remove {
+      color: var(--text-muted);
+      font-size: 11px;
+      flex-shrink: 0;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .shot-remove:hover {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    /* AI 协作条 */
+    .ai-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(226, 174, 110, 0.045);
+      border: 1px solid rgba(226, 174, 110, 0.2);
+    }
+
+    .ai-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ai-box-title {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .record-link {
+      font-size: var(--fs-xs);
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .record-link:hover {
+      text-decoration: underline;
+    }
+
+    .status-text {
+      font-size: var(--fs-xs);
+      font-weight: 500;
+    }
+
+    .status-draft {
+      color: var(--text-sub);
+    }
+
+    .status-published {
+      color: var(--sage);
+    }
+
+    .status-accent {
+      color: var(--accent);
+    }
+
+    /* 反馈条目 */
+    .feedback-item {
+      padding: 16px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .feedback-item:first-child {
+      border-top: none;
+      padding-top: 4px;
+    }
+
+    .feedback-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: var(--fs-xs);
+      color: var(--text-sub);
+    }
+
+    .empty-hint {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    /* =========================================================
+       下方全宽区域：收录墙（多列浮卡）
+       ========================================================= */
+    .wall-section {
+      margin-top: 52px;
+      padding-top: 38px;
+      border-top: 1px solid var(--border-subtle);
+      scroll-margin-top: 76px;
+    }
+
+    .wall-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .wall-heading {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .wall-count {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      margin-left: 8px;
+      font-family: var(--font-sans);
+      font-size: var(--fs-sm);
+      font-weight: 500;
+    }
+
+    .wall-sub {
+      margin-top: 6px;
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+    }
+
+    /* 快速收录框 */
+    .wall-composer {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      transition: border-color 180ms var(--ease-out);
+    }
+
+    .wall-composer:focus-within {
+      border-color: var(--accent-border);
+    }
+
+    .wall-composer-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: none;
+      min-height: 50px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    .wall-composer-input::placeholder {
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: var(--fs-base);
+    }
+
+    .wall-composer-fields {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .wall-mini-input {
+      width: 100%;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: var(--fs-sm);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .wall-mini-input:focus {
+      border-color: var(--accent-border);
+    }
+
+    .wall-mini-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .wall-composer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wall-composer-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wall-composer-select {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      outline: none;
+    }
+
+    .wall-composer-select:focus {
+      border-color: var(--accent-border);
+      color: var(--text-main);
+    }
+
+    .wall-composer-select option {
+      background: #191816;
+      color: var(--text-main);
+    }
+
+    .wall-composer-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .kbd-hint {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+    }
+
+    /* 系列筛选条 */
+    .series-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .series-chip {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-sub);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 160ms var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .series-chip:hover {
+      color: var(--text-main);
+      border-color: var(--border-medium);
+    }
+
+    .series-chip.is-active {
+      color: var(--accent-ink);
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .series-chip-count {
+      font-size: 11.5px;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .series-desc-line {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      min-height: 18px;
+    }
+
+    /* 多列浮卡墙 */
+    .wall-masonry {
+      column-count: 3;
+      column-gap: 18px;
+    }
+
+    .wall-card {
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      margin-bottom: 18px;
+      position: relative;
+      background: linear-gradient(180deg, rgba(244, 238, 228, 0.028) 0%, rgba(244, 238, 228, 0) 48%), var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px 20px 16px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+      animation: cardFadeIn 260ms var(--ease-out) both;
+    }
+
+    .wall-card:nth-child(3n+2) {
+      background: linear-gradient(180deg, rgba(226, 174, 110, 0.035) 0%, rgba(226, 174, 110, 0) 52%), var(--bg-card-alt);
+    }
+
+    .wall-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-medium);
+      box-shadow: var(--shadow-float);
+    }
+
+    .wall-card.is-current-active {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 1px rgba(226, 174, 110, 0.16), var(--shadow-card);
+    }
+
+    .wall-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 11px;
+      font-size: var(--fs-xs);
+    }
+
+    .wall-card-series {
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .wall-card-status {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .wall-card-status.is-published {
+      color: var(--sage);
+    }
+
+    .wall-card-title {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.65;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .wall-card-quote {
+      margin-top: 8px;
+      font-size: var(--fs-sm);
+      color: #DDD8CE;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .wall-card-angle {
+      margin-top: 9px;
+      font-size: var(--fs-sm);
+      color: var(--accent);
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .wall-card-source {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-subtle);
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wall-card-footer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wall-card-time {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wall-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wall-action-btn {
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 5px 11px;
+      border-radius: 6px;
+      transition: background-color 160ms var(--ease-out);
+    }
+
+    .wall-action-btn:hover {
+      background: rgba(226, 174, 110, 0.2);
+    }
+
+    .wall-action-btn.is-sage {
+      color: var(--sage);
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+    }
+
+    .wall-empty {
+      border: 1px dashed var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 40px 24px;
+      text-align: center;
+      background: rgba(25, 24, 22, 0.45);
+    }
+
+    .wall-empty-title {
+      font-family: var(--font-serif);
+      font-size: var(--fs-lg);
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .wall-empty-desc {
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+    }
+
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================================
+       弹窗系统（经验、定位、备份、图片预览）
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(8, 8, 7, 0.78);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(640px, 100%);
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-float);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: var(--fs-lg);
+      font-weight: 600;
+    }
+
+    .confirm-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(226, 174, 110, 0.08);
+      border: 1px solid var(--accent-border);
+    }
+
+    .confirm-box-title {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .confirm-box-desc {
+      font-size: var(--fs-sm);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: var(--radius-md);
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 90;
+      background: #24221F;
+      color: var(--text-main);
+      border: 1px solid var(--accent-border);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: var(--fs-sm);
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================
+       响应式适配：窄屏先显示续做和当前动作，流程图可收起
+       ========================================================= */
+    @media (max-width: 1040px) {
+      .wall-masonry {
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 11px 16px;
+      }
+
+      .topbar-left {
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .topbar-right {
+        justify-content: flex-start;
+        gap: 4px;
+        margin-left: -6px;
+      }
+
+      .nav-link {
+        padding: 5px 8px;
+        font-size: 12.5px;
+      }
+
+      .page-container {
+        padding: 16px 16px 88px;
+      }
+
+      .app-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      /* 窄屏先显示续做和当前动作 */
+      .workspace-column {
+        order: 1;
+        width: 100%;
+      }
+
+      .flow-column {
+        order: 2;
+        position: static;
+        width: 100%;
+      }
+
+      .mobile-flow-toggle {
+        display: flex;
+      }
+
+      .flow-column.is-mobile-collapsed .flow-canvas {
+        display: none;
+      }
+
+      .flow-canvas {
+        margin-top: 12px;
+      }
+
+      .flow-node {
+        max-width: none;
+      }
+
+      .panel-card {
+        padding: 18px;
+      }
+
+      .form-row-2,
+      .wall-composer-fields {
+        grid-template-columns: 1fr;
+      }
+
+      .wall-section {
+        margin-top: 36px;
+        padding-top: 26px;
+      }
+
+      .wall-masonry {
+        column-count: 1;
+      }
+
+      .kbd-hint {
+        display: none;
+      }
+
+      .resume-snippet {
+        white-space: normal;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 存储失败警告条 -->
+  <div id="storageAlert" class="storage-alert" role="alert">
+    本地存储写入失败：当前浏览器可能处于隐私模式或空间已满。请及时点击右上角「导出/导入备份」保存记录。
+  </div>
+
+  <!-- 顶部导航栏 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-title">抖音 GPT 创作墙</div>
+      <span class="local-note" id="localSaveStatus">
+        <span class="save-dot" aria-hidden="true"></span>
+        <span id="localSaveText">仅当前浏览器本地保存</span>
+      </span>
+    </div>
+    <nav class="topbar-right" aria-label="页面导航">
+      <button type="button" class="nav-link nav-link-accent tabular" id="btnJumpWall">收录墙</button>
+      <button type="button" class="nav-link" id="btnOpenExperience">我的创作经验</button>
+      <button type="button" class="nav-link" id="btnOpenPositioning">账号定位</button>
+      <button type="button" class="nav-link" id="btnOpenBackup">导出/导入备份</button>
+    </nav>
+  </header>
+
+  <div class="page-container">
+    <!-- 上半区：左侧流程图 + 右侧续做与工作区 -->
+    <main class="app-layout">
+      <!-- 左侧：可点击流程图（窄屏默认收起且排在工作区下方） -->
+      <section class="flow-column is-mobile-collapsed" id="flowColumn" aria-label="创作流程图">
+        <button type="button" class="mobile-flow-toggle" id="btnToggleMobileFlow" aria-expanded="false">
+          <span id="mobileFlowLabel">展开创作流程图（当前：我拿 GPT 试了试）</span>
+          <span id="mobileFlowArrow">▾</span>
+        </button>
+
+        <div class="flow-canvas" id="flowCanvas">
+          <!-- 顶部定位节点 -->
+          <button type="button" class="flow-node" data-node="positioning" id="node-positioning">
+            <div class="node-title">为什么别人要关注我？</div>
+            <div class="node-sub">查看并随时修改账号定位</div>
+          </button>
+
+          <!-- 分叉连线 SVG -->
+          <svg class="flow-svg flow-svg-branch" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true">
+            <path class="flow-line" d="M 200 0 C 200 15, 98 11, 98 28" />
+            <path class="flow-line" d="M 200 0 C 200 15, 302 11, 302 28" />
+            <polygon class="flow-arrow" points="98,30 94.5,24 101.5,24" />
+            <polygon class="flow-arrow" points="302,30 298.5,24 305.5,24" />
+          </svg>
+
+          <!-- 左右分支 -->
+          <div class="flow-branch-row">
+            <button type="button" class="flow-node" data-node="observe" id="node-observe">
+              <div class="node-title">向外观察</div>
+              <div class="node-sub">收录观众原话、评论、<br />更新或来源链接</div>
+            </button>
+
+            <button type="button" class="flow-node" data-node="explore" id="node-explore">
+              <div class="node-title">向内探索</div>
+              <div class="node-sub">记录我使用 GPT 时<br />碰到的真实场景</div>
+            </button>
+          </div>
+
+          <!-- 汇合连线 SVG -->
+          <svg class="flow-svg flow-svg-branch" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true">
+            <path class="flow-line" d="M 98 0 C 98 16, 200 13, 200 28" />
+            <path class="flow-line" d="M 302 0 C 302 16, 200 13, 200 28" />
+            <polygon class="flow-arrow" points="200,30 196.5,24 203.5,24" />
+          </svg>
+
+          <!-- 汇合后顺序节点 -->
+          <button type="button" class="flow-node" data-node="judge" id="node-judge">
+            <div class="node-title">这个问题值得我亲自试吗？</div>
+            <div class="node-sub">找清切入角度与实测证据</div>
+          </button>
+
+          <svg class="flow-svg flow-svg-v" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+            <line class="flow-line" x1="200" y1="0" x2="200" y2="18" />
+            <polygon class="flow-arrow" points="200,20 196.5,14 203.5,14" />
+          </svg>
+
+          <button type="button" class="flow-node" data-node="test" id="node-test">
+            <div class="node-title">我拿 GPT 试了试</div>
+            <div class="node-sub">复制提示词、亲自实测、留截图与观察</div>
+          </button>
+
+          <svg class="flow-svg flow-svg-v" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+            <line class="flow-line" x1="200" y1="0" x2="200" y2="18" />
+            <polygon class="flow-arrow" points="200,20 196.5,14 203.5,14" />
+          </svg>
+
+          <button type="button" class="flow-node" data-node="insight" id="node-insight">
+            <div class="node-title">我有什么独特的判断？</div>
+            <div class="node-sub">提炼真实发现，允许没差别或更费时间</div>
+          </button>
+
+          <svg class="flow-svg flow-svg-v" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+            <line class="flow-line" x1="200" y1="0" x2="200" y2="18" />
+            <polygon class="flow-arrow" points="200,20 196.5,14 203.5,14" />
+          </svg>
+
+          <button type="button" class="flow-node" data-node="create" id="node-create">
+            <div class="node-title">做成图文或口播</div>
+            <div class="node-sub">分写两类草稿，主动确认在抖音发布</div>
+          </button>
+
+          <svg class="flow-svg flow-svg-v" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+            <line class="flow-line" x1="200" y1="0" x2="200" y2="18" />
+            <polygon class="flow-arrow" points="200,20 196.5,14 203.5,14" />
+          </svg>
+
+          <button type="button" class="flow-node" data-node="feedback" id="node-feedback">
+            <div class="node-title">发布后观众怎么说？</div>
+            <div class="node-sub">回看已发作品，补记真实评论与追问</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 右侧：续做栏 + 当前选题工作区 -->
+      <section class="workspace-column" id="workspaceArea" aria-live="polite">
+        <!-- 动态渲染 -->
+      </section>
+    </main>
+
+    <!-- 下半区：长期积累素材的收录墙 -->
+    <section class="wall-section" id="wallSection" aria-label="素材收录墙">
+      <div class="wall-header">
+        <div>
+          <h2 class="wall-heading">
+            收录墙<span class="wall-count" id="wallCountLabel"></span>
+          </h2>
+          <p class="wall-sub">把看到的观众原话或自己用 GPT 时碰到的真实场景先收进来，来源属性与进度分开记录，点击任意卡片即可回到上方继续。</p>
+        </div>
+      </div>
+
+      <!-- 顶部快速收录 -->
+      <div class="wall-composer">
+        <textarea
+          id="wallQuickText"
+          class="wall-composer-input"
+          rows="2"
+          placeholder="先贴一句观众原话，或记下自己用 GPT 碰到的真实使用场景…"
+        ></textarea>
+        <div class="wall-composer-fields">
+          <input
+            id="wallQuickAngle"
+            type="text"
+            class="wall-mini-input"
+            placeholder="（切入角度，选填，可之后再补）"
+          />
+          <input
+            id="wallQuickSource"
+            type="text"
+            class="wall-mini-input"
+            placeholder="来源说明（如：评论区原话 / 作者使用场景）"
+          />
+          <input
+            id="wallQuickUrl"
+            type="url"
+            class="wall-mini-input"
+            placeholder="原帖链接（有可核实链接再标已核实）"
+          />
+        </div>
+        <div class="wall-composer-bar">
+          <div class="wall-composer-left">
+            <select id="wallQuickSeries" class="wall-composer-select" aria-label="选择系列">
+              <option value="">暂未分类</option>
+              <option value="gpt-update">GPT又更新了</option>
+              <option value="gpt-how">GPT原来还能这么用</option>
+              <option value="gpt-test">我拿GPT试了试</option>
+              <option value="gpt-worth">GPT到底值不值</option>
+              <option value="gpt-pitfall">GPT使用避坑</option>
+            </select>
+            <select id="wallQuickSourceKind" class="wall-composer-select" aria-label="来源属性">
+              <option value="candidate">候选（暂无可核实原帖）</option>
+              <option value="verified">已核实来源（需附原帖链接）</option>
+            </select>
+          </div>
+          <div class="wall-composer-right">
+            <span class="kbd-hint">⌘ / Ctrl + Enter 收下</span>
+            <button type="button" class="btn-primary" id="btnWallQuickAdd">收进收录墙</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 系列筛选栏 -->
+      <div class="series-filter-bar" id="seriesFilterBar" role="tablist" aria-label="按系列筛选"></div>
+      <div class="series-desc-line" id="seriesDescLine"></div>
+
+      <!-- 多列浮卡展示区 -->
+      <div id="wallBoard"></div>
+    </section>
+  </div>
+
+  <!-- 弹窗：我的创作经验 -->
+  <div class="modal-backdrop" id="modalExperience" role="dialog" aria-modal="true" aria-label="我的创作经验">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">我的创作经验</div>
+        <button type="button" class="btn-subtle" data-close-modal="modalExperience">关闭</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-sub); margin-bottom:14px;">
+        记录你在抖音持续做 GPT 内容的真实体感、踩过的坑或有效规律。随时可改，输入即自动保存在当前浏览器本地。
+      </p>
+      <textarea
+        id="inputExperience"
+        class="textarea-field"
+        style="min-height:220px;"
+        placeholder="这里先留空，等你亲自做过几条之后，把真有用的经验记在这里…"
+      ></textarea>
+    </div>
+  </div>
+
+  <!-- 弹窗：账号定位 -->
+  <div class="modal-backdrop" id="modalPositioning" role="dialog" aria-modal="true" aria-label="账号定位">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">账号定位</div>
+        <button type="button" class="btn-subtle" data-close-modal="modalPositioning">关闭</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-sub); margin-bottom:14px;">
+        想让人记住的两句话。选题可以很宽，用户对你的认知可以很窄；随时可编辑，自动保存。
+      </p>
+      <div class="form-group">
+        <label class="form-label" for="inputPosModalMain">核心认知（两句话）</label>
+        <textarea id="inputPosModalMain" class="textarea-field" style="min-height:110px;"></textarea>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="form-label" for="inputPosModalNote">创作边界备注<span class="opt">选填</span></label>
+        <textarea id="inputPosModalNote" class="textarea-field" style="min-height:84px;"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：导出与导入备份 -->
+  <div class="modal-backdrop" id="modalBackup" role="dialog" aria-modal="true" aria-label="导出与导入备份">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-header">
+        <div class="modal-title">导出 / 导入备份</div>
+        <button type="button" class="btn-subtle" data-close-modal="modalBackup">关闭</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-sub); margin-bottom:14px;">
+        所有选题、原话、来源、角度、截图、图文/口播草稿、续做位置、反馈、创作经验与账号定位都仅保存在当前浏览器本地。备份文件带有本应用标识，恢复前会先校验并请你确认。
+      </p>
+      <div class="action-row" style="margin-bottom:14px;">
+        <button type="button" class="btn-primary" id="btnExportJson">导出 JSON 备份</button>
+        <label class="btn-ghost" style="cursor:pointer;">
+          选择备份文件恢复
+          <input type="file" id="inputImportJson" accept=".json,application/json" style="display:none;" />
+        </label>
+      </div>
+      <div id="backupMsg" style="font-size:13px; color:var(--accent); line-height:1.6;"></div>
+      <div id="backupConfirmContainer"></div>
+    </div>
+  </div>
+
+  <!-- 弹窗：图片放大查看 -->
+  <div class="modal-backdrop" id="modalLightbox" role="dialog" aria-modal="true" aria-label="查看截图">
+    <div class="modal-box" style="width:min(900px, 100%);">
+      <div class="modal-header">
+        <div class="modal-title" id="lightboxTitle" style="font-size:15px;">截图预览</div>
+        <button type="button" class="btn-subtle" data-close-modal="modalLightbox">关闭</button>
+      </div>
+      <img id="lightboxImg" class="lightbox-img" alt="实测截图预览" />
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. 应用独立常量与配置（与任何旧站完全隔离）
+         ========================================================= */
+      const APP_ID = 'douyin-gpt-wall';
+      const APP_NAME = '抖音 GPT 创作墙';
+      const SCHEMA_VERSION = 1;
+      const STORAGE_KEY = 'douyin_gpt_wall_v1';
+      const IDB_NAME = 'douyin_gpt_wall_media_v1';
+      const IDB_STORE = 'images';
+      const CHATGPT_URL = 'https://chatgpt.com/';
+
+      const DEFAULT_POSITIONING_MAIN =
+        '在抖音，想知道GPT又能干什么、怎么用，就来看我。\n' +
+        '这个人很懂GPT，而且一直在亲自使用。';
+
+      const DEFAULT_POSITIONING_NOTE =
+        '未来 30 天试行 100% 围绕 GPT 创作。其他模型只从 GPT 用户关心的换不换、续不续费、同任务差在哪等角度切入。不设涨粉承诺、系列配额、日更打卡或倒计时。';
+
+      const SERIES_LIST = [
+        { id: 'gpt-update', name: 'GPT又更新了', desc: '普通人用得上的改动。' },
+        { id: 'gpt-how', name: 'GPT原来还能这么用', desc: '可以跟着做的技巧。' },
+        { id: 'gpt-test', name: '我拿GPT试了试', desc: '亲自完成并有证据展示的实验。' },
+        { id: 'gpt-worth', name: 'GPT到底值不值', desc: '购买、续费、免费与付费的同任务比较。' },
+        { id: 'gpt-pitfall', name: 'GPT使用避坑', desc: '真实失败、边界和时间成本。' }
+      ];
+
+      const SERIES_MAP = {};
+      SERIES_LIST.forEach(function (s) { SERIES_MAP[s.id] = s; });
+
+      const NODE_LABELS = {
+        positioning: '为什么别人要关注我？',
+        observe: '向外观察',
+        explore: '向内探索',
+        judge: '这个问题值得我亲自试吗？',
+        test: '我拿 GPT 试了试',
+        insight: '我有什么独特的判断？',
+        create: '做成图文或口播',
+        feedback: '发布后观众怎么说？'
+      };
+
+      const STARTER_CARD_ID = 'card_starter_ask_first';
+
+      function createStarterCard() {
+        const now = Date.now();
+        return {
+          id: STARTER_CARD_ID,
+          isStarter: true,
+          createdAt: now,
+          updatedAt: now,
+          title: '怎么让GPT先把问题问清楚再回答？',
+          quote: '',
+          angle: '自己还没想清楚需求时，能不能让 GPT 先采访我？',
+          seriesId: 'gpt-how',
+          sourceKind: 'candidate', // 'candidate' | 'verified'
+          sourceNote: '作者提出的使用场景，暂无观众原帖',
+          sourceUrl: '',
+          entryBranch: 'explore', // 'observe' | 'explore'
+          worthDecision: '', // '' | 'yes' | 'hold' | 'drop'
+          worthReason: '',
+          activeRound: 1,
+          round1Prompt: '我想做一个抖音账号，帮我制定一个运营方案。',
+          round1Hint: '新开一个对话发这句，保留回复第一屏，看看 GPT 有没有先问问题。不预设它一定会直接给方案。',
+          round1Note: '',
+          round2Prompt:
+            '我想做一个抖音账号，帮我制定一个运营方案。\n' +
+            '先不要给我方案。请像一个有经验的顾问一样，先向我提问，每次只问一个问题。等你充分了解我的目标、资源、优势和限制之后，再给我建议。',
+          round2Hint:
+            '使用同一个模型，另开新对话，按真实情况回答它的追问。留下它的追问和两次方案里最值得比较的一处。注意区分「追问方式」与「第二轮补充信息」带来的影响。',
+          round2Note: '',
+          screenshots: [], // [{ id, name, round, createdAt, inlineDataUrl? }]
+          judgment: '',
+          preferredFormat: 'script', // 'article' | 'script'
+          draftArticle: '',
+          draftScript: '',
+          aiNotes: '',
+          published: false,
+          publishedAt: null,
+          publishUrl: '',
+          feedbackText: '',
+          feedbackUpdatedAt: null,
+          lastNode: 'test'
+        };
+      }
+
+      function createBlankCard(defaults) {
+        const now = Date.now();
+        const d = defaults || {};
+        return {
+          id: uid('card'),
+          isStarter: false,
+          createdAt: now,
+          updatedAt: now,
+          title: d.title || '',
+          quote: d.quote || '',
+          angle: d.angle || '',
+          seriesId: d.seriesId || '',
+          sourceKind: d.sourceKind === 'verified' ? 'verified' : 'candidate',
+          sourceNote: d.sourceNote || '',
+          sourceUrl: d.sourceUrl || '',
+          entryBranch: d.entryBranch === 'observe' ? 'observe' : 'explore',
+          worthDecision: d.worthDecision || '',
+          worthReason: d.worthReason || '',
+          activeRound: 1,
+          round1Prompt: d.round1Prompt || '',
+          round1Hint: d.round1Hint || '',
+          round1Note: '',
+          round2Prompt: d.round2Prompt || '',
+          round2Hint: d.round2Hint || '',
+          round2Note: '',
+          screenshots: [],
+          judgment: '',
+          preferredFormat: 'script',
+          draftArticle: '',
+          draftScript: '',
+          aiNotes: '',
+          published: false,
+          publishedAt: null,
+          publishUrl: '',
+          feedbackText: '',
+          feedbackUpdatedAt: null,
+          lastNode: d.lastNode || (d.entryBranch === 'observe' ? 'observe' : 'explore')
+        };
+      }
+
+      function createDefaultState() {
+        return {
+          appId: APP_ID,
+          schemaVersion: SCHEMA_VERSION,
+          starterSeeded: false,
+          positioningMain: DEFAULT_POSITIONING_MAIN,
+          positioningNote: DEFAULT_POSITIONING_NOTE,
+          experience: '',
+          cards: [],
+          activeCardId: null,
+          lastNode: 'test',
+          activeSeriesFilter: 'all'
+        };
+      }
+
+      /* =========================================================
+         2. 内存状态 & 独立 IndexedDB 图片存储
+         ========================================================= */
+      let state = createDefaultState();
+      let currentNode = 'test';
+      let isComposingNew = false;
+      let stagedCard = null; // 「另起一条」未输入前的暂存对象，避免产生空白垃圾卡
+      let pendingDeleteCardId = null;
+      let pendingImportPayload = null;
+      let aiPromptMode = 'auto'; // 'auto' | 'pre' | 'post'
+      let storageHasError = false;
+
+      // 图片内存缓存: imageId -> dataUrl
+      const mediaCache = {};
+      let idbInstance = null;
+      let idbAvailable = true;
+
+      function uid(prefix) {
+        return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function setStorageStatus(ok, customMessage) {
+        const alertEl = document.getElementById('storageAlert');
+        const noteEl = document.getElementById('localSaveStatus');
+        const textEl = document.getElementById('localSaveText');
+        storageHasError = !ok;
+        if (alertEl) {
+          if (customMessage) alertEl.textContent = customMessage;
+          alertEl.classList.toggle('show', !ok);
+        }
+        if (noteEl) noteEl.classList.toggle('is-error', !ok);
+        if (textEl) {
+          textEl.textContent = ok ? '仅当前浏览器本地保存' : '本地保存失败（请尽快导出备份）';
+        }
+      }
+
+      function openMediaDB() {
+        return new Promise(function (resolve) {
+          if (!('indexedDB' in window)) {
+            idbAvailable = false;
+            resolve(null);
+            return;
+          }
+          if (idbInstance) {
+            resolve(idbInstance);
+            return;
+          }
+          try {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = function (e) {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+              }
+            };
+            req.onsuccess = function (e) {
+              idbInstance = e.target.result;
+              resolve(idbInstance);
+            };
+            req.onerror = function () {
+              idbAvailable = false;
+              resolve(null);
+            };
+          } catch (err) {
+            idbAvailable = false;
+            resolve(null);
+          }
+        });
+      }
+
+      function idbPutImage(id, dataUrl) {
+        mediaCache[id] = dataUrl;
+        return openMediaDB().then(function (db) {
+          if (!db) return false;
+          return new Promise(function (resolve) {
+            try {
+              const tx = db.transaction(IDB_STORE, 'readwrite');
+              tx.objectStore(IDB_STORE).put({ id: id, dataUrl: dataUrl });
+              tx.oncomplete = function () { resolve(true); };
+              tx.onerror = function () { resolve(false); };
+            } catch (e) {
+              resolve(false);
+            }
+          });
+        });
+      }
+
+      function idbDeleteImage(id) {
+        delete mediaCache[id];
+        return openMediaDB().then(function (db) {
+          if (!db) return;
+          return new Promise(function (resolve) {
+            try {
+              const tx = db.transaction(IDB_STORE, 'readwrite');
+              tx.objectStore(IDB_STORE).delete(id);
+              tx.oncomplete = function () { resolve(); };
+              tx.onerror = function () { resolve(); };
+            } catch (e) {
+              resolve();
+            }
+          });
+        });
+      }
+
+      function idbLoadAllImages() {
+        return openMediaDB().then(function (db) {
+          if (!db) return;
+          return new Promise(function (resolve) {
+            try {
+              const tx = db.transaction(IDB_STORE, 'readonly');
+              const req = tx.objectStore(IDB_STORE).getAll();
+              req.onsuccess = function () {
+                const list = req.result || [];
+                list.forEach(function (item) {
+                  if (item && item.id && isValidImageDataUrl(item.dataUrl)) {
+                    mediaCache[item.id] = item.dataUrl;
+                  }
+                });
+                resolve();
+              };
+              req.onerror = function () { resolve(); };
+            } catch (e) {
+              resolve();
+            }
+          });
+        });
+      }
+
+      function idbReplaceAllImages(mediaObj) {
+        Object.keys(mediaCache).forEach(function (k) { delete mediaCache[k]; });
+        const entries = Object.keys(mediaObj || {}).filter(function (k) {
+          return isValidImageDataUrl(mediaObj[k]);
+        });
+        entries.forEach(function (k) { mediaCache[k] = mediaObj[k]; });
+
+        return openMediaDB().then(function (db) {
+          if (!db) return false;
+          return new Promise(function (resolve) {
+            try {
+              const tx = db.transaction(IDB_STORE, 'readwrite');
+              const store = tx.objectStore(IDB_STORE);
+              store.clear();
+              entries.forEach(function (id) {
+                store.put({ id: id, dataUrl: mediaObj[id] });
+              });
+              tx.oncomplete = function () { resolve(true); };
+              tx.onerror = function () { resolve(false); };
+            } catch (e) {
+              resolve(false);
+            }
+          });
+        });
+      }
+
+      /* =========================================================
+         3. 本地持久化（仅操作 douyin_gpt_wall_v1）
+         ========================================================= */
+      function normalizeCard(raw) {
+        const base = createBlankCard();
+        const c = Object.assign(base, raw || {});
+        if (!c.id || typeof c.id !== 'string') c.id = uid('card');
+        c.title = typeof c.title === 'string' ? c.title : '';
+        c.quote = typeof c.quote === 'string' ? c.quote : '';
+        c.angle = typeof c.angle === 'string' ? c.angle : '';
+        c.seriesId = SERIES_MAP[c.seriesId] ? c.seriesId : '';
+        c.sourceKind = c.sourceKind === 'verified' ? 'verified' : 'candidate';
+        c.sourceNote = typeof c.sourceNote === 'string' ? c.sourceNote : '';
+        c.sourceUrl = typeof c.sourceUrl === 'string' ? c.sourceUrl : '';
+        c.entryBranch = c.entryBranch === 'observe' ? 'observe' : 'explore';
+        c.worthDecision = typeof c.worthDecision === 'string' ? c.worthDecision : '';
+        c.worthReason = typeof c.worthReason === 'string' ? c.worthReason : '';
+        c.activeRound = c.activeRound === 2 ? 2 : 1;
+        c.round1Prompt = typeof c.round1Prompt === 'string' ? c.round1Prompt : '';
+        c.round1Hint = typeof c.round1Hint === 'string' ? c.round1Hint : '';
+        c.round1Note = typeof c.round1Note === 'string' ? c.round1Note : '';
+        c.round2Prompt = typeof c.round2Prompt === 'string' ? c.round2Prompt : '';
+        c.round2Hint = typeof c.round2Hint === 'string' ? c.round2Hint : '';
+        c.round2Note = typeof c.round2Note === 'string' ? c.round2Note : '';
+        c.screenshots = Array.isArray(c.screenshots)
+          ? c.screenshots.filter(function (s) { return s && typeof s.id === 'string'; }).map(function (s) {
+              const shot = {
+                id: s.id,
+                name: typeof s.name === 'string' ? s.name : '实测截图.png',
+                round: s.round === 2 ? 2 : 1,
+                createdAt: s.createdAt || Date.now()
+              };
+              if (isValidImageDataUrl(s.inlineDataUrl)) {
+                mediaCache[shot.id] = s.inlineDataUrl;
+                shot.inlineDataUrl = s.inlineDataUrl;
+              }
+              return shot;
+            })
+          : [];
+        c.judgment = typeof c.judgment === 'string' ? c.judgment : '';
+        c.preferredFormat = c.preferredFormat === 'article' ? 'article' : 'script';
+        c.draftArticle = typeof c.draftArticle === 'string' ? c.draftArticle : '';
+        c.draftScript = typeof c.draftScript === 'string' ? c.draftScript : '';
+        c.aiNotes = typeof c.aiNotes === 'string' ? c.aiNotes : '';
+        c.published = Boolean(c.published);
+        c.publishedAt = c.publishedAt || null;
+        c.publishUrl = typeof c.publishUrl === 'string' ? c.publishUrl : '';
+        c.feedbackText = typeof c.feedbackText === 'string' ? c.feedbackText : '';
+        c.feedbackUpdatedAt = c.feedbackUpdatedAt || null;
+        c.lastNode = NODE_LABELS[c.lastNode] ? c.lastNode : 'test';
+        return c;
+      }
+
+      function saveState() {
+        try {
+          const payload = Object.assign({}, state, {
+            appId: APP_ID,
+            schemaVersion: SCHEMA_VERSION
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          if (storageHasError) setStorageStatus(true);
+          return true;
+        } catch (err) {
+          setStorageStatus(
+            false,
+            '本地存储写入失败：当前浏览器可能处于隐私模式或空间已满。请及时点击右上角「导出/导入备份」保存记录。'
+          );
+          return false;
+        }
+      }
+
+      function loadState() {
+        let raw = null;
+        try {
+          raw = localStorage.getItem(STORAGE_KEY);
+        } catch (err) {
+          setStorageStatus(false, '无法读取当前浏览器本地存储：请检查浏览器隐私设置，必要时使用导出备份。');
+        }
+
+        if (!raw) {
+          state = createDefaultState();
+          const starter = createStarterCard();
+          state.cards = [starter];
+          state.starterSeeded = true;
+          state.activeCardId = starter.id;
+          state.lastNode = 'test';
+          saveState();
+          return;
+        }
+
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && Array.isArray(parsed.cards)) {
+            state = Object.assign(createDefaultState(), parsed);
+            state.appId = APP_ID;
+            state.schemaVersion = SCHEMA_VERSION;
+            state.cards = parsed.cards.map(normalizeCard);
+            if (typeof state.positioningMain !== 'string') state.positioningMain = DEFAULT_POSITIONING_MAIN;
+            if (typeof state.positioningNote !== 'string') state.positioningNote = DEFAULT_POSITIONING_NOTE;
+            if (typeof state.experience !== 'string') state.experience = '';
+            if (!state.starterSeeded && state.cards.length === 0) {
+              const starter = createStarterCard();
+              state.cards.push(starter);
+              state.starterSeeded = true;
+              state.activeCardId = starter.id;
+              state.lastNode = 'test';
+              saveState();
+            }
+          } else {
+            throw new Error('Invalid local state');
+          }
+        } catch (err) {
+          setStorageStatus(false, '本地数据格式异常，未覆盖原数据；可尝试导入之前的 JSON 备份。');
+        }
+      }
+
+      /* =========================================================
+         4. 工具函数（安全转义、URL 校验、进度派生、剪贴板）
+         ========================================================= */
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeExternalUrl(url) {
+        if (!url || typeof url !== 'string') return '';
+        const trimmed = url.trim();
+        if (!trimmed) return '';
+        try {
+          const parsed = new URL(trimmed);
+          if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+            return parsed.href;
+          }
+        } catch (e) {
+          return '';
+        }
+        return '';
+      }
+
+      function isValidImageDataUrl(str) {
+        if (typeof str !== 'string') return false;
+        return /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(str);
+      }
+
+      function formatTime(ts) {
+        if (!ts) return '';
+        const d = new Date(ts);
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const h = String(d.getHours()).padStart(2, '0');
+        const min = String(d.getMinutes()).padStart(2, '0');
+        return m + '-' + day + ' ' + h + ':' + min;
+      }
+
+      function formatAngleDisplay(angle) {
+        const t = (angle || '').trim();
+        if (!t) return '';
+        if ((t.startsWith('（') && t.endsWith('）')) || (t.startsWith('(') && t.endsWith(')'))) {
+          return t;
+        }
+        return '（' + t + '）';
+      }
+
+      function getCardTitle(card) {
+        if (!card) return '未命名选题';
+        const title = (card.title || '').trim();
+        if (title) return title;
+        const quote = (card.quote || '').trim();
+        if (quote) {
+          const first = quote.split(/\n/)[0].trim();
+          return first.length > 42 ? first.slice(0, 42) + '…' : first;
+        }
+        return '未命名选题';
+      }
+
+      function getSeriesName(seriesId) {
+        return SERIES_MAP[seriesId] ? SERIES_MAP[seriesId].name : '暂未分类';
+      }
+
+      function getSourceKindLabel(card) {
+        if (!card) return '候选';
+        const hasValidUrl = Boolean(safeExternalUrl(card.sourceUrl));
+        if (card.sourceKind === 'verified' && hasValidUrl) return '已核实来源';
+        const note = (card.sourceNote || '').trim();
+        if (card.sourceKind === 'verified' && note && note.indexOf('暂无') === -1) return '已核实来源';
+        return '候选';
+      }
+
+      function hasTestActivity(card) {
+        if (!card) return false;
+        return Boolean(
+          (card.round1Note && card.round1Note.trim()) ||
+          (card.round2Note && card.round2Note.trim()) ||
+          (card.screenshots && card.screenshots.length > 0)
+        );
+      }
+
+      function getProgressInfo(card) {
+        if (!card) {
+          return { key: 'pending', label: '待实测', actionLabel: '开始实测', actionNode: 'test', isPublished: false };
+        }
+        if (card.published) {
+          return { key: 'published', label: '已发', actionLabel: '看反馈', actionNode: 'feedback', isPublished: true };
+        }
+        if ((card.draftArticle && card.draftArticle.trim()) || (card.draftScript && card.draftScript.trim())) {
+          return { key: 'drafting', label: '草稿中', actionLabel: '继续写', actionNode: 'create', isPublished: false };
+        }
+        if (card.judgment && card.judgment.trim()) {
+          return { key: 'judged', label: '待写稿', actionLabel: '继续写', actionNode: 'create', isPublished: false };
+        }
+        if (hasTestActivity(card)) {
+          return { key: 'testing', label: '实测中', actionLabel: '继续实测', actionNode: 'test', isPublished: false };
+        }
+        return { key: 'pending', label: '待实测', actionLabel: '开始实测', actionNode: 'test', isPublished: false };
+      }
+
+      function getCardById(id) {
+        if (!id) return null;
+        return state.cards.find(function (c) { return c.id === id; }) || null;
+      }
+
+      function getUnfinishedCards() {
+        return state.cards
+          .filter(function (c) { return !c.published; })
+          .slice()
+          .sort(function (a, b) { return (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0); });
+      }
+
+      function getPublishedCards() {
+        return state.cards
+          .filter(function (c) { return c.published; })
+          .slice()
+          .sort(function (a, b) { return (b.publishedAt || b.updatedAt || 0) - (a.publishedAt || a.updatedAt || 0); });
+      }
+
+      function getRecommendedCard() {
+        const active = getCardById(state.activeCardId);
+        if (active && !active.published) return active;
+        const unfinished = getUnfinishedCards();
+        return unfinished.length > 0 ? unfinished[0] : null;
+      }
+
+      function getWorkingCard() {
+        if (isComposingNew && stagedCard) return stagedCard;
+        return getCardById(state.activeCardId);
+      }
+
+      function cardHasAnyUserInput(card) {
+        if (!card) return false;
+        return Boolean(
+          card.title.trim() ||
+          card.quote.trim() ||
+          card.angle.trim() ||
+          card.sourceNote.trim() ||
+          card.sourceUrl.trim() ||
+          card.worthReason.trim() ||
+          card.round1Prompt.trim() ||
+          card.round1Note.trim() ||
+          card.round2Prompt.trim() ||
+          card.round2Note.trim() ||
+          card.judgment.trim() ||
+          card.draftArticle.trim() ||
+          card.draftScript.trim() ||
+          card.aiNotes.trim() ||
+          card.publishUrl.trim() ||
+          card.feedbackText.trim() ||
+          (card.screenshots && card.screenshots.length > 0)
+        );
+      }
+
+      function materializeStagedCardIfNeeded() {
+        if (isComposingNew && stagedCard) {
+          if (!state.cards.some(function (c) { return c.id === stagedCard.id; })) {
+            stagedCard.createdAt = Date.now();
+            stagedCard.updatedAt = Date.now();
+            state.cards.unshift(stagedCard);
+          }
+          state.activeCardId = stagedCard.id;
+          isComposingNew = false;
+          const card = stagedCard;
+          stagedCard = null;
+          return card;
+        }
+        return getCardById(state.activeCardId);
+      }
+
+      function discardEmptyStagedCard() {
+        if (isComposingNew && stagedCard && !cardHasAnyUserInput(stagedCard)) {
+          isComposingNew = false;
+          stagedCard = null;
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2400);
+      }
+
+      function fallbackCopyText(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function copyText(text, successMsg) {
+        if (!text || !text.trim()) {
+          showToast('当前内容为空，先写一点再复制吧');
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg || '已复制到剪贴板');
+          }).catch(function () {
+            if (fallbackCopyText(text)) {
+              showToast(successMsg || '已复制到剪贴板');
+            } else {
+              showToast('复制失败，请手动选中复制');
+            }
+          });
+        } else {
+          if (fallbackCopyText(text)) {
+            showToast(successMsg || '已复制到剪贴板');
+          } else {
+            showToast('复制失败，请手动选中复制');
+          }
+        }
+      }
+
+      /* =========================================================
+         5. 「复制给 AI」结构化文案拼装
+         ========================================================= */
+      function buildAiPrompt(card, mode) {
+        const c = card || createBlankCard();
+        const tested = hasTestActivity(c) || Boolean(c.judgment && c.judgment.trim());
+        let resolvedMode = mode;
+        if (!resolvedMode || resolvedMode === 'auto') {
+          resolvedMode = (tested || currentNode === 'create' || currentNode === 'insight') ? 'post' : 'pre';
+        }
+        const fmtLabel = c.preferredFormat === 'article' ? '抖音图文' : '抖音口播';
+        const valOrPending = function (v) {
+          return (v && String(v).trim()) ? String(v).trim() : '待补';
+        };
+
+        const r1Shots = (c.screenshots || []).filter(function (s) { return s.round === 1; }).length;
+        const r2Shots = (c.screenshots || []).filter(function (s) { return s.round === 2; }).length;
+
+        const lines = [
+          '【抖音 GPT 创作墙 · 协作请求】',
+          '',
+          '一、账号定位（让人记住的两句话）',
+          valOrPending(state.positioningMain),
+          '',
+          '二、当前选题卡片（已有真实信息）',
+          '- 标题 / 问题：' + valOrPending(c.title),
+          '- 观众原话 / 真实使用场景：' + valOrPending(c.quote),
+          '- 切入角度：' + (c.angle && c.angle.trim() ? formatAngleDisplay(c.angle) : '待补'),
+          '- 所属系列：' + getSeriesName(c.seriesId),
+          '- 来源属性：' + getSourceKindLabel(c),
+          '- 来源说明：' + valOrPending(c.sourceNote),
+          '- 原帖链接：' + valOrPending(c.sourceUrl),
+          '- 值得亲自试的评估：' + valOrPending(c.worthReason),
+          '',
+          '三、我的亲自实测记录',
+          '- 第一轮提示词：' + valOrPending(c.round1Prompt),
+          '- 第一轮观察：' + valOrPending(c.round1Note) + (r1Shots > 0 ? '（已存截图 ' + r1Shots + ' 张）' : ''),
+          '- 第二轮提示词：' + valOrPending(c.round2Prompt),
+          '- 第二轮观察与对比：' + valOrPending(c.round2Note) + (r2Shots > 0 ? '（已存截图 ' + r2Shots + ' 张）' : ''),
+          '- 我的独特判断：' + valOrPending(c.judgment),
+          '',
+          '四、已有草稿与反馈',
+          '- 倾向形式：' + fmtLabel,
+          '- 图文草稿：' + valOrPending(c.draftArticle),
+          '- 口播草稿：' + valOrPending(c.draftScript),
+          '- 发布后观众反馈：' + valOrPending(c.feedbackText),
+          '',
+          '五、严格要求（请勿虚构）',
+          '1. 上面标注为「待补」的字段表示我还没有真实信息，请严禁替我编造实测结果、亲身经历、数据或观众评论。',
+          '2. 保持平实、具体、第一人称亲测视角，不夸大、不说教。'
+        ];
+
+        if (resolvedMode === 'pre') {
+          lines.push(
+            '',
+            '六、本次请求（实测前）',
+            '我现在还没完成实测。请不要直接替我写完整结论或成稿，只做两件事：',
+            '1. 只建议【一个】最值得我现在立刻去 GPT 里做的下一步实验动作；',
+            '2. 告诉我这次实测时，最应该保留哪一项证据（比如截哪一屏、对比哪一处差异）。'
+          );
+        } else {
+          lines.push(
+            '',
+            '六、本次请求（实测后整理草稿）',
+            '请基于我上面已经给出的真实实测记录和判断，按「' + fmtLabel + '」整理一版结构清晰的草稿。',
+            '如果某个地方还缺关键细节才能成立，请直接标出「[待我补充：...]」，不要替我虚构。'
+          );
+        }
+
+        return lines.join('\n');
+      }
+
+      /* =========================================================
+         6. 图片读取、温和压缩与添加
+         ========================================================= */
+      function processImageFile(file) {
+        return new Promise(function (resolve, reject) {
+          if (!file || !file.type || !file.type.startsWith('image/')) {
+            reject(new Error('not image'));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = function () {
+            const rawDataUrl = reader.result;
+            // 小于 350KB 直接原图保留，保证无损与速度
+            if (file.size <= 350 * 1024 && isValidImageDataUrl(rawDataUrl)) {
+              resolve({ name: file.name || ('截图_' + formatTime(Date.now()) + '.png'), dataUrl: rawDataUrl });
+              return;
+            }
+            const img = new Image();
+            img.onload = function () {
+              const maxW = 1600;
+              let w = img.naturalWidth || img.width;
+              let h = img.naturalHeight || img.height;
+              if (w > maxW) {
+                h = Math.round(h * (maxW / w));
+                w = maxW;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              const out = canvas.toDataURL('image/jpeg', 0.86);
+              resolve({ name: file.name || ('截图_' + formatTime(Date.now()) + '.jpg'), dataUrl: out });
+            };
+            img.onerror = function () {
+              if (isValidImageDataUrl(rawDataUrl)) {
+                resolve({ name: file.name || '截图.png', dataUrl: rawDataUrl });
+              } else {
+                reject(new Error('image decode failed'));
+              }
+            };
+            img.src = rawDataUrl;
+          };
+          reader.onerror = function () { reject(new Error('read failed')); };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function addScreenshotsToCard(files, roundNum) {
+        if (!files || !files.length) return;
+        const card = materializeStagedCardIfNeeded();
+        if (!card) return;
+
+        const list = Array.prototype.slice.call(files).filter(function (f) {
+          return f && f.type && f.type.startsWith('image/');
+        });
+        if (!list.length) {
+          showToast('请选择或粘贴图片文件');
+          return;
+        }
+
+        Promise.all(list.map(processImageFile)).then(function (results) {
+          const ops = results.map(function (item) {
+            const imgId = uid('img');
+            return idbPutImage(imgId, item.dataUrl).then(function (storedInIdb) {
+              const meta = {
+                id: imgId,
+                name: item.name,
+                round: roundNum === 2 ? 2 : 1,
+                createdAt: Date.now()
+              };
+              if (!storedInIdb) {
+                meta.inlineDataUrl = item.dataUrl;
+              }
+              card.screenshots.push(meta);
+            });
+          });
+
+          return Promise.all(ops).then(function () {
+            card.updatedAt = Date.now();
+            card.lastNode = 'test';
+            state.lastNode = 'test';
+            saveState();
+            renderWorkspace();
+            renderWall();
+            showToast('已保存 ' + results.length + ' 张实测截图');
+          });
+        }).catch(function () {
+          showToast('读取截图失败，请换一张图片重试');
+        });
+      }
+
+      /* =========================================================
+         7. 流程图状态同步
+         ========================================================= */
+      function updateFlowNodes() {
+        const workingCard = getWorkingCard();
+        const cardLastNode = workingCard ? workingCard.lastNode : state.lastNode;
+
+        document.querySelectorAll('.flow-node').forEach(function (btn) {
+          const nodeKey = btn.getAttribute('data-node');
+          btn.classList.toggle('is-active', nodeKey === currentNode);
+
+          const oldTag = btn.querySelector('.stop-tag');
+          if (oldTag) oldTag.remove();
+
+          const isStoppedHere =
+            currentNode !== 'positioning' &&
+            workingCard &&
+            !isComposingNew &&
+            nodeKey === cardLastNode &&
+            nodeKey !== 'positioning';
+
+          btn.classList.toggle('is-last-stopped', Boolean(isStoppedHere));
+          if (isStoppedHere) {
+            const tag = document.createElement('span');
+            tag.className = 'stop-tag';
+            tag.textContent = '当前卡进度';
+            btn.appendChild(tag);
+          }
+        });
+
+        const mobileLabel = document.getElementById('mobileFlowLabel');
+        const col = document.getElementById('flowColumn');
+        if (mobileLabel && col) {
+          const isCollapsed = col.classList.contains('is-mobile-collapsed');
+          const prefix = isCollapsed ? '展开创作流程图' : '收起创作流程图';
+          mobileLabel.textContent = prefix + '（当前：' + (NODE_LABELS[currentNode] || '') + '）';
+        }
+      }
+
+      /* =========================================================
+         8. 渲染右侧：续做栏 + 当前工作区
+         ========================================================= */
+      function renderResumeBarHtml() {
+        const activeCard = getCardById(state.activeCardId);
+        const recCard = getRecommendedCard();
+
+        if (isComposingNew) {
+          return (
+            '<div class="resume-card" id="resumeBar">' +
+              '<div class="resume-info">' +
+                '<div class="resume-label">正在另起一条新选题（未输入前不会产生空白记录）</div>' +
+                '<div class="resume-snippet">写下观众原话或使用场景后自动保存</div>' +
+              '</div>' +
+              '<div class="resume-actions">' +
+                (recCard
+                  ? '<button type="button" class="btn-ghost" id="btnResumeRecommended">回到未完成卡</button>'
+                  : '') +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        if (!recCard) {
+          return (
+            '<div class="resume-card is-empty-queue" id="resumeBar">' +
+              '<div class="resume-info">' +
+                '<div class="resume-label">续做栏 · 当前没有未完成的选题</div>' +
+                '<div class="resume-snippet" style="color:var(--text-sub);">已发作品可在下方收录墙回看或到「发布后观众怎么说？」补反馈</div>' +
+              '</div>' +
+              '<div class="resume-actions">' +
+                '<button type="button" class="btn-primary" id="btnStartNewCard">新建一条选题</button>' +
+                (getPublishedCards().length > 0
+                  ? '<button type="button" class="btn-ghost" id="btnGoFeedbackFromResume">看已发反馈</button>'
+                  : '') +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        const isViewingOtherCard = !activeCard || activeCard.id !== recCard.id || currentNode === 'positioning';
+        const hasRealProgress =
+          hasTestActivity(recCard) ||
+          Boolean(recCard.judgment && recCard.judgment.trim()) ||
+          Boolean(recCard.draftArticle && recCard.draftArticle.trim()) ||
+          Boolean(recCard.draftScript && recCard.draftScript.trim()) ||
+          Boolean(recCard.worthReason && recCard.worthReason.trim());
+
+        const stepLabel = NODE_LABELS[recCard.lastNode] || '我拿 GPT 试了试';
+        const roundHint = recCard.lastNode === 'test' ? (' · 第 ' + recCard.activeRound + ' 轮') : '';
+        const prefix = hasRealProgress ? '继续上次进度' : '当前推荐先做这张';
+
+        return (
+          '<div class="resume-card" id="resumeBar">' +
+            '<div class="resume-info">' +
+              '<div class="resume-label">' + escapeHtml(prefix + ' · ' + stepLabel + roundHint) + '</div>' +
+              '<div class="resume-snippet">' + escapeHtml(getCardTitle(recCard)) + '</div>' +
+            '</div>' +
+            '<div class="resume-actions">' +
+              (isViewingOtherCard
+                ? '<button type="button" class="btn-primary" id="btnResumeRecommended">继续这张</button>'
+                : '') +
+              '<button type="button" class="btn-ghost" id="btnStartNewCard">另起一条</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderTopicBannerHtml(card) {
+        const title = isComposingNew && !card.title.trim() && !card.quote.trim()
+          ? '新选题（输入内容后自动保存）'
+          : getCardTitle(card);
+        const angleDisplay = formatAngleDisplay(card.angle);
+        const sourceKindLabel = getSourceKindLabel(card);
+        const prog = getProgressInfo(card);
+        const safeUrl = safeExternalUrl(card.sourceUrl);
+
+        return (
+          '<div class="topic-banner">' +
+            '<div class="topic-meta-row">' +
+              '<div class="badge-group">' +
+                '<span class="pill pill-series">' + escapeHtml(getSeriesName(card.seriesId)) + '</span>' +
+                '<span class="pill ' + (prog.isPublished ? 'pill-sage' : 'pill-accent') + '">' +
+                  escapeHtml(sourceKindLabel + ' · ' + prog.label) +
+                '</span>' +
+              '</div>' +
+              '<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
+                '<button type="button" class="btn-outline-accent" id="btnCopyForAi">复制给 AI</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="topic-title">' + escapeHtml(title) + '</div>' +
+            '<div class="topic-angle">' +
+              (angleDisplay ? escapeHtml(angleDisplay) : '<span style="color:var(--text-muted);">（切入角度待补，可在下方基础信息中随时填写）</span>') +
+            '</div>' +
+            '<div class="topic-source-line">' +
+              '<span>来源：' + escapeHtml(card.sourceNote.trim() || '未填写来源说明') + '</span>' +
+              (safeUrl
+                ? '<a class="record-link" href="' + escapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer">查看原帖 ↗</a>'
+                : '') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderAiDrawerHtml(card) {
+        const tested = hasTestActivity(card) || Boolean(card.judgment && card.judgment.trim());
+        const effectiveMode = aiPromptMode === 'auto'
+          ? ((tested || currentNode === 'create' || currentNode === 'insight') ? 'post' : 'pre')
+          : aiPromptMode;
+
+        return (
+          '<details class="fold-box" id="aiCollabFold"' + (card.aiNotes && card.aiNotes.trim() ? ' open' : '') + '>' +
+            '<summary class="fold-summary">' +
+              '<span>AI 协作与回复暂存（不覆盖原始记录）</span>' +
+              '<span style="font-size:12px; color:var(--text-muted);">' +
+                (card.aiNotes && card.aiNotes.trim() ? '已粘回记录' : '按需展开') +
+              '</span>' +
+            '</summary>' +
+            '<div class="fold-body">' +
+              '<div class="action-row" style="margin-top:8px; margin-bottom:10px;">' +
+                '<div class="segmented-control" role="tablist" aria-label="给 AI 的请求模式">' +
+                  '<button type="button" class="segmented-option' + (effectiveMode === 'pre' ? ' is-active' : '') + '" data-ai-mode="pre">实测前：只要下一步与证据</button>' +
+                  '<button type="button" class="segmented-option' + (effectiveMode === 'post' ? ' is-active' : '') + '" data-ai-mode="post">实测后：按图文/口播整草稿</button>' +
+                '</div>' +
+                '<button type="button" class="btn-outline-accent" id="btnCopyForAiInside">复制给 AI</button>' +
+              '</div>' +
+              '<div class="helper-note" style="margin-top:0; margin-bottom:10px;">' +
+                '复制内容会自动带上当前卡的原话、来源、角度、实测记录与判断；缺失项标「待补」，并提醒 AI 不得虚构。' +
+              '</div>' +
+              '<div class="form-group" style="margin-bottom:0;">' +
+                '<label class="form-label" for="inputAiNotes">把 AI 的回复粘回这张卡<span class="opt">独立保存，不会改写你的原话与实测记录</span></label>' +
+                '<textarea id="inputAiNotes" class="textarea-field" style="min-height:92px;" placeholder="把 ChatGPT 或其他 AI 给你的下一步建议、证据清单或草稿建议粘在这里…">' + escapeHtml(card.aiNotes) + '</textarea>' +
+              '</div>' +
+            '</div>' +
+          '</details>'
+        );
+      }
+
+      function renderBasicFieldsFoldHtml(card, defaultOpen) {
+        const seriesOpts = '<option value=""' + (!card.seriesId ? ' selected' : '') + '>暂未分类</option>' +
+          SERIES_LIST.map(function (s) {
+            return '<option value="' + s.id + '"' + (card.seriesId === s.id ? ' selected' : '') + '>' + escapeHtml(s.name) + '</option>';
+          }).join('');
+
+        return (
+          '<details class="fold-box"' + (defaultOpen ? ' open' : '') + '>' +
+            '<summary class="fold-summary">' +
+              '<span>编辑选题基础信息（标题、角度、原话、来源与系列）</span>' +
+              '<span style="font-size:12px; color:var(--text-muted);">展开 / 收起</span>' +
+            '</summary>' +
+            '<div class="fold-body" style="padding-top:12px;">' +
+              '<div class="form-group">' +
+                '<label class="form-label" for="inputCardTitle">标题 / 核心问题</label>' +
+                '<input id="inputCardTitle" type="text" class="input-field" placeholder="例如：怎么让GPT先把问题问清楚再回答？" value="' + escapeHtml(card.title) + '" />' +
+              '</div>' +
+              '<div class="form-group">' +
+                '<label class="form-label" for="inputCardAngle">切入角度<span class="opt">会显示在括号内</span></label>' +
+                '<input id="inputCardAngle" type="text" class="input-field" placeholder="自己还没想清楚需求时，能不能让 GPT 先采访我？" value="' + escapeHtml(card.angle) + '" />' +
+              '</div>' +
+              '<div class="form-group">' +
+                '<label class="form-label" for="inputCardQuote">观众原话 / 真实使用场景<span class="opt">与你的判断、草稿分开保存</span></label>' +
+                '<textarea id="inputCardQuote" class="textarea-field" style="min-height:72px;" placeholder="贴入观众评论原话、GPT 更新要点，或自己使用 GPT 时碰到的真实场景…">' + escapeHtml(card.quote) + '</textarea>' +
+              '</div>' +
+              '<div class="form-row-2">' +
+                '<div class="form-group">' +
+                  '<label class="form-label" for="selectCardSeries">所属系列</label>' +
+                  '<select id="selectCardSeries" class="select-field">' + seriesOpts + '</select>' +
+                '</div>' +
+                '<div class="form-group">' +
+                  '<label class="form-label" for="selectCardSourceKind">来源属性<span class="opt">与进度分开</span></label>' +
+                  '<select id="selectCardSourceKind" class="select-field">' +
+                    '<option value="candidate"' + (card.sourceKind !== 'verified' ? ' selected' : '') + '>候选（暂无可核实原帖）</option>' +
+                    '<option value="verified"' + (card.sourceKind === 'verified' ? ' selected' : '') + '>已核实来源</option>' +
+                  '</select>' +
+                '</div>' +
+              '</div>' +
+              '<div class="form-row-2">' +
+                '<div class="form-group" style="margin-bottom:0;">' +
+                  '<label class="form-label" for="inputCardSourceNote">来源说明</label>' +
+                  '<input id="inputCardSourceNote" type="text" class="input-field" placeholder="作者提出的使用场景，暂无观众原帖" value="' + escapeHtml(card.sourceNote) + '" />' +
+                '</div>' +
+                '<div class="form-group" style="margin-bottom:0;">' +
+                  '<label class="form-label" for="inputCardSourceUrl">原帖 / 更新链接<span class="opt">选填</span></label>' +
+                  '<input id="inputCardSourceUrl" type="url" class="input-field" placeholder="https://..." value="' + escapeHtml(card.sourceUrl) + '" />' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</details>'
+        );
+      }
+
+      function renderScreenshotsHtml(card, roundNum) {
+        const shots = (card.screenshots || []).filter(function (s) { return s.round === roundNum; });
+        const gridHtml = shots.length > 0
+          ? '<div class="screenshot-grid">' + shots.map(function (s) {
+              const src = mediaCache[s.id] || s.inlineDataUrl || '';
+              return (
+                '<div class="shot-thumb">' +
+                  (src
+                    ? '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(s.name) + '" data-preview-shot="' + escapeHtml(s.id) + '" />'
+                    : '<div style="height:92px; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--text-muted);">图片读取中</div>') +
+                  '<div class="shot-thumb-bar">' +
+                    '<span class="shot-name" title="' + escapeHtml(s.name) + '">' + escapeHtml(s.name) + '</span>' +
+                    '<button type="button" class="shot-remove" data-remove-shot="' + escapeHtml(s.id) + '">移除</button>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('') + '</div>'
+          : '';
+
+        return (
+          '<div class="form-group" style="margin-top:14px;">' +
+            '<div class="form-label">第 ' + roundNum + ' 轮截图证据<span class="opt">支持 Ctrl/⌘+V 直接粘贴，或点击选择</span></div>' +
+            '<div class="screenshot-zone" id="shotZone" data-shot-round="' + roundNum + '">' +
+              '<span style="font-size:13px; color:var(--text-sub);">直接在此页面按 ⌘V / Ctrl+V 粘贴截图，或拖入图片</span>' +
+              '<label class="btn-subtle" style="cursor:pointer;">' +
+                '选择截图' +
+                '<input type="file" id="inputShotFile" accept="image/*" multiple style="display:none;" />' +
+              '</label>' +
+            '</div>' +
+            gridHtml +
+          '</div>'
+        );
+      }
+
+      function renderTestNodeHtml(card) {
+        const round = card.activeRound === 2 ? 2 : 1;
+        const isStarter = Boolean(card.isStarter);
+        const promptVal = round === 1 ? card.round1Prompt : card.round2Prompt;
+        const noteVal = round === 1 ? card.round1Note : card.round2Note;
+
+        const copyBtnText = round === 1
+          ? (isStarter ? '复制第一句' : '复制第一轮提示词')
+          : (isStarter ? '复制第二轮完整内容' : '复制第二轮提示词');
+
+        let hintHtml = '';
+        if (isStarter && round === 1) {
+          hintHtml =
+            '<div class="prompt-hint">' +
+              '<p>新开一个对话发送这一句，保留回复第一屏，看看 GPT 有没有先问问题。</p>' +
+              '<p style="color:var(--text-muted);">只点复制或打开 ChatGPT 不代表实测完成；记录完观察或截图后，再主动进入第二轮。</p>' +
+            '</div>';
+        } else if (isStarter && round === 2) {
+          hintHtml =
+            '<div class="prompt-hint">' +
+              '<p>使用同一个模型，另开新对话，发送上面完整内容并按你的真实情况回答它的追问。</p>' +
+              '<p>留下它的追问，以及两次方案里最值得比较的一处。注意区分「追问方式」与「第二轮补充信息」带来的影响。</p>' +
+              '<p style="color:var(--accent);">思考引导：有没有一个问题，是它问了之后，我才意识到自己没想清楚的？（也允许结论是没差别或更费时间）</p>' +
+            '</div>';
+        } else if (round === 1) {
+          hintHtml =
+            '<div class="prompt-hint">' +
+              '<p>写下你准备发给 GPT 的第一轮提示词，复制后新开对话亲自试一遍，留下第一屏截图与真实观察。</p>' +
+            '</div>';
+        } else {
+          hintHtml =
+            '<div class="prompt-hint">' +
+              '<p>使用同一个模型另开新对话做对照测试，记录两次输出最值得比较的一处差异（也允许结论是没差别）。</p>' +
+            '</div>';
+        }
+
+        const promptBodyHtml = isStarter
+          ? '<div class="prompt-verbatim" id="promptVerbatimDisplay">' + escapeHtml(promptVal) + '</div>'
+          : '<textarea id="inputRoundPrompt" class="textarea-field" style="min-height:84px; font-family:var(--font-serif); font-size:15.5px;" placeholder="写下要发给 GPT 的提示词…">' + escapeHtml(promptVal) + '</textarea>';
+
+        return (
+          '<div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px;">' +
+            '<div class="segmented-control" role="tablist" aria-label="实测轮次">' +
+              '<button type="button" role="tab" class="segmented-option' + (round === 1 ? ' is-active' : '') + '" data-switch-round="1" aria-selected="' + (round === 1) + '">第一轮 · 基线观察</button>' +
+              '<button type="button" role="tab" class="segmented-option' + (round === 2 ? ' is-active' : '') + '" data-switch-round="2" aria-selected="' + (round === 2) + '">第二轮 · 同模型对照</button>' +
+            '</div>' +
+            '<span style="font-size:12px; color:var(--text-muted);">' +
+              (round === 1 ? '先看自然反应，不预设结果' : '同一模型 · 另开新对话') +
+            '</span>' +
+          '</div>' +
+
+          '<div class="prompt-hero">' +
+            '<div class="prompt-hero-top">' +
+              '<span class="prompt-hero-label">' + (round === 1 ? '第一轮发送内容' : '第二轮完整发送内容') + '</span>' +
+              '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+                '<button type="button" class="btn-primary" id="btnCopyRoundPrompt">' + escapeHtml(copyBtnText) + '</button>' +
+                '<a class="btn-outline-accent" href="' + CHATGPT_URL + '" target="_blank" rel="noopener noreferrer" id="btnOpenChatGPT">打开 ChatGPT ↗</a>' +
+              '</div>' +
+            '</div>' +
+            promptBodyHtml +
+            hintHtml +
+          '</div>' +
+
+          '<div class="form-group">' +
+            '<label class="form-label" for="inputRoundNote">' +
+              (round === 1 ? '第一轮真实观察' : '第二轮追问记录与两次对比') +
+              '<span class="opt">输入即自动保存</span>' +
+            '</label>' +
+            '<textarea id="inputRoundNote" class="textarea-field" style="min-height:104px;" placeholder="' +
+              (round === 1
+                ? 'GPT 实际怎么回的？有没有先问问题，还是直接给了方案？记下最真实的第一屏表现…'
+                : '它问了哪些问题？有没有哪一个问题让你意识到自己原本没想清楚？两次方案最值得比较的一处是什么？') +
+            '">' + escapeHtml(noteVal) + '</textarea>' +
+          '</div>' +
+
+          renderScreenshotsHtml(card, round) +
+
+          '<div class="action-row">' +
+            (round === 1
+              ? '<button type="button" class="btn-outline-accent" id="btnNextRound">进入第二轮对照 →</button>'
+              : '<button type="button" class="btn-outline-accent" id="btnGoInsight">写下我的独特判断 →</button>' +
+                '<button type="button" class="btn-subtle" data-switch-round="1">← 回看第一轮</button>') +
+          '</div>' +
+
+          renderAiDrawerHtml(card) +
+          renderBasicFieldsFoldHtml(card, false)
+        );
+      }
+
+      function renderObserveOrExploreHtml(card, mode) {
+        const isObserve = mode === 'observe';
+        const seriesOpts = '<option value=""' + (!card.seriesId ? ' selected' : '') + '>暂未分类</option>' +
+          SERIES_LIST.map(function (s) {
+            return '<option value="' + s.id + '"' + (card.seriesId === s.id ? ' selected' : '') + '>' + escapeHtml(s.name) + '</option>';
+          }).join('');
+
+        return (
+          '<div class="panel-header" style="margin-bottom:14px;">' +
+            '<div>' +
+              '<div class="panel-title">' + (isObserve ? '向外观察：收录观众原话、评论或更新' : '向内探索：记录我使用 GPT 的真实场景') + '</div>' +
+              '<div class="panel-desc">' +
+                (isObserve
+                  ? '没有可核实原帖链接时请保持「候选」，不要把推测写成观众评论。'
+                  : '从自己每天真用 GPT 时卡住、惊喜或反复追问的瞬间长出选题。') +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="form-group">' +
+            '<label class="form-label" for="inputCardTitle">选题标题 / 核心问题</label>' +
+            '<input id="inputCardTitle" type="text" class="input-field" placeholder="' + (isObserve ? '把观众关心的问题提炼成一句清楚的标题…' : '例如：怎么让GPT先把问题问清楚再回答？') + '" value="' + escapeHtml(card.title) + '" />' +
+          '</div>' +
+
+          '<div class="form-group">' +
+            '<label class="form-label" for="inputCardQuote">' + (isObserve ? '观众原话 / 评论 / 更新摘录' : '我的真实使用场景') + '<span class="opt">独立保存，不与判断/草稿混淆</span></label>' +
+            '<textarea id="inputCardQuote" class="textarea-field" style="min-height:92px;" placeholder="' + (isObserve ? '原样贴入看到的话、评论或官方更新说明…' : '记下当时你想用 GPT 解决什么具体任务、卡在了哪里…') + '">' + escapeHtml(card.quote) + '</textarea>' +
+          '</div>' +
+
+          '<div class="form-group">' +
+            '<label class="form-label" for="inputCardAngle">切入角度<span class="opt">将显示在括号内</span></label>' +
+            '<input id="inputCardAngle" type="text" class="input-field" placeholder="写下你打算从哪个具体疑问或反差切入…" value="' + escapeHtml(card.angle) + '" />' +
+          '</div>' +
+
+          '<div class="form-row-2">' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="selectCardSeries">所属系列<span class="opt">允许暂未分类</span></label>' +
+              '<select id="selectCardSeries" class="select-field">' + seriesOpts + '</select>' +
+            '</div>' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="selectCardSourceKind">来源属性<span class="opt">与进度分开</span></label>' +
+              '<select id="selectCardSourceKind" class="select-field">' +
+                '<option value="candidate"' + (card.sourceKind !== 'verified' ? ' selected' : '') + '>候选（暂无可核实原帖）</option>' +
+                '<option value="verified"' + (card.sourceKind === 'verified' ? ' selected' : '') + '>已核实来源</option>' +
+              '</select>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="form-row-2">' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="inputCardSourceNote">来源说明</label>' +
+              '<input id="inputCardSourceNote" type="text" class="input-field" placeholder="' + (isObserve ? '例如：抖音评论区 / OpenAI 更新日志' : '作者提出的使用场景，暂无观众原帖') + '" value="' + escapeHtml(card.sourceNote) + '" />' +
+            '</div>' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="inputCardSourceUrl">来源链接<span class="opt">选填</span></label>' +
+              '<input id="inputCardSourceUrl" type="url" class="input-field" placeholder="https://..." value="' + escapeHtml(card.sourceUrl) + '" />' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="action-row">' +
+            '<button type="button" class="btn-primary" data-goto-node="test">去「我拿 GPT 试了试」→</button>' +
+            '<button type="button" class="btn-ghost" data-goto-node="judge">先评估值不值得试</button>' +
+          '</div>' +
+
+          renderAiDrawerHtml(card)
+        );
+      }
+
+      function renderJudgeNodeHtml(card) {
+        const dec = card.worthDecision || '';
+        return (
+          '<div class="panel-header" style="margin-bottom:14px;">' +
+            '<div>' +
+              '<div class="panel-title">这个问题值得我亲自试吗？</div>' +
+              '<div class="panel-desc">不追热点凑数，先想清楚普通 GPT 用户到底在意什么、要拿什么证据说话。</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="form-group">' +
+            '<div class="form-label">你的判断</div>' +
+            '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+              '<button type="button" class="btn-subtle' + (dec === 'yes' ? ' is-selected' : '') + '" data-worth-dec="yes">值得亲自试</button>' +
+              '<button type="button" class="btn-subtle' + (dec === 'hold' ? ' is-selected' : '') + '" data-worth-dec="hold">先放墙上观察</button>' +
+              '<button type="button" class="btn-subtle' + (dec === 'drop' ? ' is-selected' : '') + '" data-worth-dec="drop">暂时不做</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="form-group">' +
+            '<label class="form-label" for="inputWorthReason">为什么试 / 打算验证什么证据？<span class="opt">可先点上方「复制给 AI」请它只建议一个下一步</span></label>' +
+            '<textarea id="inputWorthReason" class="textarea-field" style="min-height:106px;" placeholder="例如：验证同一模型下，先让它逐个提问再出方案，和直接要方案到底差在哪里…">' + escapeHtml(card.worthReason) + '</textarea>' +
+          '</div>' +
+
+          '<div class="action-row">' +
+            '<button type="button" class="btn-primary" data-goto-node="test">开始实测 · 我拿 GPT 试了试 →</button>' +
+          '</div>' +
+
+          renderAiDrawerHtml(card) +
+          renderBasicFieldsFoldHtml(card, false)
+        );
+      }
+
+      function renderInsightNodeHtml(card) {
+        const hasTest = hasTestActivity(card);
+        const testSummaryHtml = hasTest
+          ? '<details class="fold-box" style="margin-top:0; margin-bottom:16px;">' +
+              '<summary class="fold-summary"><span>展开对照我的实测记录（截图 ' + (card.screenshots || []).length + ' 张）</span><span>查看</span></summary>' +
+              '<div class="fold-body" style="padding-top:10px; font-size:13.5px; color:var(--text-sub); line-height:1.7;">' +
+                (card.round1Note.trim() ? '<p><strong style="color:var(--text-main);">第一轮：</strong>' + escapeHtml(card.round1Note) + '</p>' : '') +
+                (card.round2Note.trim() ? '<p style="margin-top:8px;"><strong style="color:var(--text-main);">第二轮：</strong>' + escapeHtml(card.round2Note) + '</p>' : '') +
+              '</div>' +
+            '</details>'
+          : '<div class="helper-note" style="margin-top:0; margin-bottom:14px;">你还没有记录实测观察，也可以先记下初步想法，再回到「我拿 GPT 试了试」补证据。</div>';
+
+        const guideText = card.isStarter
+          ? '核心自问：有没有一个问题，是它问了之后，我才意识到自己没想清楚的？也允许结论是「没差别」或「更费时间」。请区分「追问方式」与「第二轮补充信息」的影响。'
+          : '只写你亲自试完才有的真实判断：哪里真的省事、哪里翻车、边界在哪，允许结论是「没差别」或「不值」。';
+
+        return (
+          '<div class="panel-header" style="margin-bottom:12px;">' +
+            '<div>' +
+              '<div class="panel-title">我有什么独特的判断？</div>' +
+              '<div class="panel-desc">' + escapeHtml(guideText) + '</div>' +
+            '</div>' +
+          '</div>' +
+
+          testSummaryHtml +
+
+          '<div class="form-group">' +
+            '<label class="form-label" for="inputJudgment">我的真实判断<span class="opt">与原话、AI 回复分开保存</span></label>' +
+            '<textarea id="inputJudgment" class="textarea-field" style="min-height:132px;" placeholder="写下你亲自试完之后最想告诉观众的一句实话…">' + escapeHtml(card.judgment) + '</textarea>' +
+          '</div>' +
+
+          '<div class="action-row">' +
+            '<button type="button" class="btn-primary" data-goto-node="create">做成图文或口播 →</button>' +
+            '<button type="button" class="btn-ghost" data-goto-node="test">← 回到实测补证据</button>' +
+          '</div>' +
+
+          renderAiDrawerHtml(card) +
+          renderBasicFieldsFoldHtml(card, false)
+        );
+      }
+
+      function renderCreateNodeHtml(card) {
+        const fmt = card.preferredFormat === 'article' ? 'article' : 'script';
+        const activeDraft = fmt === 'article' ? card.draftArticle : card.draftScript;
+        const safePubUrl = safeExternalUrl(card.publishUrl);
+
+        return (
+          '<div class="panel-header" style="margin-bottom:14px;">' +
+            '<div>' +
+              '<div class="panel-title">做成图文或口播</div>' +
+              '<div class="panel-desc">图文和口播草稿分开保存，互不覆盖。只有你主动确认已在抖音发布，才标记为「已发」。</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">' +
+            '<div class="segmented-control" role="tablist" aria-label="草稿形式">' +
+              '<button type="button" role="tab" class="segmented-option' + (fmt === 'script' ? ' is-active' : '') + '" data-draft-fmt="script" aria-selected="' + (fmt === 'script') + '">口播草稿' + (card.draftScript.trim() ? ' · 已有' : '') + '</button>' +
+              '<button type="button" role="tab" class="segmented-option' + (fmt === 'article' ? ' is-active' : '') + '" data-draft-fmt="article" aria-selected="' + (fmt === 'article') + '">图文草稿' + (card.draftArticle.trim() ? ' · 已有' : '') + '</button>' +
+            '</div>' +
+            '<button type="button" class="btn-outline-accent" id="btnCopyCurrentDraft">复制' + (fmt === 'article' ? '图文' : '口播') + '草稿</button>' +
+          '</div>' +
+
+          '<div class="form-group">' +
+            '<label class="form-label" for="inputActiveDraft">' +
+              (fmt === 'article' ? '抖音图文草稿（封面句 + 分页要点 + 实测证据）' : '抖音口播草稿（开头钩子 + 亲测过程 + 真实判断）') +
+              '<span class="opt">自动保存</span>' +
+            '</label>' +
+            '<textarea id="inputActiveDraft" class="textarea-field" style="min-height:156px;" placeholder="' +
+              (fmt === 'article' ? '写下图文每一页要讲什么，配上哪张实测截图…' : '像对着朋友说话一样写下口播稿，先抛真实问题，再亮亲测证据和判断…') +
+            '">' + escapeHtml(activeDraft) + '</textarea>' +
+          '</div>' +
+
+          '<div class="helper-note" style="margin-top:-6px;">复制草稿、保存草稿、跳转或试剪都不算已发布。</div>' +
+
+          '<div class="divider"></div>' +
+
+          '<div class="form-group" style="margin-bottom:10px;">' +
+            '<label class="form-label" for="inputPublishUrl">抖音已发作品链接<span class="opt">选填，发完后可随时补充或修改</span></label>' +
+            '<input id="inputPublishUrl" type="url" class="input-field" placeholder="https://www.douyin.com/..." value="' + escapeHtml(card.publishUrl) + '" />' +
+            (safePubUrl
+              ? '<div style="margin-top:6px;"><a class="record-link" href="' + escapeHtml(safePubUrl) + '" target="_blank" rel="noopener noreferrer">打开已发作品链接 ↗</a></div>'
+              : '') +
+          '</div>' +
+
+          '<div class="action-row">' +
+            (!card.published
+              ? '<button type="button" class="btn-primary" id="btnConfirmPublish">确认已在抖音发布</button>'
+              : '<span class="pill pill-sage">已确认发布 · ' + escapeHtml(formatTime(card.publishedAt || card.updatedAt)) + '</span>' +
+                '<button type="button" class="btn-outline-accent" data-goto-node="feedback">去记录观众反馈 →</button>' +
+                '<button type="button" class="btn-subtle" id="btnUndoPublish">撤销已发（改回未发）</button>') +
+          '</div>' +
+
+          renderAiDrawerHtml(card) +
+          renderBasicFieldsFoldHtml(card, false)
+        );
+      }
+
+      function renderFeedbackNodeHtml(activeCard) {
+        const publishedList = getPublishedCards();
+        const isCurrentPublished = activeCard && !isComposingNew && activeCard.published;
+
+        let currentHtml = '';
+        if (isCurrentPublished) {
+          const safeUrl = safeExternalUrl(activeCard.publishUrl);
+          currentHtml =
+            '<div class="form-group">' +
+              '<label class="form-label" for="inputActiveFeedback">当前作品的真实反馈<span class="opt">评论区追问、质疑或新选题线索</span></label>' +
+              '<textarea id="inputActiveFeedback" class="textarea-field" style="min-height:108px;" placeholder="观众在评论区问了什么？有没有不同意见，或者值得再测一次的新场景？">' + escapeHtml(activeCard.feedbackText) + '</textarea>' +
+            '</div>' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="inputFeedbackPubUrl">抖音作品链接<span class="opt">选填</span></label>' +
+              '<input id="inputFeedbackPubUrl" type="url" class="input-field" placeholder="https://www.douyin.com/..." value="' + escapeHtml(activeCard.publishUrl) + '" />' +
+              (safeUrl ? '<div style="margin-top:6px;"><a class="record-link" href="' + escapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer">打开作品链接 ↗</a></div>' : '') +
+            '</div>' +
+            '<div class="action-row">' +
+              '<button type="button" class="btn-outline-accent" id="btnNewFromFeedback">顺着观众反馈另起新选题</button>' +
+              '<button type="button" class="btn-subtle" id="btnUndoPublish">撤销已发状态</button>' +
+            '</div>';
+        } else {
+          currentHtml =
+            '<div class="helper-note" style="margin-top:0; margin-bottom:14px;">' +
+              '当前选中的卡片尚未确认发布。你可以在「做成图文或口播」里手动确认已发，或在下方直接给其他已发作品补记反馈。' +
+            '</div>';
+        }
+
+        const otherPublished = publishedList.filter(function (c) {
+          return !isCurrentPublished || c.id !== activeCard.id;
+        });
+
+        const listHtml = publishedList.length === 0
+          ? '<div class="empty-hint">还没有已确认发布的作品。确认在抖音发布后，作品会汇总到这里供你随时补记观众反馈。</div>'
+          : (otherPublished.length > 0
+              ? '<div class="divider"></div>' +
+                '<div style="font-size:14px; font-weight:600; color:var(--text-main); margin-bottom:10px;">其他已发作品（' + otherPublished.length + '）</div>' +
+                otherPublished.map(function (c) {
+                  const sUrl = safeExternalUrl(c.publishUrl);
+                  return (
+                    '<div class="feedback-item">' +
+                      '<div class="feedback-meta">' +
+                        '<span>' + escapeHtml(getSeriesName(c.seriesId)) + ' · 发布于 ' + escapeHtml(formatTime(c.publishedAt || c.updatedAt)) + '</span>' +
+                        '<button type="button" class="btn-subtle" data-open-feedback-card="' + escapeHtml(c.id) + '">切换到这张</button>' +
+                      '</div>' +
+                      '<div style="font-family:var(--font-serif); font-size:15.5px; color:var(--text-main); margin-bottom:6px;">' + escapeHtml(getCardTitle(c)) + '</div>' +
+                      (sUrl ? '<div style="margin-bottom:8px;"><a class="record-link" href="' + escapeHtml(sUrl) + '" target="_blank" rel="noopener noreferrer">查看抖音作品 ↗</a></div>' : '') +
+                      '<textarea class="textarea-field" style="min-height:70px;" data-other-feedback="' + escapeHtml(c.id) + '" placeholder="补记这条作品的真实观众反馈…">' + escapeHtml(c.feedbackText) + '</textarea>' +
+                    '</div>'
+                  );
+                }).join('')
+              : '');
+
+        return (
+          '<div class="panel-header" style="margin-bottom:12px;">' +
+            '<div>' +
+              '<div class="panel-title">发布后观众怎么说？</div>' +
+              '<div class="panel-desc">已发作品不会打断你的未完成续做队列，随时可以在这里或收录墙回看并补记反馈。</div>' +
+            '</div>' +
+          '</div>' +
+          currentHtml +
+          listHtml
+        );
+      }
+
+      function renderPositioningNodeHtml() {
+        const recCard = getRecommendedCard();
+        return (
+          '<div class="panel-card">' +
+            '<div class="panel-header">' +
+              '<div>' +
+                '<div class="panel-title">为什么别人要关注我？</div>' +
+                '<div class="panel-desc">想让人记住的两句话。随时可编辑，输入即自动保存，并与顶部「账号定位」同步。</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="inputPosInlineMain">核心认知（两句话）</label>' +
+              '<textarea id="inputPosInlineMain" class="textarea-field" style="min-height:106px; font-family:var(--font-serif); font-size:16px;">' + escapeHtml(state.positioningMain) + '</textarea>' +
+            '</div>' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="inputPosInlineNote">创作边界备注<span class="opt">30 天试行原则</span></label>' +
+              '<textarea id="inputPosInlineNote" class="textarea-field" style="min-height:84px;">' + escapeHtml(state.positioningNote) + '</textarea>' +
+            '</div>' +
+            '<div class="action-row">' +
+              (recCard
+                ? '<button type="button" class="btn-primary" id="btnBackToActiveFromPos">回到当前选题继续</button>'
+                : '<button type="button" class="btn-primary" id="btnNewFromPos">新建一条选题</button>') +
+              '<button type="button" class="btn-ghost" data-goto-node="observe">去「向外观察」</button>' +
+              '<button type="button" class="btn-ghost" data-goto-node="explore">去「向内探索」</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderWorkspace() {
+        const container = document.getElementById('workspaceArea');
+        if (!container) return;
+
+        let html = renderResumeBarHtml();
+
+        if (currentNode === 'positioning') {
+          html += renderPositioningNodeHtml();
+          container.innerHTML = html;
+          bindWorkspaceEvents();
+          return;
+        }
+
+        const card = getWorkingCard();
+
+        if (!card) {
+          if (currentNode === 'feedback') {
+            html += '<div class="panel-card">' + renderFeedbackNodeHtml(null) + '</div>';
+          } else {
+            html +=
+              '<div class="panel-card">' +
+                '<div class="panel-header">' +
+                  '<div>' +
+                    '<div class="panel-title">当前还没有选中的未完成选题</div>' +
+                    '<div class="panel-desc">点击下方按钮另起一条，或者从收录墙挑一张卡片继续。</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="action-row">' +
+                  '<button type="button" class="btn-primary" id="btnEmptyCreate">新建一条选题</button>' +
+                  '<button type="button" class="btn-ghost" id="btnEmptyJumpWall">去收录墙看看 ↓</button>' +
+                '</div>' +
+              '</div>';
+          }
+          container.innerHTML = html;
+          bindWorkspaceEvents();
+          return;
+        }
+
+        let innerHtml = renderTopicBannerHtml(card);
+        if (currentNode === 'observe') {
+          innerHtml += renderObserveOrExploreHtml(card, 'observe');
+        } else if (currentNode === 'explore') {
+          innerHtml += renderObserveOrExploreHtml(card, 'explore');
+        } else if (currentNode === 'judge') {
+          innerHtml += renderJudgeNodeHtml(card);
+        } else if (currentNode === 'test') {
+          innerHtml += renderTestNodeHtml(card);
+        } else if (currentNode === 'insight') {
+          innerHtml += renderInsightNodeHtml(card);
+        } else if (currentNode === 'create') {
+          innerHtml += renderCreateNodeHtml(card);
+        } else if (currentNode === 'feedback') {
+          innerHtml += renderFeedbackNodeHtml(card);
+        } else {
+          innerHtml += renderTestNodeHtml(card);
+        }
+
+        html += '<div class="panel-card">' + innerHtml + '</div>';
+        container.innerHTML = html;
+        bindWorkspaceEvents();
+      }
+
+      /* =========================================================
+         9. 工作区事件绑定（实时保存，不串卡）
+         ========================================================= */
+      function updateWorkingCardField(mutator, refreshWall, refreshBanner) {
+        const wasComposing = isComposingNew;
+        const card = materializeStagedCardIfNeeded();
+        if (!card) return;
+        mutator(card);
+        card.updatedAt = Date.now();
+        if (currentNode !== 'positioning') {
+          card.lastNode = currentNode;
+          state.lastNode = currentNode;
+        }
+        saveState();
+        updateFlowNodes();
+        if (refreshWall) renderWall();
+        if (wasComposing || refreshBanner) {
+          refreshTopicBannerLive(card);
+          refreshResumeBarLive();
+        }
+      }
+
+      function refreshTopicBannerLive(card) {
+        const banner = document.querySelector('.topic-banner');
+        if (!banner || !card) return;
+        const temp = document.createElement('div');
+        temp.innerHTML = renderTopicBannerHtml(card);
+        const newBanner = temp.firstElementChild;
+        if (newBanner) {
+          banner.replaceWith(newBanner);
+          const btnAi = document.getElementById('btnCopyForAi');
+          if (btnAi) {
+            btnAi.addEventListener('click', function () {
+              copyText(buildAiPrompt(getWorkingCard(), aiPromptMode), '已复制给 AI（缺失项已标待补）');
+            });
+          }
+        }
+      }
+
+      function refreshResumeBarLive() {
+        const oldBar = document.getElementById('resumeBar');
+        if (!oldBar) return;
+        const temp = document.createElement('div');
+        temp.innerHTML = renderResumeBarHtml();
+        const newBar = temp.firstElementChild;
+        if (newBar) {
+          oldBar.replaceWith(newBar);
+          bindResumeBarEvents();
+        }
+      }
+
+      function bindResumeBarEvents() {
+        const btnRec = document.getElementById('btnResumeRecommended');
+        if (btnRec) {
+          btnRec.addEventListener('click', function () {
+            discardEmptyStagedCard();
+            const rec = getRecommendedCard();
+            if (!rec) return;
+            state.activeCardId = rec.id;
+            currentNode = rec.lastNode && NODE_LABELS[rec.lastNode] ? rec.lastNode : 'test';
+            state.lastNode = currentNode;
+            saveState();
+            updateFlowNodes();
+            renderWorkspace();
+            renderWall();
+          });
+        }
+
+        const btnNew = document.getElementById('btnStartNewCard');
+        if (btnNew) {
+          btnNew.addEventListener('click', function () {
+            startComposingNewCard('explore');
+          });
+        }
+
+        const btnGoFb = document.getElementById('btnGoFeedbackFromResume');
+        if (btnGoFb) {
+          btnGoFb.addEventListener('click', function () {
+            selectNode('feedback');
+          });
+        }
+      }
+
+      function startComposingNewCard(branch) {
+        discardEmptyStagedCard();
+        const entry = branch === 'observe' ? 'observe' : 'explore';
+        isComposingNew = true;
+        stagedCard = createBlankCard({
+          entryBranch: entry,
+          lastNode: entry,
+          sourceKind: 'candidate'
+        });
+        currentNode = entry;
+        updateFlowNodes();
+        renderWorkspace();
+        renderWall();
+        setTimeout(function () {
+          const titleInput = document.getElementById('inputCardTitle');
+          if (titleInput) titleInput.focus();
+        }, 40);
+      }
+
+      function bindWorkspaceEvents() {
+        bindResumeBarEvents();
+
+        // 定位节点内联编辑
+        const posMain = document.getElementById('inputPosInlineMain');
+        const posNote = document.getElementById('inputPosInlineNote');
+        if (posMain) {
+          posMain.addEventListener('input', function () {
+            state.positioningMain = posMain.value;
+            saveState();
+          });
+        }
+        if (posNote) {
+          posNote.addEventListener('input', function () {
+            state.positioningNote = posNote.value;
+            saveState();
+          });
+        }
+        const btnBackFromPos = document.getElementById('btnBackToActiveFromPos');
+        if (btnBackFromPos) {
+          btnBackFromPos.addEventListener('click', function () {
+            const rec = getRecommendedCard();
+            if (rec) {
+              state.activeCardId = rec.id;
+              currentNode = rec.lastNode || 'test';
+              state.lastNode = currentNode;
+              saveState();
+              updateFlowNodes();
+              renderWorkspace();
+            }
+          });
+        }
+        const btnNewFromPos = document.getElementById('btnNewFromPos');
+        if (btnNewFromPos) {
+          btnNewFromPos.addEventListener('click', function () {
+            startComposingNewCard('explore');
+          });
+        }
+
+        // 空状态按钮
+        const btnEmptyCreate = document.getElementById('btnEmptyCreate');
+        if (btnEmptyCreate) {
+          btnEmptyCreate.addEventListener('click', function () {
+            startComposingNewCard('explore');
+          });
+        }
+        const btnEmptyJumpWall = document.getElementById('btnEmptyJumpWall');
+        if (btnEmptyJumpWall) {
+          btnEmptyJumpWall.addEventListener('click', function () {
+            const wall = document.getElementById('wallSection');
+            if (wall) wall.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+
+        // 节点跳转按钮
+        document.querySelectorAll('[data-goto-node]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const target = btn.getAttribute('data-goto-node');
+            selectNode(target);
+          });
+        });
+
+        // 复制给 AI
+        const btnCopyAi = document.getElementById('btnCopyForAi');
+        if (btnCopyAi) {
+          btnCopyAi.addEventListener('click', function () {
+            copyText(buildAiPrompt(getWorkingCard(), aiPromptMode), '已复制给 AI（缺失项已标待补）');
+          });
+        }
+        const btnCopyAiInside = document.getElementById('btnCopyForAiInside');
+        if (btnCopyAiInside) {
+          btnCopyAiInside.addEventListener('click', function () {
+            copyText(buildAiPrompt(getWorkingCard(), aiPromptMode), '已复制给 AI（缺失项已标待补）');
+          });
+        }
+        document.querySelectorAll('[data-ai-mode]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            aiPromptMode = btn.getAttribute('data-ai-mode');
+            renderWorkspace();
+          });
+        });
+        const inputAiNotes = document.getElementById('inputAiNotes');
+        if (inputAiNotes) {
+          inputAiNotes.addEventListener('input', function () {
+            updateWorkingCardField(function (c) { c.aiNotes = inputAiNotes.value; }, false, false);
+          });
+        }
+
+        // 基础信息字段（向外观察 / 向内探索 / 折叠编辑区共用）
+        const inputTitle = document.getElementById('inputCardTitle');
+        if (inputTitle) {
+          inputTitle.addEventListener('input', function () {
+            updateWorkingCardField(function (c) { c.title = inputTitle.value; }, true, true);
+          });
+        }
+        const inputAngle = document.getElementById('inputCardAngle');
+        if (inputAngle) {
+          inputAngle.addEventListener('input', function () {
+            updateWorkingCardField(function (c) { c.angle = inputAngle.value; }, true, true);
+          });
+        }
+        const inputQuote = document.getElementById('inputCardQuote');
+        if (inputQuote) {
+          inputQuote.addEventListener('input', function () {
+            updateWorkingCardField(function (c) { c.quote = inputQuote.value; }, true, true);
+          });
+        }
+        const selectSeries = document.getElementById('selectCardSeries');
+        if (selectSeries) {
+          selectSeries.addEventListener('change', function () {
+            updateWorkingCardField(function (c) { c.seriesId = selectSeries.value; }, true, true);
+          });
+        }
+        const selectSourceKind = document.getElementById('selectCardSourceKind');
+        if (selectSourceKind) {
+          selectSourceKind.addEventListener('change', function () {
+            const val = selectSourceKind.value;
+            const urlEl = document.getElementById('inputCardSourceUrl');
+            const noteEl = document.getElementById('inputCardSourceNote');
+            const hasUrl = urlEl && Boolean(safeExternalUrl(urlEl.value));
+            const hasNote = noteEl && Boolean(noteEl.value.trim());
+            if (val === 'verified' && !hasUrl && !hasNote) {
+              showToast('没有可核实来源或原帖链接时，会自动按「候选」显示');
+            }
+            updateWorkingCardField(function (c) { c.sourceKind = val; }, true, true);
+          });
+        }
+        const inputSourceNote = document.getElementById('inputCardSourceNote');
+        if (inputSourceNote) {
+          inputSourceNote.addEventListener('input', function () {
+            updateWorkingCardField(function (c) { c.sourceNote = inputSourceNote.value; }, true, true);
+          });
+        }
+        const inputSourceUrl = document.getElementById('inputCardSourceUrl');
+        if (inputSourceUrl) {
+          inputSourceUrl.addEventListener('input', function () {
+            updateWorkingCardField(function (c) { c.sourceUrl = inputSourceUrl.value; }, true, true);
+          });
+        }
+
+        // 评估节点
+        document.querySelectorAll('[data-worth-dec]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const val = btn.getAttribute('data-worth-dec');
+            updateWorkingCardField(function (c) { c.worthDecision = val; }, false, false);
+            renderWorkspace();
+          });
+        });
+        const inputWorthReason = document.getElementById('inputWorthReason');
+        if (inputWorthReason) {
+          inputWorthReason.addEventListener('input', function () {
+            updateWorkingCardField(function (c) { c.worthReason = inputWorthReason.value; }, false, false);
+          });
+        }
+
+        // 实测节点：轮次切换、复制提示词、观察输入、截图
+        document.querySelectorAll('[data-switch-round]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const targetRound = Number(btn.getAttribute('data-switch-round')) === 2 ? 2 : 1;
+            const card = getWorkingCard();
+            if (!card) return;
+            card.activeRound = targetRound;
+            if (!isComposingNew) {
+              card.updatedAt = Date.now();
+              card.lastNode = 'test';
+              state.lastNode = 'test';
+              saveState();
+            }
+            renderWorkspace();
+          });
+        });
+
+        const btnNextRound = document.getElementById('btnNextRound');
+        if (btnNextRound) {
+          btnNextRound.addEventListener('click', function () {
+            const card = getWorkingCard();
+            if (!card) return;
+            card.activeRound = 2;
+            if (!isComposingNew) {
+              card.updatedAt = Date.now();
+              card.lastNode = 'test';
+              state.lastNode = 'test';
+              saveState();
+            }
+            renderWorkspace();
+            showToast('已进入第二轮对照（使用同一模型、另开新对话）');
+          });
+        }
+
+        const btnGoInsight = document.getElementById('btnGoInsight');
+        if (btnGoInsight) {
+          btnGoInsight.addEventListener('click', function () {
+            selectNode('insight');
+          });
+        }
+
+        const btnCopyPrompt = document.getElementById('btnCopyRoundPrompt');
+        if (btnCopyPrompt) {
+          btnCopyPrompt.addEventListener('click', function () {
+            const card = getWorkingCard();
+            if (!card) return;
+            const text = card.activeRound === 2 ? card.round2Prompt : card.round1Prompt;
+            copyText(
+              text,
+              card.activeRound === 1
+                ? '已复制第一轮内容（复制不算实测完成）'
+                : '已复制第二轮完整内容（复制不算实测完成）'
+            );
+          });
+        }
+
+        const inputRoundPrompt = document.getElementById('inputRoundPrompt');
+        if (inputRoundPrompt) {
+          inputRoundPrompt.addEventListener('input', function () {
+            updateWorkingCardField(function (c) {
+              if (c.activeRound === 2) c.round2Prompt = inputRoundPrompt.value;
+              else c.round1Prompt = inputRoundPrompt.value;
+            }, false, false);
+          });
+        }
+
+        const inputRoundNote = document.getElementById('inputRoundNote');
+        if (inputRoundNote) {
+          inputRoundNote.addEventListener('input', function () {
+            updateWorkingCardField(function (c) {
+              if (c.activeRound === 2) c.round2Note = inputRoundNote.value;
+              else c.round1Note = inputRoundNote.value;
+            }, true, true);
+          });
+        }
+
+        const inputShotFile = document.getElementById('inputShotFile');
+        if (inputShotFile) {
+          inputShotFile.addEventListener('change', function (e) {
+            const card = getWorkingCard();
+            if (!card) return;
+            addScreenshotsToCard(e.target.files, card.activeRound);
+            e.target.value = '';
+          });
+        }
+
+        const shotZone = document.getElementById('shotZone');
+        if (shotZone) {
+          shotZone.addEventListener('dragover', function (e) {
+            e.preventDefault();
+            shotZone.classList.add('is-dragover');
+          });
+          shotZone.addEventListener('dragleave', function () {
+            shotZone.classList.remove('is-dragover');
+          });
+          shotZone.addEventListener('drop', function (e) {
+            e.preventDefault();
+            shotZone.classList.remove('is-dragover');
+            const card = getWorkingCard();
+            if (!card) return;
+            addScreenshotsToCard(e.dataTransfer && e.dataTransfer.files, card.activeRound);
+          });
+        }
+
+        document.querySelectorAll('[data-preview-shot]').forEach(function (img) {
+          img.addEventListener('click', function () {
+            const id = img.getAttribute('data-preview-shot');
+            const src = mediaCache[id] || img.getAttribute('src');
+            if (!src) return;
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxTitle').textContent = img.getAttribute('alt') || '截图预览';
+            document.getElementById('modalLightbox').classList.add('open');
+          });
+        });
+
+        document.querySelectorAll('[data-remove-shot]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-remove-shot');
+            const card = getWorkingCard();
+            if (!card) return;
+            card.screenshots = (card.screenshots || []).filter(function (s) { return s.id !== id; });
+            card.updatedAt = Date.now();
+            idbDeleteImage(id);
+            saveState();
+            renderWorkspace();
+            renderWall();
+            showToast('已移除截图');
+          });
+        });
+
+        // 独特判断节点
+        const inputJudgment = document.getElementById('inputJudgment');
+        if (inputJudgment) {
+          inputJudgment.addEventListener('input', function () {
+            updateWorkingCardField(function (c) { c.judgment = inputJudgment.value; }, true, true);
+          });
+        }
+
+        // 做成图文或口播节点
+        document.querySelectorAll('[data-draft-fmt]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const fmt = btn.getAttribute('data-draft-fmt') === 'article' ? 'article' : 'script';
+            const card = getWorkingCard();
+            if (!card) return;
+            card.preferredFormat = fmt;
+            if (!isComposingNew) {
+              card.updatedAt = Date.now();
+              saveState();
+            }
+            renderWorkspace();
+          });
+        });
+
+        const inputActiveDraft = document.getElementById('inputActiveDraft');
+        if (inputActiveDraft) {
+          inputActiveDraft.addEventListener('input', function () {
+            updateWorkingCardField(function (c) {
+              if (c.preferredFormat === 'article') c.draftArticle = inputActiveDraft.value;
+              else c.draftScript = inputActiveDraft.value;
+            }, true, true);
+          });
+        }
+
+        const btnCopyDraft = document.getElementById('btnCopyCurrentDraft');
+        if (btnCopyDraft) {
+          btnCopyDraft.addEventListener('click', function () {
+            const card = getWorkingCard();
+            if (!card) return;
+            const text = card.preferredFormat === 'article' ? card.draftArticle : card.draftScript;
+            copyText(text, '已复制草稿（未标记为已发布）');
+          });
+        }
+
+        const inputPublishUrl = document.getElementById('inputPublishUrl');
+        if (inputPublishUrl) {
+          inputPublishUrl.addEventListener('input', function () {
+            updateWorkingCardField(function (c) { c.publishUrl = inputPublishUrl.value; }, true, false);
+          });
+        }
+
+        const btnConfirmPublish = document.getElementById('btnConfirmPublish');
+        if (btnConfirmPublish) {
+          btnConfirmPublish.addEventListener('click', function () {
+            const card = materializeStagedCardIfNeeded();
+            if (!card) return;
+            if (!cardHasAnyUserInput(card)) {
+              showToast('先写下选题或草稿内容，再确认发布');
+              return;
+            }
+            card.published = true;
+            card.publishedAt = Date.now();
+            card.updatedAt = Date.now();
+            card.lastNode = 'feedback';
+            state.lastNode = 'create';
+            saveState();
+            updateFlowNodes();
+            renderWorkspace();
+            renderWall();
+            showToast('已确认在抖音发布（下次打开将优先推荐未完成卡片）');
+          });
+        }
+
+        const btnUndoPublish = document.getElementById('btnUndoPublish');
+        if (btnUndoPublish) {
+          btnUndoPublish.addEventListener('click', function () {
+            const card = getWorkingCard();
+            if (!card || isComposingNew) return;
+            card.published = false;
+            card.updatedAt = Date.now();
+            currentNode = 'create';
+            card.lastNode = 'create';
+            state.lastNode = 'create';
+            saveState();
+            updateFlowNodes();
+            renderWorkspace();
+            renderWall();
+            showToast('已撤销发布标记，已切回「做成图文或口播」');
+          });
+        }
+
+        // 反馈节点
+        const inputActiveFb = document.getElementById('inputActiveFeedback');
+        if (inputActiveFb) {
+          inputActiveFb.addEventListener('input', function () {
+            updateWorkingCardField(function (c) {
+              c.feedbackText = inputActiveFb.value;
+              c.feedbackUpdatedAt = Date.now();
+            }, true, false);
+          });
+        }
+
+        const inputFbPubUrl = document.getElementById('inputFeedbackPubUrl');
+        if (inputFbPubUrl) {
+          inputFbPubUrl.addEventListener('input', function () {
+            updateWorkingCardField(function (c) { c.publishUrl = inputFbPubUrl.value; }, true, false);
+          });
+        }
+
+        const btnNewFromFb = document.getElementById('btnNewFromFeedback');
+        if (btnNewFromFb) {
+          btnNewFromFb.addEventListener('click', function () {
+            const card = getWorkingCard();
+            const seedQuote = card && card.feedbackText.trim()
+              ? '来自上条作品观众反馈：\n' + card.feedbackText.trim()
+              : '';
+            discardEmptyStagedCard();
+            isComposingNew = true;
+            stagedCard = createBlankCard({
+              entryBranch: 'observe',
+              lastNode: 'observe',
+              quote: seedQuote,
+              sourceKind: 'candidate',
+              sourceNote: card ? ('延伸自已发作品：' + getCardTitle(card)) : ''
+            });
+            currentNode = 'observe';
+            updateFlowNodes();
+            renderWorkspace();
+            showToast('已顺着反馈另起新选题');
+          });
+        }
+
+        document.querySelectorAll('[data-open-feedback-card]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            discardEmptyStagedCard();
+            const id = btn.getAttribute('data-open-feedback-card');
+            state.activeCardId = id;
+            currentNode = 'feedback';
+            state.lastNode = 'feedback';
+            saveState();
+            updateFlowNodes();
+            renderWorkspace();
+            renderWall();
+          });
+        });
+
+        document.querySelectorAll('[data-other-feedback]').forEach(function (ta) {
+          ta.addEventListener('input', function () {
+            const id = ta.getAttribute('data-other-feedback');
+            const c = getCardById(id);
+            if (!c) return;
+            c.feedbackText = ta.value;
+            c.feedbackUpdatedAt = Date.now();
+            c.updatedAt = Date.now();
+            saveState();
+          });
+        });
+      }
+
+      /* =========================================================
+         10. 渲染下方：收录墙（筛选 + 多列浮卡）
+         ========================================================= */
+      function renderWall() {
+        const total = state.cards.length;
+        const navBtn = document.getElementById('btnJumpWall');
+        const countEl = document.getElementById('wallCountLabel');
+        if (navBtn) navBtn.textContent = total > 0 ? ('收录墙 · ' + total) : '收录墙';
+        if (countEl) countEl.textContent = total > 0 ? ('共 ' + total + ' 条') : '';
+
+        // 筛选条
+        const filterBar = document.getElementById('seriesFilterBar');
+        const descLine = document.getElementById('seriesDescLine');
+        const activeFilter = state.activeSeriesFilter || 'all';
+
+        const unclassifiedCount = state.cards.filter(function (c) { return !c.seriesId; }).length;
+        const chips = [{ id: 'all', name: '全部', count: total, desc: '全部已收录素材（含暂未分类）。' }];
+        SERIES_LIST.forEach(function (s) {
+          const cnt = state.cards.filter(function (c) { return c.seriesId === s.id; }).length;
+          chips.push({ id: s.id, name: s.name, count: cnt, desc: s.name + ' —— ' + s.desc });
+        });
+        if (unclassifiedCount > 0) {
+          chips.push({ id: 'unclassified', name: '暂未分类', count: unclassifiedCount, desc: '先收进来、还没归入具体系列的素材。' });
+        }
+
+        if (filterBar) {
+          filterBar.innerHTML = chips.map(function (ch) {
+            const isAct = activeFilter === ch.id;
+            return (
+              '<button type="button" role="tab" class="series-chip' + (isAct ? ' is-active' : '') + '" data-series-filter="' + ch.id + '" aria-selected="' + isAct + '">' +
+                '<span>' + escapeHtml(ch.name) + '</span>' +
+                '<span class="series-chip-count">' + ch.count + '</span>' +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        const currentChip = chips.find(function (ch) { return ch.id === activeFilter; }) || chips[0];
+        if (descLine) {
+          descLine.textContent = currentChip ? currentChip.desc : '';
+        }
+
+        // 过滤后的卡片列表
+        const filtered = state.cards
+          .filter(function (c) {
+            if (activeFilter === 'all') return true;
+            if (activeFilter === 'unclassified') return !c.seriesId;
+            return c.seriesId === activeFilter;
+          })
+          .slice()
+          .sort(function (a, b) { return (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0); });
+
+        const board = document.getElementById('wallBoard');
+        if (!board) return;
+
+        if (filtered.length === 0) {
+          board.innerHTML =
+            '<div class="wall-empty">' +
+              '<div class="wall-empty-title">这个分类下还没有素材</div>' +
+              '<div class="wall-empty-desc">可以在上方快速收录框贴一句话，或切回「全部」查看已有选题。</div>' +
+            '</div>';
+          bindWallEvents();
+          return;
+        }
+
+        board.innerHTML =
+          '<div class="wall-masonry">' +
+            filtered.map(function (c) {
+              const isActive = !isComposingNew && state.activeCardId === c.id;
+              const prog = getProgressInfo(c);
+              const srcKind = getSourceKindLabel(c);
+              const angleStr = formatAngleDisplay(c.angle);
+              const safeUrl = safeExternalUrl(c.sourceUrl);
+              const isConfirmDel = pendingDeleteCardId === c.id;
+              const showQuoteBody = c.quote && c.quote.trim() && c.quote.trim() !== c.title.trim();
+
+              return (
+                '<article class="wall-card' + (isActive ? ' is-current-active' : '') + '" data-wall-card="' + escapeHtml(c.id) + '">' +
+                  '<div class="wall-card-top">' +
+                    '<span class="wall-card-series">' + escapeHtml(getSeriesName(c.seriesId)) + '</span>' +
+                    '<span class="wall-card-status' + (prog.isPublished ? ' is-published' : '') + '">' +
+                      escapeHtml(srcKind + ' · ' + prog.label) +
+                    '</span>' +
+                  '</div>' +
+                  '<div class="wall-card-title">' + escapeHtml(getCardTitle(c)) + '</div>' +
+                  (showQuoteBody
+                    ? '<div class="wall-card-quote">' + escapeHtml(c.quote.trim()) + '</div>'
+                    : '') +
+                  (angleStr
+                    ? '<div class="wall-card-angle">' + escapeHtml(angleStr) + '</div>'
+                    : '') +
+                  '<div class="wall-card-source">' +
+                    '<span>' + escapeHtml(c.sourceNote.trim() || '未填写来源') + '</span>' +
+                    (safeUrl
+                      ? '<a class="record-link" href="' + escapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer" data-stop-card="1">来源 ↗</a>'
+                      : '') +
+                  '</div>' +
+                  '<div class="wall-card-footer">' +
+                    '<span class="wall-card-time">' + escapeHtml(formatTime(c.updatedAt || c.createdAt)) + '</span>' +
+                    '<div class="wall-card-actions">' +
+                      '<button type="button" class="wall-action-btn' + (prog.isPublished ? ' is-sage' : '') + '" data-card-action="' + escapeHtml(c.id) + '" data-action-node="' + prog.actionNode + '">' +
+                        escapeHtml(prog.actionLabel) +
+                      '</button>' +
+                      '<button type="button" class="btn-danger-text" data-card-delete="' + escapeHtml(c.id) + '">' +
+                        (isConfirmDel ? '确认删？' : '删除') +
+                      '</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</article>'
+              );
+            }).join('') +
+          '</div>';
+
+        bindWallEvents();
+      }
+
+      function openCardInWorkspace(cardId, targetNode) {
+        discardEmptyStagedCard();
+        const card = getCardById(cardId);
+        if (!card) return;
+        pendingDeleteCardId = null;
+        state.activeCardId = card.id;
+        const prog = getProgressInfo(card);
+        const resolvedNode = targetNode && NODE_LABELS[targetNode]
+          ? targetNode
+          : (card.lastNode && NODE_LABELS[card.lastNode] ? card.lastNode : prog.actionNode);
+        currentNode = resolvedNode;
+        card.lastNode = resolvedNode;
+        state.lastNode = resolvedNode;
+        saveState();
+        updateFlowNodes();
+        renderWorkspace();
+        renderWall();
+        const ws = document.getElementById('workspaceArea');
+        if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function bindWallEvents() {
+        document.querySelectorAll('[data-series-filter]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.activeSeriesFilter = btn.getAttribute('data-series-filter') || 'all';
+            pendingDeleteCardId = null;
+            saveState();
+            renderWall();
+          });
+        });
+
+        document.querySelectorAll('[data-stop-card]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.stopPropagation();
+          });
+        });
+
+        document.querySelectorAll('[data-card-action]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-card-action');
+            const node = btn.getAttribute('data-action-node');
+            openCardInWorkspace(id, node);
+          });
+        });
+
+        document.querySelectorAll('[data-wall-card]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            const id = el.getAttribute('data-wall-card');
+            openCardInWorkspace(id, null);
+          });
+        });
+
+        document.querySelectorAll('[data-card-delete]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-card-delete');
+            if (pendingDeleteCardId !== id) {
+              pendingDeleteCardId = id;
+              renderWall();
+              return;
+            }
+            const idx = state.cards.findIndex(function (c) { return c.id === id; });
+            if (idx !== -1) {
+              const removed = state.cards[idx];
+              (removed.screenshots || []).forEach(function (s) { idbDeleteImage(s.id); });
+              state.cards.splice(idx, 1);
+              if (state.activeCardId === id) {
+                const next = getRecommendedCard();
+                state.activeCardId = next ? next.id : null;
+              }
+              pendingDeleteCardId = null;
+              saveState();
+              updateFlowNodes();
+              renderWorkspace();
+              renderWall();
+              showToast('已删除该条素材');
+            }
+          });
+        });
+      }
+
+      /* =========================================================
+         11. 流程节点切换（不建重复卡，不丢输入）
+         ========================================================= */
+      function selectNode(nodeKey) {
+        if (!NODE_LABELS[nodeKey]) return;
+
+        if (isComposingNew && stagedCard) {
+          if (cardHasAnyUserInput(stagedCard)) {
+            materializeStagedCardIfNeeded();
+          } else if (nodeKey !== 'observe' && nodeKey !== 'explore') {
+            // 空白暂存时点去其他节点，如果本来有未完成卡则回到它，不留空白垃圾卡
+            discardEmptyStagedCard();
+          } else {
+            stagedCard.entryBranch = nodeKey;
+            stagedCard.lastNode = nodeKey;
+          }
+        }
+
+        currentNode = nodeKey;
+
+        if (nodeKey !== 'positioning' && !isComposingNew) {
+          const active = getCardById(state.activeCardId);
+          if (active) {
+            active.lastNode = nodeKey;
+          }
+          state.lastNode = nodeKey;
+          saveState();
+        }
+
+        updateFlowNodes();
+        renderWorkspace();
+
+        if (window.innerWidth <= 900) {
+          const ws = document.getElementById('workspaceArea');
+          if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      /* =========================================================
+         12. 备份导出与严格校验导入
+         ========================================================= */
+      function exportBackupJson() {
+        const msgEl = document.getElementById('backupMsg');
+        const confirmEl = document.getElementById('backupConfirmContainer');
+        if (confirmEl) confirmEl.innerHTML = '';
+
+        // 收集当前所有卡片引用的截图
+        const mediaBundle = {};
+        state.cards.forEach(function (c) {
+          (c.screenshots || []).forEach(function (s) {
+            const dataUrl = mediaCache[s.id] || s.inlineDataUrl;
+            if (isValidImageDataUrl(dataUrl)) {
+              mediaBundle[s.id] = dataUrl;
+            }
+          });
+        });
+
+        const backupObj = {
+          appId: APP_ID,
+          appName: APP_NAME,
+          schemaVersion: SCHEMA_VERSION,
+          exportedAt: new Date().toISOString(),
+          state: Object.assign({}, state, {
+            cards: state.cards.map(function (c) {
+              const copy = Object.assign({}, c);
+              copy.screenshots = (c.screenshots || []).map(function (s) {
+                return { id: s.id, name: s.name, round: s.round, createdAt: s.createdAt };
+              });
+              return copy;
+            })
+          }),
+          media: mediaBundle
+        };
+
+        try {
+          const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const dateStr = new Date().toISOString().slice(0, 10);
+          a.href = url;
+          a.download = 'douyin-gpt-wall-backup-' + dateStr + '.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          if (msgEl) {
+            msgEl.style.color = 'var(--sage)';
+            msgEl.textContent = '已导出备份文件（含 ' + state.cards.length + ' 条选题、' + Object.keys(mediaBundle).length + ' 张截图）。';
+          }
+        } catch (err) {
+          if (msgEl) {
+            msgEl.style.color = 'var(--danger)';
+            msgEl.textContent = '导出失败，请重试。';
+          }
+        }
+      }
+
+      function validateImportFileText(text) {
+        let parsed;
+        try {
+          parsed = JSON.parse(text);
+        } catch (e) {
+          return { ok: false, reason: '文件不是有效的 JSON（可能已损坏），已保留现有数据。' };
+        }
+
+        if (!parsed || typeof parsed !== 'object') {
+          return { ok: false, reason: '备份文件结构无效，已保留现有数据。' };
+        }
+
+        // 明确识别 X 站点或其他无标识备份
+        if (parsed.appId !== APP_ID) {
+          if (Array.isArray(parsed.records) && !parsed.appId) {
+            return { ok: false, reason: '检测到这是 X 创作实验或其他应用的备份文件，与「抖音 GPT 创作墙」不兼容，已拒绝导入，现有数据未受影响。' };
+          }
+          return { ok: false, reason: '该备份不属于「抖音 GPT 创作墙」（应用标识不匹配），已拒绝导入，现有数据未受影响。' };
+        }
+
+        if (parsed.schemaVersion !== SCHEMA_VERSION) {
+          return { ok: false, reason: '备份版本号不兼容（当前支持 v' + SCHEMA_VERSION + '），已拒绝导入，现有数据未受影响。' };
+        }
+
+        if (!parsed.state || typeof parsed.state !== 'object' || !Array.isArray(parsed.state.cards)) {
+          return { ok: false, reason: '备份内容缺少有效的选题数据，已拒绝导入，现有数据未受影响。' };
+        }
+
+        const safeMedia = {};
+        if (parsed.media && typeof parsed.media === 'object') {
+          Object.keys(parsed.media).forEach(function (k) {
+            if (isValidImageDataUrl(parsed.media[k])) {
+              safeMedia[k] = parsed.media[k];
+            }
+          });
+        }
+
+        return {
+          ok: true,
+          exportedAt: typeof parsed.exportedAt === 'string' ? parsed.exportedAt : '',
+          state: parsed.state,
+          media: safeMedia
+        };
+      }
+
+      function showImportConfirmation(validated) {
+        pendingImportPayload = validated;
+        const msgEl = document.getElementById('backupMsg');
+        const box = document.getElementById('backupConfirmContainer');
+        if (msgEl) msgEl.textContent = '';
+
+        const cardCount = validated.state.cards.length;
+        const shotCount = Object.keys(validated.media).length;
+        const hasExp = Boolean(validated.state.experience && validated.state.experience.trim());
+        const exportTimeDisplay = validated.exportedAt ? new Date(validated.exportedAt).toLocaleString() : '未知时间';
+
+        box.innerHTML =
+          '<div class="confirm-box">' +
+            '<div class="confirm-box-title">校验通过 · 请确认是否恢复</div>' +
+            '<div class="confirm-box-desc">' +
+              '备份导出时间：' + escapeHtml(exportTimeDisplay) + '<br />' +
+              '将恢复：' + cardCount + ' 条选题、' + shotCount + ' 张截图、账号定位' + (hasExp ? '及创作经验' : '') + '。<br />' +
+              '<span style="color:#F7C7C7;">注意：确认后会覆盖当前浏览器中现有的 ' + state.cards.length + ' 条记录。</span>' +
+            '</div>' +
+            '<div class="action-row" style="margin-top:12px;">' +
+              '<button type="button" class="btn-primary" id="btnConfirmImport">确认恢复并覆盖</button>' +
+              '<button type="button" class="btn-ghost" id="btnCancelImport">取消</button>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById('btnConfirmImport').addEventListener('click', function () {
+          applyConfirmedImport();
+        });
+        document.getElementById('btnCancelImport').addEventListener('click', function () {
+          pendingImportPayload = null;
+          box.innerHTML = '';
+          if (msgEl) {
+            msgEl.style.color = 'var(--text-sub)';
+            msgEl.textContent = '已取消恢复，现有数据保持不变。';
+          }
+        });
+      }
+
+      function applyConfirmedImport() {
+        if (!pendingImportPayload) return;
+        const payload = pendingImportPayload;
+        pendingImportPayload = null;
+
+        const nextState = Object.assign(createDefaultState(), payload.state);
+        nextState.appId = APP_ID;
+        nextState.schemaVersion = SCHEMA_VERSION;
+        nextState.cards = payload.state.cards.map(normalizeCard);
+        if (typeof nextState.positioningMain !== 'string') nextState.positioningMain = DEFAULT_POSITIONING_MAIN;
+        if (typeof nextState.positioningNote !== 'string') nextState.positioningNote = DEFAULT_POSITIONING_NOTE;
+        if (typeof nextState.experience !== 'string') nextState.experience = '';
+
+        idbReplaceAllImages(payload.media).then(function (storedInIdb) {
+          if (!storedInIdb) {
+            nextState.cards.forEach(function (c) {
+              (c.screenshots || []).forEach(function (s) {
+                if (payload.media[s.id]) s.inlineDataUrl = payload.media[s.id];
+              });
+            });
+          }
+
+          state = nextState;
+          isComposingNew = false;
+          stagedCard = null;
+          pendingDeleteCardId = null;
+
+          restoreStartupFocus();
+          saveState();
+          syncModalInputs();
+          updateFlowNodes();
+          renderWorkspace();
+          renderWall();
+
+          const box = document.getElementById('backupConfirmContainer');
+          const msgEl = document.getElementById('backupMsg');
+          if (box) box.innerHTML = '';
+          if (msgEl) {
+            msgEl.style.color = 'var(--sage)';
+            msgEl.textContent = '已成功恢复本地数据（含截图、经验、草稿与续做进度）。';
+          }
+          showToast('备份已恢复');
+        });
+      }
+
+      /* =========================================================
+         13. 启动恢复策略（优先恢复未完成卡，已发卡不自动推荐）
+         ========================================================= */
+      function restoreStartupFocus() {
+        const active = getCardById(state.activeCardId);
+        if (active && !active.published) {
+          currentNode = active.lastNode && NODE_LABELS[active.lastNode] ? active.lastNode : getProgressInfo(active).actionNode;
+          return;
+        }
+        // 已发卡不自动推荐，优先找最近更新的未完成卡
+        const unfinished = getUnfinishedCards();
+        if (unfinished.length > 0) {
+          state.activeCardId = unfinished[0].id;
+          currentNode = unfinished[0].lastNode && NODE_LABELS[unfinished[0].lastNode]
+            ? unfinished[0].lastNode
+            : getProgressInfo(unfinished[0]).actionNode;
+          state.lastNode = currentNode;
+        } else {
+          state.activeCardId = null;
+          currentNode = getPublishedCards().length > 0 ? 'feedback' : 'explore';
+        }
+      }
+
+      function syncModalInputs() {
+        const expEl = document.getElementById('inputExperience');
+        const posMain = document.getElementById('inputPosModalMain');
+        const posNote = document.getElementById('inputPosModalNote');
+        if (expEl) expEl.value = state.experience || '';
+        if (posMain) posMain.value = state.positioningMain || '';
+        if (posNote) posNote.value = state.positioningNote || '';
+      }
+
+      /* =========================================================
+         14. 初始化与全局事件
+         ========================================================= */
+      function init() {
+        loadState();
+        restoreStartupFocus();
+        syncModalInputs();
+        updateFlowNodes();
+        renderWorkspace();
+        renderWall();
+
+        // 异步加载 IndexedDB 中的截图并刷新画面
+        idbLoadAllImages().then(function () {
+          if (currentNode === 'test') {
+            renderWorkspace();
+          }
+        });
+
+        // 顶部快捷导航
+        document.getElementById('btnJumpWall').addEventListener('click', function () {
+          const sec = document.getElementById('wallSection');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        document.getElementById('btnOpenExperience').addEventListener('click', function () {
+          syncModalInputs();
+          document.getElementById('modalExperience').classList.add('open');
+          setTimeout(function () { document.getElementById('inputExperience').focus(); }, 60);
+        });
+
+        document.getElementById('btnOpenPositioning').addEventListener('click', function () {
+          syncModalInputs();
+          document.getElementById('modalPositioning').classList.add('open');
+        });
+
+        document.getElementById('btnOpenBackup').addEventListener('click', function () {
+          document.getElementById('backupMsg').textContent = '';
+          document.getElementById('backupConfirmContainer').innerHTML = '';
+          pendingImportPayload = null;
+          document.getElementById('modalBackup').classList.add('open');
+        });
+
+        // 弹窗输入自动保存
+        document.getElementById('inputExperience').addEventListener('input', function (e) {
+          state.experience = e.target.value;
+          saveState();
+        });
+        document.getElementById('inputPosModalMain').addEventListener('input', function (e) {
+          state.positioningMain = e.target.value;
+          saveState();
+          if (currentNode === 'positioning') renderWorkspace();
+        });
+        document.getElementById('inputPosModalNote').addEventListener('input', function (e) {
+          state.positioningNote = e.target.value;
+          saveState();
+          if (currentNode === 'positioning') renderWorkspace();
+        });
+
+        // 弹窗关闭
+        document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const modalId = btn.getAttribute('data-close-modal');
+            document.getElementById(modalId).classList.remove('open');
+            if (modalId === 'modalBackup') pendingImportPayload = null;
+          });
+        });
+        document.querySelectorAll('.modal-backdrop').forEach(function (bg) {
+          bg.addEventListener('click', function (e) {
+            if (e.target === bg) {
+              bg.classList.remove('open');
+              if (bg.id === 'modalBackup') pendingImportPayload = null;
+            }
+          });
+        });
+
+        // 窄屏折叠流程图开关
+        document.getElementById('btnToggleMobileFlow').addEventListener('click', function () {
+          const col = document.getElementById('flowColumn');
+          const arrow = document.getElementById('mobileFlowArrow');
+          const btn = document.getElementById('btnToggleMobileFlow');
+          const collapsed = col.classList.toggle('is-mobile-collapsed');
+          btn.setAttribute('aria-expanded', String(!collapsed));
+          arrow.textContent = collapsed ? '▾' : '▴';
+          updateFlowNodes();
+        });
+
+        // 左侧流程图节点点击
+        document.querySelectorAll('.flow-node').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectNode(btn.getAttribute('data-node'));
+          });
+        });
+
+        // 收录墙顶部快速收录
+        const quickText = document.getElementById('wallQuickText');
+        const quickAngle = document.getElementById('wallQuickAngle');
+        const quickSource = document.getElementById('wallQuickSource');
+        const quickUrl = document.getElementById('wallQuickUrl');
+        const quickSeries = document.getElementById('wallQuickSeries');
+        const quickSourceKind = document.getElementById('wallQuickSourceKind');
+
+        function handleWallQuickAdd() {
+          const text = quickText.value.trim();
+          if (!text) {
+            showToast('先贴一句原话或写下使用场景吧');
+            quickText.focus();
+            return;
+          }
+          const rawUrl = quickUrl.value.trim();
+          const validUrl = safeExternalUrl(rawUrl);
+          const sourceNote = quickSource.value.trim();
+          // 没有可核实来源链接或说明时，不伪装成已核实来源，自动标候选
+          let kind = quickSourceKind.value === 'verified' ? 'verified' : 'candidate';
+          let downgraded = false;
+          if (kind === 'verified' && !validUrl) {
+            kind = 'candidate';
+            downgraded = true;
+          }
+
+          const firstLine = text.split(/\n/)[0].trim();
+          const title = firstLine.length > 44 ? firstLine.slice(0, 44) + '…' : firstLine;
+          const newCard = createBlankCard({
+            title: title,
+            quote: text,
+            angle: quickAngle.value.trim(),
+            seriesId: quickSeries.value,
+            sourceKind: kind,
+            sourceNote: sourceNote || (validUrl ? '外部来源链接' : '随手收录，暂无观众原帖'),
+            sourceUrl: rawUrl,
+            entryBranch: validUrl ? 'observe' : 'explore',
+            lastNode: 'test'
+          });
+
+          state.cards.unshift(newCard);
+          // 如果当前没有未完成卡，顺手设为推荐但不覆盖正在编辑的卡
+          if (!state.activeCardId && !isComposingNew) {
+            state.activeCardId = newCard.id;
+            currentNode = 'test';
+          }
+          saveState();
+
+          quickText.value = '';
+          quickAngle.value = '';
+          quickSource.value = '';
+          quickUrl.value = '';
+          quickSeries.value = '';
+          quickSourceKind.value = 'candidate';
+          pendingDeleteCardId = null;
+
+          updateFlowNodes();
+          renderWorkspace();
+          renderWall();
+          showToast(downgraded ? '未附有效原帖链接，已按「候选」收入墙中' : '已收进收录墙（可在上方继续或稍后再补）');
+        }
+
+        document.getElementById('btnWallQuickAdd').addEventListener('click', handleWallQuickAdd);
+        quickText.addEventListener('keydown', function (e) {
+          if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+            e.preventDefault();
+            handleWallQuickAdd();
+          }
+        });
+
+        // 实测节点下支持全局 Ctrl/⌘+V 粘贴截图
+        document.addEventListener('paste', function (e) {
+          if (currentNode !== 'test') return;
+          const items = e.clipboardData && e.clipboardData.items;
+          if (!items) return;
+          const imageFiles = [];
+          for (let i = 0; i < items.length; i++) {
+            if (items[i].type && items[i].type.indexOf('image/') === 0) {
+              const f = items[i].getAsFile();
+              if (f) imageFiles.push(f);
+            }
+          }
+          if (imageFiles.length > 0) {
+            e.preventDefault();
+            const card = getWorkingCard();
+            if (card) addScreenshotsToCard(imageFiles, card.activeRound);
+          }
+        });
+
+        // 备份导出与导入
+        document.getElementById('btnExportJson').addEventListener('click', exportBackupJson);
+        document.getElementById('inputImportJson').addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function () {
+            const result = validateImportFileText(String(reader.result || ''));
+            const msgEl = document.getElementById('backupMsg');
+            const confirmEl = document.getElementById('backupConfirmContainer');
+            if (!result.ok) {
+              pendingImportPayload = null;
+              if (confirmEl) confirmEl.innerHTML = '';
+              if (msgEl) {
+                msgEl.style.color = 'var(--danger)';
+                msgEl.textContent = result.reason;
+              }
+              return;
+            }
+            showImportConfirmation(result);
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
