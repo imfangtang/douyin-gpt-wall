@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23191816'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='%23E2AE6E' stroke-opacity='0.5' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='-apple-system,PingFang SC,sans-serif' font-size='26' font-weight='700' fill='%23E2AE6E'%3EG%3C/text%3E%3C/svg%3E" />
   <style>
     /* =========================================================
-       视觉设计 Token：严格沿用第一版暖炭黑底、柔白字、暖金
+       视觉设计 Token：严格沿用现有深色暖金、字号、留白与细线
        ========================================================= */
     :root {
       --bg-canvas: #111110;
@@ -15,6 +15,18 @@
       --bg-surface-hover: #21201D;
       --bg-inset: #131211;
       --bg-card-alt: #1C1A17;
+      --bg-topbar: rgba(17, 17, 16, 0.88);
+      --bg-accent-node: #1F1C17;
+      --bg-hover-soft: rgba(244, 238, 228, 0.06);
+      --bg-ghost: rgba(244, 238, 228, 0.025);
+      --bg-ghost-hover: rgba(244, 238, 228, 0.055);
+      --bg-subtle-hover: rgba(244, 238, 228, 0.04);
+      --bg-pick-hover: #171614;
+      --bg-memo: #141311;
+      --bg-modal-backdrop: rgba(8, 8, 7, 0.78);
+      --bg-shot: #0D0C0B;
+      --bg-empty: rgba(25, 24, 22, 0.42);
+      --bg-glow: rgba(226, 174, 110, 0.065);
 
       --border-subtle: rgba(244, 238, 228, 0.08);
       --border-medium: rgba(244, 238, 228, 0.16);
@@ -22,8 +34,10 @@
       --line-flow: rgba(242, 236, 226, 0.22);
 
       --text-main: #F2EFE9;
+      --text-soft: #DDD8CE;
       --text-sub: #A8A298;
       --text-muted: #868077;
+      --text-alert: #F7C7C7;
 
       --accent: #E2AE6E;
       --accent-hover: #EBC088;
@@ -38,6 +52,10 @@
       --danger: #E07B7B;
       --danger-soft: rgba(224, 123, 123, 0.12);
       --danger-border: rgba(224, 123, 123, 0.38);
+
+      --slot-opinion-bg: linear-gradient(180deg, rgba(244, 238, 228, 0.022) 0%, rgba(244, 238, 228, 0) 55%), #161513;
+      --slot-hotspot-bg: linear-gradient(180deg, rgba(244, 238, 228, 0.055) 0%, rgba(244, 238, 228, 0.015) 60%), #1E1D1A;
+      --slot-video-bg: linear-gradient(180deg, rgba(226, 174, 110, 0.04) 0%, rgba(226, 174, 110, 0) 55%), #191816;
 
       --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
       --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
@@ -56,6 +74,59 @@
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* 白天版：温润羊皮纸浅色主题（护眼低眩光、保留暖金克制感） */
+    html[data-theme="light"] {
+      --bg-canvas: #F5F1E9;
+      --bg-surface: #FCF9F4;
+      --bg-surface-hover: #F3EDE3;
+      --bg-inset: #EFEAE0;
+      --bg-card-alt: #F8F4EC;
+      --bg-topbar: rgba(245, 241, 233, 0.9);
+      --bg-accent-node: #FBF2E1;
+      --bg-hover-soft: rgba(31, 28, 24, 0.055);
+      --bg-ghost: rgba(31, 28, 24, 0.03);
+      --bg-ghost-hover: rgba(31, 28, 24, 0.065);
+      --bg-subtle-hover: rgba(31, 28, 24, 0.045);
+      --bg-pick-hover: #E7E0D3;
+      --bg-memo: #F0EBE1;
+      --bg-modal-backdrop: rgba(25, 21, 16, 0.42);
+      --bg-shot: #E7E1D6;
+      --bg-empty: rgba(252, 249, 244, 0.72);
+      --bg-glow: rgba(182, 116, 40, 0.085);
+
+      --border-subtle: rgba(31, 28, 24, 0.09);
+      --border-medium: rgba(31, 28, 24, 0.17);
+      --border-strong: rgba(31, 28, 24, 0.28);
+      --line-flow: rgba(31, 28, 24, 0.24);
+
+      --text-main: #1E1B17;
+      --text-soft: #3B352D;
+      --text-sub: #5E574D;
+      --text-muted: #827A6E;
+      --text-alert: #9C2F2F;
+
+      --accent: #B57326;
+      --accent-hover: #9C601B;
+      --accent-ink: #FFFDF9;
+      --accent-soft: rgba(181, 115, 38, 0.11);
+      --accent-border: rgba(181, 115, 38, 0.4);
+
+      --sage: #2F7A52;
+      --sage-soft: rgba(47, 122, 82, 0.10);
+      --sage-border: rgba(47, 122, 82, 0.30);
+
+      --danger: #C04A4A;
+      --danger-soft: rgba(192, 74, 74, 0.10);
+      --danger-border: rgba(192, 74, 74, 0.32);
+
+      --slot-opinion-bg: linear-gradient(180deg, rgba(31, 28, 24, 0.03) 0%, rgba(31, 28, 24, 0) 55%), #F4EFE6;
+      --slot-hotspot-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.22) 60%), #FFFDF9;
+      --slot-video-bg: linear-gradient(180deg, rgba(181, 115, 38, 0.055) 0%, rgba(181, 115, 38, 0) 55%), #FCF9F4;
+
+      --shadow-card: 0 8px 24px rgba(45, 35, 20, 0.06);
+      --shadow-float: 0 16px 36px rgba(45, 35, 20, 0.12);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -69,7 +140,7 @@
     html, body {
       min-height: 100%;
       background-color: var(--bg-canvas);
-      background-image: radial-gradient(ellipse 80% 420px at 50% -120px, rgba(226, 174, 110, 0.065), transparent 72%);
+      background-image: radial-gradient(ellipse 80% 420px at 50% -120px, var(--bg-glow), transparent 72%);
       background-repeat: no-repeat;
       color: var(--text-main);
       font-family: var(--font-sans);
@@ -105,7 +176,7 @@
       display: none;
       background: var(--danger-soft);
       border-bottom: 1px solid var(--danger-border);
-      color: #F7C7C7;
+      color: var(--text-alert);
       font-size: var(--fs-sm);
       padding: 10px 20px;
       text-align: center;
@@ -124,7 +195,7 @@
       justify-content: space-between;
       gap: 16px;
       padding: 13px 24px;
-      background: rgba(17, 17, 16, 0.88);
+      background: var(--bg-topbar);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
@@ -165,7 +236,7 @@
     }
 
     .local-note.is-error {
-      color: #F7C7C7;
+      color: var(--text-alert);
     }
 
     .local-note.is-error .save-dot {
@@ -192,7 +263,28 @@
 
     .nav-link:hover {
       color: var(--text-main);
-      background: rgba(244, 238, 228, 0.06);
+      background: var(--bg-hover-soft);
+    }
+
+    .theme-toggle {
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      color: var(--text-sub);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-ghost);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .theme-toggle:hover {
+      color: var(--text-main);
+      border-color: var(--border-medium);
+      background: var(--bg-ghost-hover);
     }
 
     .nav-link-accent {
@@ -205,7 +297,7 @@
     }
 
     /* =========================================================
-       按钮系统（仅用于收录墙与弹窗操作）
+       按钮系统
        ========================================================= */
     .btn-primary {
       font-size: var(--fs-sm);
@@ -230,6 +322,26 @@
       transform: translateY(0);
     }
 
+    .btn-outline-accent {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .btn-outline-accent:hover {
+      background: rgba(226, 174, 110, 0.18);
+      border-color: rgba(226, 174, 110, 0.62);
+    }
+
     .btn-ghost {
       font-size: var(--fs-sm);
       font-weight: 500;
@@ -237,7 +349,7 @@
       padding: 7px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-subtle);
-      background: rgba(244, 238, 228, 0.025);
+      background: var(--bg-ghost);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -248,7 +360,7 @@
     .btn-ghost:hover {
       color: var(--text-main);
       border-color: var(--border-medium);
-      background: rgba(244, 238, 228, 0.055);
+      background: var(--bg-ghost-hover);
     }
 
     .btn-subtle {
@@ -268,7 +380,7 @@
     .btn-subtle:hover {
       color: var(--text-main);
       border-color: var(--border-medium);
-      background: rgba(244, 238, 228, 0.04);
+      background: var(--bg-subtle-hover);
     }
 
     .btn-danger-text {
@@ -285,14 +397,83 @@
     }
 
     /* =========================================================
-       主容器与顶部两张静态图（桌面 58:42，顶端对齐）
+       主容器
        ========================================================= */
     .page-container {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 28px 24px 96px;
+      padding: 20px 24px 96px;
     }
 
+    /* =========================================================
+       我的创作约定（站名下方紧凑展示，本站加重，另一站弱化，就地可编辑）
+       ========================================================= */
+    .creed-strip {
+      background: linear-gradient(180deg, rgba(226, 174, 110, 0.045) 0%, rgba(226, 174, 110, 0) 65%), var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
+      margin-bottom: 26px;
+    }
+
+    .creed-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .creed-label {
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    .creed-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .creed-line-primary {
+      font-size: var(--fs-base);
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .creed-line-secondary {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .creed-quotes {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      color: var(--text-soft);
+      line-height: 1.72;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .creed-editor {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* =========================================================
+       顶部两张静态图（保留现有 V3 58:42 比例、曲线与节点）
+       ========================================================= */
     .diagrams-layout {
       display: grid;
       grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
@@ -312,9 +493,6 @@
       margin-bottom: 14px;
     }
 
-    /* =========================================================
-       复用第一版流程图视觉原件（纯静态，无悬浮按钮感/点击态/选中态）
-       ========================================================= */
     .flow-canvas {
       width: 100%;
       display: flex;
@@ -338,7 +516,7 @@
 
     .flow-node-accent {
       max-width: 280px;
-      background: #1F1C17;
+      background: var(--bg-accent-node);
       border-color: var(--accent-border);
       box-shadow: 0 0 0 1px rgba(226, 174, 110, 0.16), var(--shadow-card);
     }
@@ -417,7 +595,6 @@
       text-align: center;
     }
 
-    /* 右图：定位卡片与五行静态列表 */
     .positioning-node {
       text-align: left;
       padding: 16px 18px;
@@ -477,11 +654,251 @@
     }
 
     /* =========================================================
-       下方收录墙：唯一的日常工作区
+       今日精选一行三格（位于收录墙输入框之上，按北京时间分日）
+       ========================================================= */
+    .picks-section {
+      margin-top: 42px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border-subtle);
+      scroll-margin-top: 74px;
+    }
+
+    .picks-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .picks-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .picks-heading {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .picks-date-tag {
+      font-size: var(--fs-xs);
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .picks-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .picks-date-select {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: var(--fs-xs);
+      color: var(--text-sub);
+      outline: none;
+    }
+
+    .picks-date-select:focus {
+      border-color: var(--accent-border);
+      color: var(--text-main);
+    }
+
+    .picks-date-select option {
+      background: var(--bg-surface);
+      color: var(--text-main);
+    }
+
+    .picks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .pick-slot {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 15px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 180ms var(--ease-out);
+      min-height: 228px;
+    }
+
+    .pick-slot:hover {
+      border-color: var(--border-medium);
+    }
+
+    .pick-slot.is-filled {
+      border-color: var(--accent-border);
+    }
+
+    .pick-slot[data-slot="opinion"] {
+      background: var(--slot-opinion-bg);
+    }
+
+    .pick-slot[data-slot="hotspot"] {
+      background: var(--slot-hotspot-bg);
+    }
+
+    .pick-slot[data-slot="video"] {
+      background: var(--slot-video-bg);
+    }
+
+    .pick-slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .pick-slot-type {
+      font-size: var(--fs-base);
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .pick-slot-style-cue {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .pick-slot-question {
+      font-size: var(--fs-sm);
+      color: var(--accent);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .pick-empty-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pick-empty-hint {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .pick-filled-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pick-work-card {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .pick-work-card:hover {
+      border-color: var(--accent-border);
+      background: var(--bg-pick-hover);
+    }
+
+    .pick-work-title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .pick-work-snippet {
+      margin-top: 5px;
+      font-size: var(--fs-xs);
+      color: var(--text-sub);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .pick-status-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .state-pill {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-sub);
+      background: var(--bg-ghost);
+    }
+
+    .state-pill.is-picked {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .state-pill.is-done {
+      color: var(--text-main);
+      border-color: var(--border-medium);
+    }
+
+    .state-pill.is-published {
+      color: var(--sage);
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+    }
+
+    .pick-slot-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pick-slot-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================
+       下方收录墙（紧接在今日精选之下）
        ========================================================= */
     .wall-section {
-      margin-top: 46px;
-      padding-top: 34px;
+      margin-top: 28px;
+      padding-top: 24px;
       border-top: 1px solid var(--border-subtle);
       scroll-margin-top: 74px;
     }
@@ -491,13 +908,13 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
     .wall-heading {
       font-family: var(--font-serif);
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 600;
       letter-spacing: -0.015em;
       color: var(--text-main);
@@ -519,13 +936,12 @@
       color: var(--text-sub);
     }
 
-    /* 轻量一行收录框 */
     .wall-composer {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 14px 16px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       transition: border-color 180ms var(--ease-out);
     }
 
@@ -612,7 +1028,6 @@
       color: var(--text-muted);
     }
 
-    /* 多列浮卡墙 */
     .wall-masonry {
       column-count: 3;
       column-gap: 18px;
@@ -627,7 +1042,7 @@
       border-radius: var(--radius-lg);
       padding: 20px 20px 16px;
       box-shadow: var(--shadow-card);
-      transition: border-color 180ms var(--ease-out);
+      transition: border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
     }
 
     .wall-card:nth-child(3n+2) {
@@ -636,6 +1051,11 @@
 
     .wall-card:hover {
       border-color: var(--border-medium);
+    }
+
+    .wall-card.is-highlighted {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(226, 174, 110, 0.25), var(--shadow-float);
     }
 
     .wall-card-body {
@@ -693,7 +1113,6 @@
       font-size: 11.5px;
     }
 
-    /* 卡片内按时间顺序展示的回应列表 */
     .responses-block {
       margin-top: 12px;
       padding-top: 10px;
@@ -712,7 +1131,7 @@
 
     .response-text {
       font-size: var(--fs-sm);
-      color: #DDD8CE;
+      color: var(--text-soft);
       line-height: 1.65;
       white-space: pre-wrap;
       word-break: break-word;
@@ -740,7 +1159,6 @@
       color: var(--accent);
     }
 
-    /* 就地回应输入框 */
     .inline-reply-box {
       margin-top: 10px;
       padding: 10px;
@@ -773,7 +1191,6 @@
       gap: 8px;
     }
 
-    /* 卡片底部：三个低调小标签 + 回应 / 编辑 */
     .wall-card-footer {
       margin-top: 14px;
       padding-top: 12px;
@@ -796,7 +1213,7 @@
       font-size: var(--fs-xs);
       font-weight: 500;
       color: var(--text-muted);
-      background: rgba(244, 238, 228, 0.03);
+      background: var(--bg-ghost);
       border: 1px solid var(--border-subtle);
       padding: 4px 9px;
       border-radius: 999px;
@@ -838,9 +1255,9 @@
     .wall-empty {
       border: 1px dashed var(--border-medium);
       border-radius: var(--radius-lg);
-      padding: 44px 24px;
+      padding: 40px 24px;
       text-align: center;
-      background: rgba(25, 24, 22, 0.42);
+      background: var(--bg-empty);
     }
 
     .wall-empty-title {
@@ -856,13 +1273,13 @@
     }
 
     /* =========================================================
-       弹窗（编辑卡片详情、旧资料、经验、备份、图片预览）
+       弹窗（选入/合并作品、打磨作品与版本历史、卡片编辑、经验、备份）
        ========================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 70;
-      background: rgba(8, 8, 7, 0.78);
+      background: var(--bg-modal-backdrop);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
       display: none;
@@ -876,7 +1293,7 @@
     }
 
     .modal-box {
-      width: min(640px, 100%);
+      width: min(660px, 100%);
       max-height: 86vh;
       overflow-y: auto;
       background: var(--bg-surface);
@@ -890,7 +1307,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       gap: 12px;
     }
 
@@ -947,15 +1364,17 @@
       line-height: 1.7;
     }
 
-    .select-field option {
-      background: #191816;
-      color: var(--text-main);
+    .textarea-memo {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.78;
+      background: var(--bg-memo);
     }
 
     .divider {
       height: 1px;
       background: var(--border-subtle);
-      margin: 18px 0;
+      margin: 16px 0;
     }
 
     .action-row {
@@ -964,6 +1383,43 @@
       gap: 10px;
       flex-wrap: wrap;
       margin-top: 12px;
+    }
+
+    .picker-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 150ms var(--ease-out);
+    }
+
+    .picker-option:hover {
+      border-color: var(--border-medium);
+    }
+
+    .picker-option.is-checked {
+      border-color: var(--accent-border);
+      background: rgba(226, 174, 110, 0.06);
+    }
+
+    .picker-option input[type="checkbox"] {
+      margin-top: 4px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .version-item {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: var(--fs-sm);
     }
 
     .legacy-block {
@@ -995,7 +1451,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       overflow: hidden;
-      background: #0D0C0B;
+      background: var(--bg-shot);
     }
 
     .shot-thumb img {
@@ -1010,9 +1466,6 @@
       padding: 4px 6px;
       font-size: 11px;
       color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 4px;
     }
 
     .confirm-box {
@@ -1040,7 +1493,7 @@
       transform: translateX(-50%) translateY(14px);
       z-index: 95;
       background: #24221F;
-      color: var(--text-main);
+      color: #F2EFE9;
       border: 1px solid var(--accent-border);
       padding: 9px 18px;
       border-radius: 999px;
@@ -1059,7 +1512,7 @@
     }
 
     /* =========================================================
-       响应式适配：空间不够就自然换行或改为上下布局，不缩小字号、不挤短连线
+       响应式适配
        ========================================================= */
     @media (max-width: 1040px) {
       .wall-masonry {
@@ -1070,7 +1523,11 @@
     @media (max-width: 980px) {
       .diagrams-layout {
         grid-template-columns: 1fr;
-        gap: 34px;
+        gap: 32px;
+      }
+
+      .picks-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -1098,7 +1555,7 @@
       }
 
       .page-container {
-        padding: 18px 16px 84px;
+        padding: 16px 16px 84px;
       }
 
       .flow-branch-row-3 {
@@ -1121,10 +1578,6 @@
 
       .wall-masonry {
         column-count: 1;
-      }
-
-      .series-static-row {
-        gap: 10px;
       }
     }
 
@@ -1158,17 +1611,22 @@
       <button type="button" class="nav-link nav-link-accent tabular" id="btnJumpWall">收录墙</button>
       <button type="button" class="nav-link" id="btnOpenExperience">我的创作经验</button>
       <button type="button" class="nav-link" id="btnOpenBackup">导出/导入备份</button>
+      <button type="button" class="theme-toggle" id="btnToggleTheme" aria-label="切换白天或夜间主题">☀ 白天版</button>
     </nav>
   </header>
 
   <div class="page-container">
-    <!-- 顶部：两张纯静态图（左宽 58 : 右窄 42，顶端对齐） -->
+    <!-- 站名下紧凑展示「我的创作约定」（本站加重，另一站弱化，常驻可读、就地编辑） -->
+    <section class="creed-strip" id="creedStrip" aria-label="我的创作约定">
+      <!-- 动态渲染 -->
+    </section>
+
+    <!-- 上方两张静态参考图（保留 V3 58:42 比例、第一版曲线与节点） -->
     <section class="diagrams-layout" aria-label="选题与账号方向参考图">
       <!-- 左图：一条 GPT 选题从哪里来？ -->
       <div class="diagram-col" id="leftDiagram">
         <h2 class="diagram-heading">一条 GPT 选题从哪里来？</h2>
         <div class="flow-canvas">
-          <!-- 顶部并列两个节点 -->
           <div class="flow-branch-row">
             <div class="flow-node">
               <div class="node-title">抖音热点榜</div>
@@ -1178,31 +1636,26 @@
             </div>
           </div>
 
-          <!-- 第一版曲线汇合 SVG（高 30px） -->
           <svg class="flow-svg flow-svg-branch" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true">
             <path class="flow-line" d="M 147 0 C 147 16, 300 13, 300 28" />
             <path class="flow-line" d="M 453 0 C 453 16, 300 13, 300 28" />
             <polygon class="flow-arrow" points="300,30 296,24 304,24" />
           </svg>
 
-          <!-- 汇合节点 -->
           <div class="flow-node flow-node-narrow">
             <div class="node-title">这件事和 GPT 用户有什么关系？</div>
             <div class="node-sub">直接相关，或影响怎么用、要不要换、要不要续费</div>
           </div>
 
-          <!-- 第一版垂直连线 SVG（高 20px） -->
           <svg class="flow-svg flow-svg-v" viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true">
             <line class="flow-line" x1="300" y1="0" x2="300" y2="18" />
             <polygon class="flow-arrow" points="300,20 296,14 304,14" />
           </svg>
 
-          <!-- 暖金强调节点 -->
           <div class="flow-node flow-node-accent">
             <div class="node-title">一条 GPT 选题</div>
           </div>
 
-          <!-- 三路分叉 SVG（左右沿用第一版曲线 + 中间直箭头，按三列子节点中心定位，高 30px） -->
           <svg class="flow-svg flow-svg-branch" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true">
             <path class="flow-line" d="M 300 0 C 300 15, 96 11, 96 28" />
             <line class="flow-line" x1="300" y1="0" x2="300" y2="28" />
@@ -1212,7 +1665,6 @@
             <polygon class="flow-arrow" points="504,30 500,24 508,24" />
           </svg>
 
-          <!-- 三个同级形式框（无先后顺序） -->
           <div class="flow-branch-row-3">
             <div class="flow-node">
               <div class="node-title">热点卡</div>
@@ -1236,30 +1688,25 @@
       <div class="diagram-col" id="rightDiagram">
         <h2 class="diagram-heading">为什么关注我？</h2>
         <div class="flow-canvas">
-          <!-- 首框：固定两句定位 -->
           <div class="flow-node positioning-node">
             <div class="positioning-lead">在抖音，想知道GPT又能干什么、怎么用，就来看我。</div>
             <div class="positioning-second">这个人很懂GPT，而且一直在亲自使用。</div>
           </div>
 
-          <!-- 短箭头向下（高 20px） -->
           <svg class="flow-svg flow-svg-v" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
             <line class="flow-line" x1="200" y1="0" x2="200" y2="18" />
             <polygon class="flow-arrow" points="200,20 196.5,14 203.5,14" />
           </svg>
 
-          <!-- 中间节点 -->
           <div class="flow-node">
             <div class="node-title">观众什么时候会想起我？</div>
           </div>
 
-          <!-- 短箭头向下（高 20px） -->
           <svg class="flow-svg flow-svg-v" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
             <line class="flow-line" x1="200" y1="0" x2="200" y2="18" />
             <polygon class="flow-arrow" points="200,20 196.5,14 203.5,14" />
           </svg>
 
-          <!-- 五行静态对齐框 -->
           <div class="series-static-card">
             <div class="series-static-row">
               <span class="series-static-q">更新了，改了什么？</span>
@@ -1288,18 +1735,31 @@
       </div>
     </section>
 
-    <!-- 下方：收录墙（唯一的日常工作区） -->
+    <!-- 今日精选：一行三格（位于收录墙输入框之上，按北京时间分日） -->
+    <section class="picks-section" id="picksSection" aria-label="今日精选">
+      <div class="picks-header">
+        <div class="picks-title-wrap">
+          <h2 class="picks-heading" id="picksHeading">今日精选</h2>
+          <span class="picks-date-tag" id="picksDateLabel"></span>
+        </div>
+        <div class="picks-nav" id="picksDateNav">
+          <!-- 日期切换与往日精选查看 -->
+        </div>
+      </div>
+      <div class="picks-grid" id="picksGrid"></div>
+    </section>
+
+    <!-- 下方收录墙（日常录入、回应与制作标签） -->
     <section class="wall-section" id="wallSection" aria-label="收录墙">
       <div class="wall-header">
         <div>
           <h2 class="wall-heading">
             收录墙<span class="wall-count" id="wallCountLabel"></span>
           </h2>
-          <p class="wall-sub">记下一句热点、问题或想法，随时就地补回应、随手标记已做过哪一种形式。</p>
+          <p class="wall-sub">记下一句热点、问题或想法，随时就地补回应、选入今日精选，或随手标记已做过哪一种形式。</p>
         </div>
       </div>
 
-      <!-- 顶部轻量一行输入 -->
       <div class="wall-composer" id="wallComposerBox">
         <div class="composer-main-row">
           <textarea
@@ -1321,12 +1781,33 @@
         </div>
       </div>
 
-      <!-- 多列浮卡墙 -->
       <div id="wallBoard"></div>
     </section>
   </div>
 
-  <!-- 弹窗：卡片详情与编辑（含手动发布确认、截图与旧版资料找回） -->
+  <!-- 弹窗：从收录墙选入或合并成一个精选作品 -->
+  <div class="modal-backdrop" id="modalPickSlot" role="dialog" aria-modal="true" aria-label="选入今日精选">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="pickModalTitle">选入今日精选</div>
+        <button type="button" class="btn-subtle" data-close-modal="modalPickSlot">关闭</button>
+      </div>
+      <div id="pickModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 弹窗：精选作品打磨、版本留存与独立发布确认 -->
+  <div class="modal-backdrop" id="modalWorkPolish" role="dialog" aria-modal="true" aria-label="打磨精选作品">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="workModalTitle">打磨作品</div>
+        <button type="button" class="btn-subtle" data-close-modal="modalWorkPolish">完成</button>
+      </div>
+      <div id="workModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 弹窗：收录墙卡片详情与编辑 -->
   <div class="modal-backdrop" id="modalCardEdit" role="dialog" aria-modal="true" aria-label="编辑卡片详情">
     <div class="modal-box">
       <div class="modal-header">
@@ -1345,7 +1826,7 @@
         <button type="button" class="btn-subtle" data-close-modal="modalExperience">关闭</button>
       </div>
       <p style="font-size:13px; color:var(--text-sub); margin-bottom:14px;">
-        记录全局的创作规律与真实体感，输入即自动保存在当前浏览器本地。单条选题的具体发现可直接写在卡片「回应」里，不必重复录入。
+        记录全局的创作规律与真实体感，输入即自动保存在当前浏览器本地。
       </p>
       <textarea
         id="inputExperience"
@@ -1356,7 +1837,7 @@
     </div>
   </div>
 
-  <!-- 弹窗：导出与导入备份（含历史资料与旧定位查看） -->
+  <!-- 弹窗：导出与导入备份 -->
   <div class="modal-backdrop" id="modalBackup" role="dialog" aria-modal="true" aria-label="导出与导入备份">
     <div class="modal-box" style="max-width:580px;">
       <div class="modal-header">
@@ -1364,7 +1845,7 @@
         <button type="button" class="btn-subtle" data-close-modal="modalBackup">关闭</button>
       </div>
       <p style="font-size:13px; color:var(--text-sub); margin-bottom:14px;">
-        导出内容覆盖全部卡片、回应、三项制作标记、截图、创作经验以及兼容保留的旧版草稿、定位与发布记录。支持导入 V1 / V2 / V3 备份，恢复前会先校验并请你确认。
+        导出内容覆盖我的创作约定、每日精选（含往日版本）、合并作品与发布记录、全部收录卡片、回应、三项制作标记、截图、创作经验及旧版历史资料。兼容恢复 V1 / V2 / V3 / V4 备份，加载或恢复失败绝不覆盖现有记录。
       </p>
       <div class="action-row" style="margin-top:0; margin-bottom:14px;">
         <button type="button" class="btn-primary" id="btnExportJson">导出 JSON 备份</button>
@@ -1397,17 +1878,53 @@
       'use strict';
 
       /* =========================================================
-         1. 独立常量（兼容 douyin_gpt_wall_v1 与 douyin_gpt_wall_media_v1）
+         1. 独立常量与默认文案（兼容 douyin_gpt_wall_v1 / media_v1）
          ========================================================= */
       const APP_ID = 'douyin-gpt-wall';
       const APP_NAME = '抖音 GPT 创作墙';
-      const SCHEMA_VERSION = 3;
+      const SCHEMA_VERSION = 4;
       const STORAGE_KEY = 'douyin_gpt_wall_v1';
-      const PRE_V3_SNAPSHOT_KEY = 'douyin_gpt_wall_pre_v3_snapshot';
+      const THEME_KEY = 'douyin_gpt_wall_theme_v1';
+      const PRE_V4_SNAPSHOT_KEY = 'douyin_gpt_wall_pre_v4_snapshot';
       const IDB_NAME = 'douyin_gpt_wall_media_v1';
       const IDB_STORE = 'images';
       const STARTER_CARD_ID = 'card_starter_ask_first';
       const BUILTIN_STARTER_TITLE = '怎么让GPT先把问题问清楚再回答？';
+
+      const DEFAULT_CREED = {
+        douyinLine: '抖音  1＋1＋X　1 张观点卡 · 1 张热点卡 · 1 条热点视频',
+        xLine: 'X 平台  10＋10＋20　10 条历史改写 · 10 条创作墙回应 · 20 条 GPT 内容',
+        personalNote:
+          '抖音走精品路线，一个东西一定是我反复打磨、精选出来的。\n' +
+          '我抱着做1000条内容、全部没人看、全部被算法打死、全部是垃圾的那种心态去做，心无旁骛，全身心地做。'
+      };
+
+      const SLOT_DEFS = [
+        {
+          key: 'opinion',
+          name: '观点卡',
+          styleCue: '深色备忘录',
+          question: '我亲自试过什么，哪一句值得别人记住？',
+          emptyHint: '从下方收录墙挑 1 条（或合并几条线索）来反复打磨你的亲身判断。'
+        },
+        {
+          key: 'hotspot',
+          name: '热点卡',
+          styleCue: '浅色热点卡思路',
+          question: '今天到底发生了什么变化，原始来源在哪里？',
+          emptyHint: '检查事件日期、原始出处及对 GPT 用户的意义，不用旧技巧冒充新消息。'
+        },
+        {
+          key: 'video',
+          name: '热点视频',
+          styleCue: '演示动作与画面证据',
+          question: '这件事有什么是演示一遍，比写一段更清楚的？',
+          emptyHint: '记录一个演示动作和观众能看到的结果；可与热点卡同题，需有新的画面证据。'
+        }
+      ];
+
+      const SLOT_MAP = {};
+      SLOT_DEFS.forEach(function (s) { SLOT_MAP[s.key] = s; });
 
       const DONE_FORMAT_LIST = [
         { key: 'hotspot', idle: '热点卡', done: '✓ 热点卡已做' },
@@ -1415,13 +1932,39 @@
         { key: 'video', idle: '视频', done: '✓ 视频已做' }
       ];
 
+      function getBeijingDateKey(dateObj) {
+        const d = dateObj || new Date();
+        try {
+          const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Shanghai',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+          }).formatToParts(d);
+          const map = {};
+          parts.forEach(function (p) { map[p.type] = p.value; });
+          if (map.year && map.month && map.day) {
+            return map.year + '-' + map.month + '-' + map.day;
+          }
+        } catch (e) {
+          // fallback UTC+8
+        }
+        const utc8 = new Date(d.getTime() + (8 * 60 + d.getTimezoneOffset()) * 60000);
+        return utc8.getFullYear() + '-' +
+          String(utc8.getMonth() + 1).padStart(2, '0') + '-' +
+          String(utc8.getDate()).padStart(2, '0');
+      }
+
       function createEmptyState() {
         return {
           appId: APP_ID,
           schemaVersion: SCHEMA_VERSION,
+          creed: Object.assign({}, DEFAULT_CREED),
           experience: '',
           legacyPositioningMain: '',
           legacyPositioningNote: '',
+          dailyPicks: {}, // { 'YYYY-MM-DD': { opinion: workId|null, hotspot: workId|null, video: workId|null } }
+          works: {},      // { [workId]: WorkObj }
           cards: [],
           archivedLegacyCards: []
         };
@@ -1441,7 +1984,7 @@
           sourceKind: validUrl ? 'verified' : 'candidate',
           sourceNote: (o.sourceNote || '').trim(),
           sourceUrl: (o.sourceUrl || '').trim(),
-          responses: [], // [{ id, text, createdAt, updatedAt }]
+          responses: [],
           doneFormats: { hotspot: false, opinion: false, video: false },
           manualPublish: {
             published: false,
@@ -1454,16 +1997,46 @@
         };
       }
 
+      function createNewWork(opts) {
+        const now = Date.now();
+        const o = opts || {};
+        return {
+          id: uid('work'),
+          format: SLOT_MAP[o.format] ? o.format : 'opinion',
+          cardIds: Array.isArray(o.cardIds) ? o.cardIds.slice() : [],
+          title: (o.title || '').trim(),
+          draft: (o.draft || '').trim(),
+          versions: [], // [{ id, text, savedAt }]
+          eventDate: o.eventDate || '',
+          sourceCheck: o.sourceCheck || '',
+          demoAction: o.demoAction || '',
+          visibleResult: o.visibleResult || '',
+          visualEvidence: o.visualEvidence || '',
+          published: false,
+          publishedAt: null,
+          publishUrl: '',
+          feedbackText: '',
+          createdAt: now,
+          updatedAt: now
+        };
+      }
+
       /* =========================================================
-         2. 内存状态 & IndexedDB 图片存储
+         2. 内存状态 & IndexedDB 媒体库
          ========================================================= */
       let state = createEmptyState();
+      let viewingDateKey = getBeijingDateKey();
+      let isEditingCreed = false;
       let openReplyCardId = null;
-      let editingResponseKey = null; // "cardId::respId"
+      let editingResponseKey = null;
       let editingModalCardId = null;
+      let pickingSlotKey = null;
+      let polishingWorkId = null;
+      let highlightedCardId = null;
       let pendingDeleteCardId = null;
       let pendingImportPayload = null;
       let storageHasError = false;
+      let loadFailedDoNotOverwrite = false;
 
       const mediaCache = {};
       let idbInstance = null;
@@ -1483,7 +2056,7 @@
         }
         if (noteEl) noteEl.classList.toggle('is-error', !ok);
         if (textEl) {
-          textEl.textContent = ok ? '仅当前浏览器本地保存' : '本地保存失败（请尽快导出备份）';
+          textEl.textContent = ok ? '仅当前浏览器本地保存' : '本地保存异常（已保护旧数据）';
         }
       }
 
@@ -1502,21 +2075,6 @@
             req.onsuccess = function (e) { idbInstance = e.target.result; resolve(idbInstance); };
             req.onerror = function () { resolve(null); };
           } catch (e) { resolve(null); }
-        });
-      }
-
-      function idbPutImage(id, dataUrl) {
-        mediaCache[id] = dataUrl;
-        return openMediaDB().then(function (db) {
-          if (!db) return false;
-          return new Promise(function (resolve) {
-            try {
-              const tx = db.transaction(IDB_STORE, 'readwrite');
-              tx.objectStore(IDB_STORE).put({ id: id, dataUrl: dataUrl });
-              tx.oncomplete = function () { resolve(true); };
-              tx.onerror = function () { resolve(false); };
-            } catch (e) { resolve(false); }
-          });
         });
       }
 
@@ -1578,7 +2136,7 @@
       }
 
       /* =========================================================
-         3. 工具函数（安全转义、URL 校验、时间格式）
+         3. 工具函数
          ========================================================= */
       function escapeHtml(str) {
         if (str === null || str === undefined) return '';
@@ -1640,16 +2198,25 @@
         showToast._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
       }
 
+      function getCardById(id) {
+        return state.cards.find(function (c) { return c.id === id; }) || null;
+      }
+
+      function getDisplayBody(card) {
+        if (!card) return '（素材已移除）';
+        if (card.title && card.title.trim()) return card.title.trim();
+        if (card.quote && card.quote.trim()) return card.quote.trim();
+        return '（无正文）';
+      }
+
       /* =========================================================
-         4. V1/V2 → V3 幂等无损迁移 & 严格样例判定
+         4. V1/V2/V3 → V4 幂等无损迁移（加载失败绝不覆盖旧记录）
          ========================================================= */
       function isConfirmedUntouchedStarter(r) {
         if (!r || typeof r !== 'object') return false;
         const isBuiltIn = r.id === STARTER_CARD_ID || r.isStarter === true;
         if (!isBuiltIn) return false;
         if ((r.title || '').trim() !== BUILTIN_STARTER_TITLE) return false;
-
-        // 只要有任何人工编辑、截图、草稿、实测记录、回应、发布记录或标记，一律不删
         if (r.quote && r.quote.trim()) return false;
         if (r.sourceUrl && r.sourceUrl.trim()) return false;
         if (r.round1Note && r.round1Note.trim()) return false;
@@ -1666,7 +2233,6 @@
         if (r.manualPublish && (r.manualPublish.published || (r.manualPublish.publishUrl && r.manualPublish.publishUrl.trim()) || (r.manualPublish.feedbackText && r.manualPublish.feedbackText.trim()))) return false;
         if (Array.isArray(r.responses) && r.responses.length > 0) return false;
         if (r.doneFormats && (r.doneFormats.hotspot || r.doneFormats.opinion || r.doneFormats.video)) return false;
-
         if (r.branches && typeof r.branches === 'object') {
           const keys = ['hotspot', 'opinion', 'video'];
           for (let i = 0; i < keys.length; i++) {
@@ -1712,12 +2278,11 @@
             updatedAt: item.updatedAt || item.createdAt || Date.now()
           });
         });
-        // 按时间顺序（旧到新）显示
         out.sort(function (a, b) { return a.createdAt - b.createdAt; });
         return out;
       }
 
-      function migrateCardToV3(raw) {
+      function migrateCardToV4(raw) {
         const r = raw || {};
         const card = {
           id: (typeof r.id === 'string' && r.id) ? r.id : uid('card'),
@@ -1731,17 +2296,11 @@
           sourceUrl: typeof r.sourceUrl === 'string' ? r.sourceUrl : '',
           responses: normalizeResponses(r.responses),
           doneFormats: { hotspot: false, opinion: false, video: false },
-          manualPublish: {
-            published: false,
-            publishedAt: null,
-            publishUrl: '',
-            feedbackText: ''
-          },
+          manualPublish: { published: false, publishedAt: null, publishUrl: '', feedbackText: '' },
           screenshots: normalizeScreenshots(r.screenshots),
           legacyData: null
         };
 
-        // 如果已是 V3 数据
         if (r.doneFormats && typeof r.doneFormats === 'object') {
           card.doneFormats = {
             hotspot: Boolean(r.doneFormats.hotspot),
@@ -1761,10 +2320,8 @@
           card.legacyData = JSON.parse(JSON.stringify(r.legacyData));
         }
 
-        // 从 V1 / V2 无损提取所有旧内容放入 legacyData，绝不丢失也不依据空分支自动判完成
         const legacy = card.legacyData || {};
         let hasLegacy = Boolean(card.legacyData);
-
         if (r.seriesId) { legacy.seriesId = r.seriesId; hasLegacy = true; }
         if (r.round1Note && r.round1Note.trim()) { legacy.round1Note = r.round1Note; hasLegacy = true; }
         if (r.round2Note && r.round2Note.trim()) { legacy.round2Note = r.round2Note; hasLegacy = true; }
@@ -1774,7 +2331,6 @@
         if (r.legacyArticleDraft && r.legacyArticleDraft.trim()) { legacy.draftArticle = r.legacyArticleDraft; hasLegacy = true; }
         if (r.draftScript && r.draftScript.trim()) { legacy.draftScript = r.draftScript; hasLegacy = true; }
 
-        // V1 历史发布记录
         if (r.published || (r.publishUrl && r.publishUrl.trim()) || (r.feedbackText && r.feedbackText.trim())) {
           legacy.v1Publish = {
             published: Boolean(r.published),
@@ -1784,12 +2340,7 @@
           };
           hasLegacy = true;
           if (!card.manualPublish.published && r.published) {
-            card.manualPublish = {
-              published: true,
-              publishedAt: r.publishedAt || r.updatedAt || null,
-              publishUrl: r.publishUrl || '',
-              feedbackText: r.feedbackText || ''
-            };
+            card.manualPublish = Object.assign({}, legacy.v1Publish);
           }
         }
         if (r.legacyPublish && typeof r.legacyPublish === 'object') {
@@ -1804,16 +2355,13 @@
             };
           }
         }
-
-        // V2 三路分支草稿、发布记录与反馈
         if (r.branches && typeof r.branches === 'object') {
           const bOut = {};
-          let anyBranchInfo = false;
+          let anyB = false;
           ['hotspot', 'opinion', 'video'].forEach(function (k) {
             const b = r.branches[k];
             if (!b) return;
-            const hasB = Boolean((b.draft && b.draft.trim()) || b.published || (b.publishUrl && b.publishUrl.trim()) || (b.feedbackText && b.feedbackText.trim()));
-            if (hasB) {
+            if ((b.draft && b.draft.trim()) || b.published || (b.publishUrl && b.publishUrl.trim()) || (b.feedbackText && b.feedbackText.trim())) {
               bOut[k] = {
                 draft: b.draft || '',
                 published: Boolean(b.published),
@@ -1821,25 +2369,52 @@
                 publishUrl: b.publishUrl || '',
                 feedbackText: b.feedbackText || ''
               };
-              anyBranchInfo = true;
+              anyB = true;
             }
-            // 仅当 V2 明确确认过该分支已发布时才同步标记已做，绝不因空分支或草稿自动判完成
-            if (!r.doneFormats && b.published) {
-              card.doneFormats[k] = true;
-            }
+            if (!r.doneFormats && b.published) card.doneFormats[k] = true;
           });
-          if (anyBranchInfo) {
-            legacy.v2Branches = bOut;
-            hasLegacy = true;
-          }
+          if (anyB) { legacy.v2Branches = bOut; hasLegacy = true; }
         }
-
         if (hasLegacy) card.legacyData = legacy;
         return card;
       }
 
-      function migrateStateToV3(parsed) {
+      function normalizeWork(raw) {
+        const w = createNewWork();
+        const r = raw || {};
+        w.id = (typeof r.id === 'string' && r.id) ? r.id : uid('work');
+        w.format = SLOT_MAP[r.format] ? r.format : 'opinion';
+        w.cardIds = Array.isArray(r.cardIds) ? r.cardIds.filter(function (id) { return typeof id === 'string'; }) : [];
+        w.title = typeof r.title === 'string' ? r.title : '';
+        w.draft = typeof r.draft === 'string' ? r.draft : '';
+        w.versions = Array.isArray(r.versions)
+          ? r.versions.filter(function (v) { return v && typeof v.text === 'string'; }).map(function (v) {
+              return { id: v.id || uid('ver'), text: v.text, savedAt: v.savedAt || Date.now() };
+            })
+          : [];
+        w.eventDate = typeof r.eventDate === 'string' ? r.eventDate : '';
+        w.sourceCheck = typeof r.sourceCheck === 'string' ? r.sourceCheck : '';
+        w.demoAction = typeof r.demoAction === 'string' ? r.demoAction : '';
+        w.visibleResult = typeof r.visibleResult === 'string' ? r.visibleResult : '';
+        w.visualEvidence = typeof r.visualEvidence === 'string' ? r.visualEvidence : '';
+        w.published = Boolean(r.published);
+        w.publishedAt = r.publishedAt || null;
+        w.publishUrl = typeof r.publishUrl === 'string' ? r.publishUrl : '';
+        w.feedbackText = typeof r.feedbackText === 'string' ? r.feedbackText : '';
+        w.createdAt = r.createdAt || Date.now();
+        w.updatedAt = r.updatedAt || w.createdAt;
+        return w;
+      }
+
+      function migrateStateToV4(parsed) {
         const next = createEmptyState();
+        if (parsed.creed && typeof parsed.creed === 'object') {
+          next.creed = {
+            douyinLine: typeof parsed.creed.douyinLine === 'string' ? parsed.creed.douyinLine : DEFAULT_CREED.douyinLine,
+            xLine: typeof parsed.creed.xLine === 'string' ? parsed.creed.xLine : DEFAULT_CREED.xLine,
+            personalNote: typeof parsed.creed.personalNote === 'string' ? parsed.creed.personalNote : DEFAULT_CREED.personalNote
+          };
+        }
         next.experience = typeof parsed.experience === 'string' ? parsed.experience : '';
         next.legacyPositioningMain = typeof parsed.legacyPositioningMain === 'string'
           ? parsed.legacyPositioningMain
@@ -1852,27 +2427,18 @@
         const activeCards = [];
         const archived = [];
 
-        // 先保留已有的归档旧资料
         if (Array.isArray(parsed.archivedLegacyCards)) {
           parsed.archivedLegacyCards.forEach(function (rawCard) {
-            const c = migrateCardToV3(rawCard);
-            if (!seen[c.id]) {
-              seen[c.id] = true;
-              archived.push(c);
-            }
+            const c = migrateCardToV4(rawCard);
+            if (!seen[c.id]) { seen[c.id] = true; archived.push(c); }
           });
         }
 
-        // 迁移主卡片列表
         (Array.isArray(parsed.cards) ? parsed.cards : []).forEach(function (rawCard) {
-          // 仅在 100% 确认是未修改的内置样例时从正常墙面移除
-          if (isConfirmedUntouchedStarter(rawCard)) {
-            return;
-          }
-          const c = migrateCardToV3(rawCard);
+          if (isConfirmedUntouchedStarter(rawCard)) return;
+          const c = migrateCardToV4(rawCard);
           if (seen[c.id]) return;
           seen[c.id] = true;
-          // 如果是带人工编辑的旧内置样例，放进可找回的旧资料档案（支持一键恢复到墙面）
           if ((rawCard.id === STARTER_CARD_ID || rawCard.isStarter === true) && (parsed.schemaVersion || 1) < 3) {
             archived.push(c);
           } else {
@@ -1882,20 +2448,42 @@
 
         next.cards = activeCards;
         next.archivedLegacyCards = archived;
+
+        // 保留 works 与 dailyPicks
+        if (parsed.works && typeof parsed.works === 'object') {
+          Object.keys(parsed.works).forEach(function (wid) {
+            const w = normalizeWork(parsed.works[wid]);
+            next.works[w.id] = w;
+          });
+        }
+        if (parsed.dailyPicks && typeof parsed.dailyPicks === 'object') {
+          Object.keys(parsed.dailyPicks).forEach(function (dk) {
+            const dayObj = parsed.dailyPicks[dk];
+            if (!dayObj || typeof dayObj !== 'object') return;
+            next.dailyPicks[dk] = {
+              opinion: (dayObj.opinion && next.works[dayObj.opinion]) ? dayObj.opinion : null,
+              hotspot: (dayObj.hotspot && next.works[dayObj.hotspot]) ? dayObj.hotspot : null,
+              video: (dayObj.video && next.works[dayObj.video]) ? dayObj.video : null
+            };
+          });
+        }
+
         return next;
       }
 
-      function preservePreV3SnapshotIfNeeded(rawString) {
+      function preservePreV4SnapshotIfNeeded(rawString) {
         try {
-          if (!localStorage.getItem(PRE_V3_SNAPSHOT_KEY)) {
-            localStorage.setItem(PRE_V3_SNAPSHOT_KEY, rawString);
+          if (!localStorage.getItem(PRE_V4_SNAPSHOT_KEY)) {
+            localStorage.setItem(PRE_V4_SNAPSHOT_KEY, rawString);
           }
-        } catch (e) {
-          // 存储满时不阻断加载
-        }
+        } catch (e) {}
       }
 
       function saveState() {
+        if (loadFailedDoNotOverwrite) {
+          setStorageStatus(false, '之前读取本地数据失败，为保护旧记录已暂停自动覆盖。请先通过「导出/导入备份」恢复有效备份。');
+          return false;
+        }
         try {
           const payload = Object.assign({}, state, {
             appId: APP_ID,
@@ -1918,11 +2506,12 @@
         try {
           raw = localStorage.getItem(STORAGE_KEY);
         } catch (err) {
-          setStorageStatus(false, '无法读取当前浏览器本地存储，请检查隐私模式设置。');
+          loadFailedDoNotOverwrite = true;
+          setStorageStatus(false, '无法读取当前浏览器本地存储，为保护旧记录不会覆盖原存储。');
+          return;
         }
 
         if (!raw) {
-          // 无数据时保持空墙，绝不默认塞入采访样例
           state = createEmptyState();
           return;
         }
@@ -1932,41 +2521,626 @@
           if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.cards)) {
             throw new Error('Invalid local state');
           }
-          const isOldSchema = (parsed.schemaVersion || 1) < 3;
+          const isOldSchema = (parsed.schemaVersion || 1) < SCHEMA_VERSION;
           if (isOldSchema) {
-            preservePreV3SnapshotIfNeeded(raw);
+            preservePreV4SnapshotIfNeeded(raw);
           }
-          state = migrateStateToV3(parsed);
+          state = migrateStateToV4(parsed);
           if (isOldSchema) {
             saveState();
           }
         } catch (err) {
-          setStorageStatus(false, '本地数据格式异常，未覆盖原数据；可尝试导入之前的 JSON 备份。');
+          loadFailedDoNotOverwrite = true;
+          setStorageStatus(false, '本地数据解析失败，已保护原始存储未被覆盖；可尝试导入之前的 JSON 备份。');
         }
       }
 
       /* =========================================================
-         5. 渲染收录墙（按录入时间新到旧，操作不跳位）
+         5. 渲染「我的创作约定」（紧凑常驻、本站加重、就地编辑）
          ========================================================= */
-      function getCardById(id) {
-        return state.cards.find(function (c) { return c.id === id; }) || null;
+      function renderCreedStrip() {
+        const el = document.getElementById('creedStrip');
+        if (!el) return;
+        const c = state.creed || DEFAULT_CREED;
+
+        if (!isEditingCreed) {
+          el.innerHTML =
+            '<div class="creed-top">' +
+              '<span class="creed-label">我的创作约定</span>' +
+              '<button type="button" class="btn-subtle" id="btnEditCreed">编辑约定</button>' +
+            '</div>' +
+            '<div class="creed-lines">' +
+              '<div class="creed-line-primary">' + escapeHtml(c.douyinLine) + '</div>' +
+              '<div class="creed-line-secondary">' + escapeHtml(c.xLine) + '</div>' +
+            '</div>' +
+            (c.personalNote.trim()
+              ? '<div class="creed-quotes">' + escapeHtml(c.personalNote.trim()) + '</div>'
+              : '');
+
+          document.getElementById('btnEditCreed').addEventListener('click', function () {
+            isEditingCreed = true;
+            renderCreedStrip();
+          });
+          return;
+        }
+
+        el.innerHTML =
+          '<div class="creed-top">' +
+            '<span class="creed-label">编辑我的创作约定（仅保存在本站，自动保存）</span>' +
+            '<button type="button" class="btn-primary" style="padding:5px 12px; font-size:12px;" id="btnDoneCreed">完成</button>' +
+          '</div>' +
+          '<div class="creed-editor">' +
+            '<input id="inputCreedDouyin" type="text" class="input-field" style="font-size:13.5px;" value="' + escapeHtml(c.douyinLine) + '" />' +
+            '<input id="inputCreedX" type="text" class="input-field" style="font-size:13px; color:var(--text-sub);" value="' + escapeHtml(c.xLine) + '" />' +
+            '<textarea id="inputCreedNote" class="textarea-field" style="min-height:76px; font-family:var(--font-serif);">' + escapeHtml(c.personalNote) + '</textarea>' +
+          '</div>';
+
+        const bindCreed = function (id, field) {
+          const inp = document.getElementById(id);
+          inp.addEventListener('input', function () {
+            state.creed[field] = inp.value;
+            saveState();
+          });
+        };
+        bindCreed('inputCreedDouyin', 'douyinLine');
+        bindCreed('inputCreedX', 'xLine');
+        bindCreed('inputCreedNote', 'personalNote');
+        document.getElementById('btnDoneCreed').addEventListener('click', function () {
+          isEditingCreed = false;
+          renderCreedStrip();
+        });
       }
 
-      function getDisplayBody(card) {
-        if (card.title && card.title.trim()) return card.title.trim();
-        if (card.quote && card.quote.trim()) return card.quote.trim();
-        return '（无正文）';
+      /* =========================================================
+         6. 渲染「今日精选」一行三格（北京时间分日 + 往日回看）
+         ========================================================= */
+      function getDayPicks(dateKey) {
+        const d = state.dailyPicks && state.dailyPicks[dateKey];
+        return {
+          opinion: (d && d.opinion && state.works[d.opinion]) ? d.opinion : null,
+          hotspot: (d && d.hotspot && state.works[d.hotspot]) ? d.hotspot : null,
+          video: (d && d.video && state.works[d.video]) ? d.video : null
+        };
       }
 
-      function hasLegacyInfo(card) {
-        if (!card) return false;
-        return Boolean(
-          card.legacyData ||
-          (card.screenshots && card.screenshots.length > 0) ||
-          (card.manualPublish && card.manualPublish.published)
-        );
+      function getAllPublishedWorksCount() {
+        return Object.keys(state.works || {}).filter(function (wid) {
+          return state.works[wid] && state.works[wid].published;
+        }).length;
       }
 
+      function getCardAssociatedWorks(cardId) {
+        return Object.keys(state.works || {})
+          .map(function (wid) { return state.works[wid]; })
+          .filter(function (w) { return w && Array.isArray(w.cardIds) && w.cardIds.indexOf(cardId) !== -1; });
+      }
+
+      function renderPicksSection() {
+        const todayKey = getBeijingDateKey();
+        const isToday = viewingDateKey === todayKey;
+
+        const headingEl = document.getElementById('picksHeading');
+        const dateLabelEl = document.getElementById('picksDateLabel');
+        const navEl = document.getElementById('picksDateNav');
+        const gridEl = document.getElementById('picksGrid');
+
+        if (headingEl) headingEl.textContent = isToday ? '今日精选' : '往日精选';
+        if (dateLabelEl) {
+          dateLabelEl.textContent = viewingDateKey + '（北京时间）' + (isToday ? '' : ' · 历史版本');
+        }
+
+        // 收集所有有记录的日期 + 今天，按日期新到旧
+        const dateSet = {};
+        dateSet[todayKey] = true;
+        Object.keys(state.dailyPicks || {}).forEach(function (dk) {
+          const dp = state.dailyPicks[dk];
+          if (dp && (dp.opinion || dp.hotspot || dp.video)) dateSet[dk] = true;
+        });
+        const sortedDates = Object.keys(dateSet).sort(function (a, b) { return b.localeCompare(a); });
+        const pubWorksTotal = getAllPublishedWorksCount();
+
+        if (navEl) {
+          navEl.innerHTML =
+            (pubWorksTotal > 0
+              ? '<span style="font-size:12px; color:var(--sage); margin-right:4px;" id="publishedWorksSummary">已确认发布作品 ' + pubWorksTotal + ' 条</span>'
+              : '') +
+            (!isToday
+              ? '<button type="button" class="btn-outline-accent" id="btnBackToToday" style="padding:4px 10px; font-size:12px;">回到今天</button>'
+              : '') +
+            (sortedDates.length > 1
+              ? '<select id="selectPickDate" class="picks-date-select" aria-label="切换精选日期">' +
+                  sortedDates.map(function (dk) {
+                    return '<option value="' + escapeHtml(dk) + '"' + (dk === viewingDateKey ? ' selected' : '') + '>' +
+                      escapeHtml(dk === todayKey ? ('今天 · ' + dk) : ('往日 · ' + dk)) +
+                    '</option>';
+                  }).join('') +
+                '</select>'
+              : '');
+
+          const sel = document.getElementById('selectPickDate');
+          if (sel) {
+            sel.addEventListener('change', function () {
+              viewingDateKey = sel.value;
+              renderPicksSection();
+            });
+          }
+          const btnBack = document.getElementById('btnBackToToday');
+          if (btnBack) {
+            btnBack.addEventListener('click', function () {
+              viewingDateKey = getBeijingDateKey();
+              renderPicksSection();
+            });
+          }
+        }
+
+        const dayPicks = getDayPicks(viewingDateKey);
+
+        gridEl.innerHTML = SLOT_DEFS.map(function (slot) {
+          const workId = dayPicks[slot.key];
+          const work = workId ? state.works[workId] : null;
+
+          if (!work) {
+            return (
+              '<div class="pick-slot" data-slot="' + slot.key + '">' +
+                '<div>' +
+                  '<div class="pick-slot-head">' +
+                    '<span class="pick-slot-type">' + escapeHtml(slot.name) + '</span>' +
+                    '<span class="pick-slot-style-cue">' + escapeHtml(slot.styleCue) + '</span>' +
+                  '</div>' +
+                  '<div class="pick-slot-question">' + escapeHtml(slot.question) + '</div>' +
+                '</div>' +
+                '<div class="pick-empty-body">' +
+                  '<div class="pick-empty-hint">' + escapeHtml(slot.emptyHint) + '</div>' +
+                  '<div class="pick-slot-foot" style="margin-top:0;">' +
+                    '<span style="font-size:12px; color:var(--text-muted);">' + (isToday ? '今日留空' : '当日未选') + '</span>' +
+                    (isToday
+                      ? '<button type="button" class="btn-outline-accent" data-pick-slot="' + slot.key + '">从收录墙选入</button>'
+                      : '') +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }
+
+          const linkedCards = (work.cardIds || []).map(getCardById).filter(Boolean);
+          const primaryCard = linkedCards[0] || null;
+          const workTitle = work.title.trim() || (primaryCard ? getDisplayBody(primaryCard) : '未命名作品');
+          const primaryDone = primaryCard && primaryCard.doneFormats && primaryCard.doneFormats[slot.key];
+          const snippetParts = [];
+          if (slot.key === 'hotspot' && (work.eventDate || work.sourceCheck)) {
+            snippetParts.push([work.eventDate, work.sourceCheck].filter(Boolean).join(' · '));
+          }
+          if (slot.key === 'video' && (work.demoAction || work.visualEvidence)) {
+            snippetParts.push([work.demoAction, work.visualEvidence].filter(Boolean).join(' · '));
+          }
+          if (work.draft.trim()) snippetParts.push(work.draft.trim());
+          const snippetText = snippetParts.join(' / ');
+          const safePubUrl = safeExternalUrl(work.publishUrl);
+
+          return (
+            '<div class="pick-slot is-filled" data-slot="' + slot.key + '">' +
+              '<div>' +
+                '<div class="pick-slot-head">' +
+                  '<span class="pick-slot-type">' + escapeHtml(slot.name) + '</span>' +
+                  '<span class="pick-slot-style-cue">' + escapeHtml(slot.styleCue) + '</span>' +
+                '</div>' +
+                '<div class="pick-slot-question">' + escapeHtml(slot.question) + '</div>' +
+              '</div>' +
+              '<div class="pick-filled-body">' +
+                '<div class="pick-work-card" data-jump-work-card="' + escapeHtml(primaryCard ? primaryCard.id : '') + '" data-open-work-fallback="' + escapeHtml(work.id) + '" title="点击回到对应收录墙卡片继续打磨">' +
+                  '<div class="pick-work-title">' + escapeHtml(workTitle) + '</div>' +
+                  (snippetText ? '<div class="pick-work-snippet">' + escapeHtml(snippetText) + '</div>' : '') +
+                  (work.feedbackText.trim() ? '<div class="pick-work-snippet" style="color:var(--sage);">反馈：' + escapeHtml(work.feedbackText.trim()) + '</div>' : '') +
+                '</div>' +
+                '<div class="pick-status-row">' +
+                  '<span class="state-pill is-picked">已入选</span>' +
+                  (primaryDone ? '<span class="state-pill is-done">✓ 已做</span>' : '') +
+                  (work.published ? '<span class="state-pill is-published">已确认发布</span>' : '') +
+                  (work.cardIds.length > 1 ? '<span class="state-pill">合发 · ' + work.cardIds.length + ' 条来源（计 1 作）</span>' : '') +
+                  (work.versions.length > 0 ? '<span class="state-pill">版本 ' + work.versions.length + '</span>' : '') +
+                '</div>' +
+                (safePubUrl ? '<div style="font-size:12px;"><a class="record-link" href="' + escapeHtml(safePubUrl) + '" target="_blank" rel="noopener noreferrer">作品链接 ↗</a></div>' : '') +
+              '</div>' +
+              '<div class="pick-slot-foot">' +
+                '<div class="pick-slot-actions">' +
+                  '<button type="button" class="btn-outline-accent" style="padding:4px 10px; font-size:12px;" data-polish-work="' + escapeHtml(work.id) + '">打磨 / 发布</button>' +
+                  (primaryCard ? '<button type="button" class="btn-subtle" data-jump-card-btn="' + escapeHtml(primaryCard.id) + '">回原卡</button>' : '') +
+                '</div>' +
+                (isToday
+                  ? '<button type="button" class="btn-subtle" data-pick-slot="' + slot.key + '">换选</button>'
+                  : '') +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        // 绑定三格事件
+        gridEl.querySelectorAll('[data-pick-slot]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openPickSlotModal(btn.getAttribute('data-pick-slot'));
+          });
+        });
+        gridEl.querySelectorAll('[data-polish-work]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openWorkPolishModal(btn.getAttribute('data-polish-work'));
+          });
+        });
+        gridEl.querySelectorAll('[data-jump-card-btn]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            jumpAndHighlightCard(btn.getAttribute('data-jump-card-btn'));
+          });
+        });
+        gridEl.querySelectorAll('[data-jump-work-card]').forEach(function (box) {
+          box.addEventListener('click', function () {
+            const cid = box.getAttribute('data-jump-work-card');
+            if (cid && getCardById(cid)) {
+              jumpAndHighlightCard(cid);
+            } else {
+              openWorkPolishModal(box.getAttribute('data-open-work-fallback'));
+            }
+          });
+        });
+      }
+
+      function jumpAndHighlightCard(cardId) {
+        const el = document.querySelector('.wall-card[data-card-id="' + cardId + '"]');
+        if (!el) { showToast('对应原卡已不在当前收录墙'); return; }
+        highlightedCardId = cardId;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('is-highlighted');
+        setTimeout(function () {
+          el.classList.remove('is-highlighted');
+          if (highlightedCardId === cardId) highlightedCardId = null;
+        }, 2200);
+      }
+
+      /* =========================================================
+         7. 选入 / 换选 / 多源合并弹窗（换选绝不删原稿与历史版本）
+         ========================================================= */
+      function openPickSlotModal(slotKey) {
+        pickingSlotKey = slotKey;
+        const slot = SLOT_MAP[slotKey];
+        const todayKey = viewingDateKey;
+        const currentWorkId = getDayPicks(todayKey)[slotKey];
+        const currentWork = currentWorkId ? state.works[currentWorkId] : null;
+        const selectedCardIds = new Set(currentWork ? currentWork.cardIds : []);
+
+        document.getElementById('pickModalTitle').textContent = '为「' + slot.name + '」选入或合并素材';
+        const body = document.getElementById('pickModalBody');
+
+        // 列出该形式下已有历史作品（换选后原稿可随时再选回！）
+        const existingWorks = Object.keys(state.works || {})
+          .map(function (id) { return state.works[id]; })
+          .filter(function (w) { return w && w.format === slotKey; })
+          .sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+
+        const orderedCards = state.cards.slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+
+        let html = '<p style="font-size:13px; color:var(--text-sub); margin-bottom:12px;">' +
+          escapeHtml(slot.question) + '<br />可单选 1 条，也可勾选多条收录墙素材合并成一个「' + escapeHtml(slot.name) + '」作品。换选不会删除之前的原稿和版本。' +
+          '</p>';
+
+        if (existingWorks.length > 0) {
+          html += '<div class="form-label" style="margin-bottom:6px;">已有「' + escapeHtml(slot.name) + '」历史打磨版本（可直接复用，原稿都在）</div>';
+          html += existingWorks.map(function (w) {
+            const isCur = w.id === currentWorkId;
+            return (
+              '<div class="version-item" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">' +
+                '<div style="min-width:0;">' +
+                  '<div style="color:var(--text-main); font-weight:500;">' + escapeHtml(w.title || '未命名作品') +
+                    (w.cardIds.length > 1 ? '（合 ' + w.cardIds.length + ' 条来源）' : '') +
+                    (w.published ? ' · <span style="color:var(--sage);">已发</span>' : '') +
+                  '</div>' +
+                  (w.draft.trim() ? '<div style="font-size:12px; color:var(--text-muted); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + escapeHtml(w.draft.trim()) + '</div>' : '') +
+                '</div>' +
+                '<button type="button" class="btn-subtle" data-reuse-work="' + escapeHtml(w.id) + '">' + (isCur ? '当前已选' : '选入此版') + '</button>' +
+              '</div>'
+            );
+          }).join('');
+          html += '<div class="divider"></div>';
+        }
+
+        if (orderedCards.length === 0) {
+          html += '<div class="wall-empty" style="padding:24px;">收录墙还是空的，请先在下方收录墙记一条热点、问题或想法，再来选入。</div>';
+        } else {
+          html += '<div class="form-label" style="margin-bottom:8px;">从收录墙勾选 1 条或多条来源（勾选多条将合并为同一个作品 ID）</div>';
+          html += '<div id="pickCardsList">' + orderedCards.map(function (c) {
+            const checked = selectedCardIds.has(c.id);
+            const sameTopicHint = (slotKey === 'video' && getDayPicks(todayKey).hotspot &&
+              state.works[getDayPicks(todayKey).hotspot] &&
+              state.works[getDayPicks(todayKey).hotspot].cardIds.indexOf(c.id) !== -1)
+              ? ' · <span style="color:var(--accent);">今日热点卡同题</span>'
+              : '';
+            return (
+              '<label class="picker-option' + (checked ? ' is-checked' : '') + '">' +
+                '<input type="checkbox" value="' + escapeHtml(c.id) + '"' + (checked ? ' checked' : '') + ' />' +
+                '<div style="min-width:0; flex:1;">' +
+                  '<div style="font-family:var(--font-serif); font-size:15px; color:var(--text-main);">' + escapeHtml(getDisplayBody(c)) + '</div>' +
+                  '<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">' +
+                    escapeHtml(formatTime(c.createdAt) + ' · ' + getSourceKindLabel(c)) +
+                    (c.responses.length > 0 ? (' · ' + c.responses.length + ' 条回应') : '') +
+                    sameTopicHint +
+                  '</div>' +
+                '</div>' +
+              '</label>'
+            );
+          }).join('') + '</div>';
+
+          html +=
+            '<div class="action-row" style="justify-content:space-between;">' +
+              (currentWork
+                ? '<button type="button" class="btn-subtle" id="btnClearPickSlot">移出今日此格（保留原稿）</button>'
+                : '<span></span>') +
+              '<button type="button" class="btn-primary" id="btnConfirmPickSlot">确认选入「' + escapeHtml(slot.name) + '」</button>' +
+            '</div>';
+        }
+
+        body.innerHTML = html;
+
+        body.querySelectorAll('#pickCardsList input[type="checkbox"]').forEach(function (cb) {
+          cb.addEventListener('change', function () {
+            cb.closest('.picker-option').classList.toggle('is-checked', cb.checked);
+          });
+        });
+
+        body.querySelectorAll('[data-reuse-work]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const wid = btn.getAttribute('data-reuse-work');
+            if (!state.works[wid]) return;
+            if (!state.dailyPicks[todayKey]) state.dailyPicks[todayKey] = { opinion: null, hotspot: null, video: null };
+            state.dailyPicks[todayKey][slotKey] = wid;
+            saveState();
+            document.getElementById('modalPickSlot').classList.remove('open');
+            renderPicksSection();
+            renderWall();
+            showToast('已选入「' + slot.name + '」');
+          });
+        });
+
+        const btnClear = document.getElementById('btnClearPickSlot');
+        if (btnClear) {
+          btnClear.addEventListener('click', function () {
+            if (state.dailyPicks[todayKey]) state.dailyPicks[todayKey][slotKey] = null;
+            saveState();
+            document.getElementById('modalPickSlot').classList.remove('open');
+            renderPicksSection();
+            renderWall();
+            showToast('已移出此格（原稿与修改版本完整保留）');
+          });
+        }
+
+        const btnConfirm = document.getElementById('btnConfirmPickSlot');
+        if (btnConfirm) {
+          btnConfirm.addEventListener('click', function () {
+            const checkedIds = Array.from(body.querySelectorAll('#pickCardsList input[type="checkbox"]:checked'))
+              .map(function (el) { return el.value; });
+            if (checkedIds.length === 0) {
+              showToast('请至少勾选一条收录墙素材');
+              return;
+            }
+            const sortedKey = checkedIds.slice().sort().join(',');
+            // 优先复用完全相同形式与来源集合的既有作品（保留已有原稿），否则新建独立 workId
+            let targetWork = Object.keys(state.works || {})
+              .map(function (id) { return state.works[id]; })
+              .find(function (w) {
+                return w && w.format === slotKey && w.cardIds.slice().sort().join(',') === sortedKey;
+              });
+
+            if (!targetWork) {
+              const firstCard = getCardById(checkedIds[0]);
+              const baseTitle = firstCard ? getDisplayBody(firstCard) : '新精选作品';
+              targetWork = createNewWork({
+                format: slotKey,
+                cardIds: checkedIds,
+                title: checkedIds.length > 1 ? (baseTitle + ' 等 ' + checkedIds.length + ' 条合辑') : baseTitle
+              });
+              state.works[targetWork.id] = targetWork;
+            }
+
+            if (!state.dailyPicks[todayKey]) state.dailyPicks[todayKey] = { opinion: null, hotspot: null, video: null };
+            state.dailyPicks[todayKey][slotKey] = targetWork.id;
+            saveState();
+            document.getElementById('modalPickSlot').classList.remove('open');
+            renderPicksSection();
+            renderWall();
+            showToast(checkedIds.length > 1 ? ('已合并 ' + checkedIds.length + ' 条来源为一个作品（计 1 条）') : ('已选入今日「' + slot.name + '」'));
+          });
+        }
+
+        document.getElementById('modalPickSlot').classList.add('open');
+      }
+
+      /* =========================================================
+         8. 作品打磨弹窗（版本留存 + 形式专属字段 + 按 workId 独立发布）
+         ========================================================= */
+      function openWorkPolishModal(workId) {
+        if (!state.works[workId]) return;
+        polishingWorkId = workId;
+        renderWorkPolishModal();
+        document.getElementById('modalWorkPolish').classList.add('open');
+      }
+
+      function renderWorkPolishModal() {
+        const work = state.works[polishingWorkId];
+        const body = document.getElementById('workModalBody');
+        if (!work || !body) return;
+
+        const slot = SLOT_MAP[work.format] || SLOT_MAP.opinion;
+        document.getElementById('workModalTitle').textContent = '打磨「' + slot.name + '」作品';
+
+        const linkedCards = (work.cardIds || []).map(getCardById).filter(Boolean);
+        const dayPicks = getDayPicks(viewingDateKey);
+        const isSameTopicAsHotspot = work.format === 'video' && dayPicks.hotspot &&
+          state.works[dayPicks.hotspot] &&
+          work.cardIds.some(function (id) { return state.works[dayPicks.hotspot].cardIds.indexOf(id) !== -1; });
+
+        let extraFieldsHtml = '';
+        if (work.format === 'hotspot') {
+          extraFieldsHtml =
+            '<div class="form-row-2">' +
+              '<div class="form-group">' +
+                '<label class="form-label" for="workEventDate">事件日期<span class="opt">核实非旧闻</span></label>' +
+                '<input id="workEventDate" type="text" class="input-field" placeholder="例如：2026-12-21" value="' + escapeHtml(work.eventDate) + '" />' +
+              '</div>' +
+              '<div class="form-group">' +
+                '<label class="form-label" for="workSourceCheck">原始出处与对 GPT 用户的意义</label>' +
+                '<input id="workSourceCheck" type="text" class="input-field" placeholder="一手公告出处 + 普通人能用上什么" value="' + escapeHtml(work.sourceCheck) + '" />' +
+              '</div>' +
+            '</div>';
+        } else if (work.format === 'video') {
+          extraFieldsHtml =
+            (isSameTopicAsHotspot
+              ? '<div class="legacy-block" style="border-color:var(--accent-border); color:var(--accent);">与今日热点卡同题：请重点补清本条视频独有的演示动作与新的画面证据。</div>'
+              : '') +
+            '<div class="form-row-2">' +
+              '<div class="form-group">' +
+                '<label class="form-label" for="workDemoAction">一个演示动作</label>' +
+                '<input id="workDemoAction" type="text" class="input-field" placeholder="例如：同一段指令现场对比两次输出" value="' + escapeHtml(work.demoAction) + '" />' +
+              '</div>' +
+              '<div class="form-group">' +
+                '<label class="form-label" for="workVisibleResult">观众能看到的结果</label>' +
+                '<input id="workVisibleResult" type="text" class="input-field" placeholder="画面里一眼能看清的变化" value="' + escapeHtml(work.visibleResult) + '" />' +
+              '</div>' +
+            '</div>' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="workVisualEvidence">新的画面证据<span class="opt">区别于图文卡片</span></label>' +
+              '<input id="workVisualEvidence" type="text" class="input-field" placeholder="要录哪一屏、切哪组对比画面" value="' + escapeHtml(work.visualEvidence) + '" />' +
+            '</div>';
+        }
+
+        const sourcesHtml = linkedCards.length > 0
+          ? '<div class="legacy-block">' +
+              '<div class="legacy-block-title">关联来源素材（共 ' + linkedCards.length + ' 条' + (linkedCards.length > 1 ? ' · 合发按本作品 ID 仅计 1 条作品' : '') + '）</div>' +
+              linkedCards.map(function (c) {
+                const sUrl = safeExternalUrl(c.sourceUrl);
+                return '<div style="margin-bottom:5px; color:var(--text-main);">· ' + escapeHtml(getDisplayBody(c)) +
+                  (sUrl ? ' <a class="record-link" href="' + escapeHtml(sUrl) + '" target="_blank" rel="noopener noreferrer">来源 ↗</a>' : '') +
+                  '</div>';
+              }).join('') +
+            '</div>'
+          : '';
+
+        const versionsHtml = work.versions.length > 0
+          ? '<div class="form-group">' +
+              '<div class="form-label">修改版本历史（' + work.versions.length + '）</div>' +
+              work.versions.slice().reverse().map(function (v) {
+                return (
+                  '<div class="version-item">' +
+                    '<div style="white-space:pre-wrap; color:var(--text-sub);">' + escapeHtml(v.text) + '</div>' +
+                    '<div style="margin-top:5px; display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-muted);">' +
+                      '<span>保存于 ' + escapeHtml(formatTime(v.savedAt)) + '</span>' +
+                      '<button type="button" class="response-edit-link" data-restore-version="' + escapeHtml(v.id) + '">恢复此版本到草稿</button>' +
+                    '</div>' +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>'
+          : '';
+
+        const safePubUrl = safeExternalUrl(work.publishUrl);
+
+        body.innerHTML =
+          '<div style="font-size:13px; color:var(--accent); margin-bottom:12px;">' + escapeHtml(slot.question) + '</div>' +
+          sourcesHtml +
+          '<div class="form-group">' +
+            '<label class="form-label" for="workTitleInput">作品标题<span class="opt">作品 ID：' + escapeHtml(work.id) + '</span></label>' +
+            '<input id="workTitleInput" type="text" class="input-field" value="' + escapeHtml(work.title) + '" />' +
+          '</div>' +
+          extraFieldsHtml +
+          '<div class="form-group">' +
+            '<div class="form-label"><span>打磨草稿（' + escapeHtml(slot.styleCue) + '）</span><button type="button" class="btn-subtle" id="btnSaveWorkVersion">存为一个修改版本</button></div>' +
+            '<textarea id="workDraftInput" class="textarea-field' + (work.format === 'opinion' ? ' textarea-memo' : '') + '" style="min-height:130px;" placeholder="反复打磨这一条的核心表达…">' + escapeHtml(work.draft) + '</textarea>' +
+          '</div>' +
+          versionsHtml +
+          '<div class="divider"></div>' +
+          '<div class="form-group">' +
+            '<label class="form-label" for="workPubUrlInput">本人确认发布（不同形式独立记录，合发按本作品 ID 仅计 1 条）</label>' +
+            '<input id="workPubUrlInput" type="url" class="input-field" placeholder="抖音已发作品链接（选填）" value="' + escapeHtml(work.publishUrl) + '" />' +
+            (safePubUrl ? '<div style="margin-top:5px; font-size:12px;"><a class="record-link" href="' + escapeHtml(safePubUrl) + '" target="_blank" rel="noopener noreferrer">打开作品链接 ↗</a></div>' : '') +
+            '<textarea id="workFeedbackInput" class="textarea-field" style="min-height:66px; margin-top:8px;" placeholder="发布后观众反馈（跨日保留）…">' + escapeHtml(work.feedbackText) + '</textarea>' +
+            '<div class="action-row">' +
+              (!work.published
+                ? '<button type="button" class="btn-primary" id="btnWorkConfirmPub">本人确认已发布</button>'
+                : '<span class="state-pill is-published" style="padding:5px 10px; font-size:12.5px;">已确认发布 · ' + escapeHtml(formatTime(work.publishedAt)) + '</span>' +
+                  '<button type="button" class="btn-subtle" id="btnWorkUndoPub">撤销发布确认</button>') +
+            '</div>' +
+          '</div>';
+
+        const bindW = function (id, fn) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('input', function () {
+            fn(el.value);
+            work.updatedAt = Date.now();
+            saveState();
+            renderPicksSection();
+          });
+        };
+        bindW('workTitleInput', function (v) { work.title = v; });
+        bindW('workDraftInput', function (v) { work.draft = v; });
+        bindW('workEventDate', function (v) { work.eventDate = v; });
+        bindW('workSourceCheck', function (v) { work.sourceCheck = v; });
+        bindW('workDemoAction', function (v) { work.demoAction = v; });
+        bindW('workVisibleResult', function (v) { work.visibleResult = v; });
+        bindW('workVisualEvidence', function (v) { work.visualEvidence = v; });
+        bindW('workPubUrlInput', function (v) { work.publishUrl = v; });
+        bindW('workFeedbackInput', function (v) { work.feedbackText = v; });
+
+        document.getElementById('btnSaveWorkVersion').addEventListener('click', function () {
+          if (!work.draft.trim()) { showToast('草稿为空，先写一点再存版本'); return; }
+          work.versions.push({ id: uid('ver'), text: work.draft, savedAt: Date.now() });
+          work.updatedAt = Date.now();
+          saveState();
+          renderWorkPolishModal();
+          renderPicksSection();
+          showToast('已留存修改版本（共 ' + work.versions.length + ' 版）');
+        });
+
+        body.querySelectorAll('[data-restore-version]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const vid = btn.getAttribute('data-restore-version');
+            const v = work.versions.find(function (item) { return item.id === vid; });
+            if (!v) return;
+            work.draft = v.text;
+            work.updatedAt = Date.now();
+            saveState();
+            renderWorkPolishModal();
+            renderPicksSection();
+            showToast('已将历史版本恢复到草稿');
+          });
+        });
+
+        const btnPub = document.getElementById('btnWorkConfirmPub');
+        if (btnPub) {
+          btnPub.addEventListener('click', function () {
+            work.published = true;
+            work.publishedAt = Date.now();
+            work.updatedAt = Date.now();
+            saveState();
+            renderWorkPolishModal();
+            renderPicksSection();
+            renderWall();
+            showToast('已按本作品 ID 确认发布');
+          });
+        }
+
+        const btnUndo = document.getElementById('btnWorkUndoPub');
+        if (btnUndo) {
+          btnUndo.addEventListener('click', function () {
+            work.published = false;
+            work.updatedAt = Date.now();
+            saveState();
+            renderWorkPolishModal();
+            renderPicksSection();
+            renderWall();
+            showToast('已撤销发布确认');
+          });
+        }
+      }
+
+      /* =========================================================
+         9. 渲染下方收录墙（完全沿用 V3 排序、就地回应与三标签）
+         ========================================================= */
       function renderWall() {
         const total = state.cards.length;
         const navBtn = document.getElementById('btnJumpWall');
@@ -1981,15 +3155,16 @@
           board.innerHTML =
             '<div class="wall-empty">' +
               '<div class="wall-empty-title">收录墙还是空的</div>' +
-              '<div class="wall-empty-desc">在上面记一条热点、评论区真问题或使用 GPT 时的想法，就会以浮卡形式留在这里。</div>' +
+              '<div class="wall-empty-desc">在上面记一条热点、问题或想法，随时就地补回应或选入今日精选。</div>' +
             '</div>';
           return;
         }
 
-        // 严格按录入时间 createdAt 新到旧排序，编辑、回应、打勾绝不导致卡片跳位
         const ordered = state.cards.slice().sort(function (a, b) {
           return (b.createdAt || 0) - (a.createdAt || 0);
         });
+
+        const todayPicks = getDayPicks(getBeijingDateKey());
 
         board.innerHTML =
           '<div class="wall-masonry">' +
@@ -2001,15 +3176,24 @@
               const srcKind = getSourceKindLabel(c);
               const isReplying = openReplyCardId === c.id;
 
-              // 回应列表（按时间先后顺序显示，支持逐条编辑）
+              const pickedTodayLabels = [];
+              SLOT_DEFS.forEach(function (s) {
+                const wid = todayPicks[s.key];
+                if (wid && state.works[wid] && state.works[wid].cardIds.indexOf(c.id) !== -1) {
+                  pickedTodayLabels.push('今日' + s.name);
+                }
+              });
+
+              const assocWorks = getCardAssociatedWorks(c.id);
+              const publishedWorkCount = assocWorks.filter(function (w) { return w.published; }).length;
+
               let responsesHtml = '';
               if (c.responses && c.responses.length > 0) {
                 responsesHtml =
                   '<div class="responses-block">' +
                     c.responses.map(function (resp) {
                       const editKey = c.id + '::' + resp.id;
-                      const isEditingThis = editingResponseKey === editKey;
-                      if (isEditingThis) {
+                      if (editingResponseKey === editKey) {
                         return (
                           '<div class="inline-reply-box" style="margin-top:0;">' +
                             '<textarea class="inline-reply-textarea" data-edit-resp-input="' + escapeHtml(editKey) + '">' + escapeHtml(resp.text) + '</textarea>' +
@@ -2033,10 +3217,9 @@
                   '</div>';
               }
 
-              // 就地新增回应框
               const replyBoxHtml = isReplying
                 ? '<div class="inline-reply-box">' +
-                    '<textarea class="inline-reply-textarea" id="inlineReplyInput_' + escapeHtml(c.id) + '" placeholder="写一条使用后的发现、评论区疑问、视频思路或执行经验…"></textarea>' +
+                    '<textarea class="inline-reply-textarea" id="inlineReplyInput_' + escapeHtml(c.id) + '" placeholder="写一条使用后的发现、评论疑问、视频思路或执行经验…"></textarea>' +
                     '<div class="inline-reply-actions">' +
                       '<button type="button" class="btn-subtle" data-cancel-reply="1">取消</button>' +
                       '<button type="button" class="btn-primary" style="padding:5px 12px; font-size:12px;" data-submit-reply="' + escapeHtml(c.id) + '">保存回应</button>' +
@@ -2044,7 +3227,6 @@
                   '</div>'
                 : '';
 
-              // 三个独立制作标签（点击仅切换自身，不跳转、不弹窗、不标已发布）
               const tagsHtml = DONE_FORMAT_LIST.map(function (item) {
                 const isDone = Boolean(c.doneFormats && c.doneFormats[item.key]);
                 return (
@@ -2060,14 +3242,17 @@
               } else {
                 metaParts.push('<span>' + escapeHtml(c.sourceNote.trim() ? (c.sourceNote.trim() + ' · ' + srcKind) : srcKind) + '</span>');
               }
-              if (c.manualPublish && c.manualPublish.published) {
+              if (pickedTodayLabels.length > 0) {
+                metaParts.push('<span style="color:var(--accent);">' + escapeHtml(pickedTodayLabels.join(' / ')) + '</span>');
+              }
+              if (publishedWorkCount > 0 || (c.manualPublish && c.manualPublish.published)) {
                 metaParts.push('<span class="legacy-pill">已确认发布</span>');
               } else if (c.screenshots && c.screenshots.length > 0) {
                 metaParts.push('<span>截图 ' + c.screenshots.length + '</span>');
               }
 
               return (
-                '<article class="wall-card" data-card-id="' + escapeHtml(c.id) + '">' +
+                '<article class="wall-card' + (highlightedCardId === c.id ? ' is-highlighted' : '') + '" data-card-id="' + escapeHtml(c.id) + '">' +
                   '<div class="wall-card-body">' + escapeHtml(bodyText) + '</div>' +
                   (showQuote ? '<div class="wall-card-quote">' + escapeHtml(c.quote.trim()) + '</div>' : '') +
                   (angleStr ? '<div class="wall-card-angle">' + escapeHtml(angleStr) + '</div>' : '') +
@@ -2090,7 +3275,6 @@
       }
 
       function bindWallEvents() {
-        // 三个制作标签切换（纯就地切换，不跳位、不打开编辑器、不标已发布）
         document.querySelectorAll('[data-toggle-done]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const id = btn.getAttribute('data-toggle-done');
@@ -2101,11 +3285,11 @@
             card.doneFormats[key] = !card.doneFormats[key];
             card.updatedAt = Date.now();
             saveState();
+            renderPicksSection();
             renderWall();
           });
         });
 
-        // 就地回应入口
         document.querySelectorAll('[data-open-reply]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const id = btn.getAttribute('data-open-reply');
@@ -2120,10 +3304,7 @@
         });
 
         document.querySelectorAll('[data-cancel-reply]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            openReplyCardId = null;
-            renderWall();
-          });
+          btn.addEventListener('click', function () { openReplyCardId = null; renderWall(); });
         });
 
         document.querySelectorAll('[data-submit-reply]').forEach(function (btn) {
@@ -2144,7 +3325,6 @@
           });
         });
 
-        // 逐条编辑回应
         document.querySelectorAll('[data-start-edit-resp]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             openReplyCardId = null;
@@ -2156,10 +3336,7 @@
         });
 
         document.querySelectorAll('[data-cancel-edit-resp]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            editingResponseKey = null;
-            renderWall();
-          });
+          btn.addEventListener('click', function () { editingResponseKey = null; renderWall(); });
         });
 
         document.querySelectorAll('[data-save-edit-resp]').forEach(function (btn) {
@@ -2184,7 +3361,6 @@
           });
         });
 
-        // 打开卡片详情与编辑弹窗
         document.querySelectorAll('[data-open-edit]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             openCardEditModal(btn.getAttribute('data-open-edit'));
@@ -2193,11 +3369,10 @@
       }
 
       /* =========================================================
-         6. 卡片详情与编辑弹窗（含手动发布确认、截图、旧资料取回）
+         10. 收录墙卡片详情与编辑弹窗（含关联精选作品与历史资料）
          ========================================================= */
       function openCardEditModal(cardId) {
-        const card = getCardById(cardId);
-        if (!card) return;
+        if (!getCardById(cardId)) return;
         editingModalCardId = cardId;
         pendingDeleteCardId = null;
         renderCardEditModal();
@@ -2212,8 +3387,26 @@
         const mp = card.manualPublish || { published: false, publishedAt: null, publishUrl: '', feedbackText: '' };
         const safePubUrl = safeExternalUrl(mp.publishUrl);
         const isConfirmDel = pendingDeleteCardId === card.id;
+        const assocWorks = getCardAssociatedWorks(card.id);
 
-        // 截图展示
+        let assocHtml = '';
+        if (assocWorks.length > 0) {
+          assocHtml =
+            '<div class="legacy-block">' +
+              '<div class="legacy-block-title">关联的精选作品（换选后原稿均保留于此）</div>' +
+              assocWorks.map(function (w) {
+                return (
+                  '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:5px 0; border-top:1px solid var(--border-subtle);">' +
+                    '<span style="color:var(--text-main);">' + escapeHtml(SLOT_MAP[w.format].name + ' · ' + (w.title || '未命名')) +
+                      (w.published ? '（已发）' : '') +
+                    '</span>' +
+                    '<button type="button" class="btn-subtle" data-open-assoc-work="' + escapeHtml(w.id) + '">打开打磨</button>' +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>';
+        }
+
         let shotsHtml = '';
         if (card.screenshots && card.screenshots.length > 0) {
           shotsHtml =
@@ -2225,7 +3418,7 @@
                   return (
                     '<div class="shot-thumb">' +
                       (src ? '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(s.name) + '" data-preview-shot="' + escapeHtml(s.id) + '" />' : '<div style="height:80px;"></div>') +
-                      '<div class="shot-thumb-bar"><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + escapeHtml(s.name) + '</span></div>' +
+                      '<div class="shot-thumb-bar">' + escapeHtml(s.name) + '</div>' +
                     '</div>'
                   );
                 }).join('') +
@@ -2233,7 +3426,6 @@
             '</div>';
         }
 
-        // 旧版资料区（V1/V2 草稿、实测笔记、个人判断、分支发布记录均可取回）
         let legacyHtml = '';
         if (card.legacyData) {
           const ld = card.legacyData;
@@ -2267,14 +3459,8 @@
             );
           }
           if (ld.aiNotes) blocks.push('<div><strong>旧 AI 回复暂存：</strong>' + escapeHtml(ld.aiNotes) + '</div>');
-
           if (blocks.length > 0) {
-            legacyHtml =
-              '<div class="divider"></div>' +
-              '<div class="legacy-block">' +
-                '<div class="legacy-block-title">保留的历史资料（来自旧版记录，只读留存）</div>' +
-                blocks.join('<div style="height:6px;"></div>') +
-              '</div>';
+            legacyHtml = '<div class="divider"></div><div class="legacy-block"><div class="legacy-block-title">保留的历史资料（来自旧版记录）</div>' + blocks.join('<div style="height:6px;"></div>') + '</div>';
           }
         }
 
@@ -2284,27 +3470,28 @@
             '<textarea id="editCardTitle" class="textarea-field" style="min-height:74px;">' + escapeHtml(card.title) + '</textarea>' +
           '</div>' +
           '<div class="form-group">' +
-            '<label class="form-label" for="editCardAngle">切入角度<span class="opt">显示在括号内，选填</span></label>' +
+            '<label class="form-label" for="editCardAngle">切入角度<span class="opt">括号内显示，选填</span></label>' +
             '<input id="editCardAngle" type="text" class="input-field" value="' + escapeHtml(card.angle) + '" />' +
           '</div>' +
           '<div class="form-group">' +
-            '<label class="form-label" for="editCardQuote">原话摘录<span class="opt">与回应分开保存，选填</span></label>' +
+            '<label class="form-label" for="editCardQuote">原话摘录<span class="opt">与回应分开保存</span></label>' +
             '<textarea id="editCardQuote" class="textarea-field" style="min-height:66px;">' + escapeHtml(card.quote) + '</textarea>' +
           '</div>' +
           '<div class="form-row-2">' +
             '<div class="form-group">' +
-              '<label class="form-label" for="editCardSourceUrl">来源链接<span class="opt">选填</span></label>' +
+              '<label class="form-label" for="editCardSourceUrl">来源链接</label>' +
               '<input id="editCardSourceUrl" type="url" class="input-field" value="' + escapeHtml(card.sourceUrl) + '" />' +
             '</div>' +
             '<div class="form-group">' +
-              '<label class="form-label" for="editCardSourceNote">来源说明<span class="opt">选填</span></label>' +
+              '<label class="form-label" for="editCardSourceNote">来源说明</label>' +
               '<input id="editCardSourceNote" type="text" class="input-field" value="' + escapeHtml(card.sourceNote) + '" />' +
             '</div>' +
           '</div>' +
+          assocHtml +
           shotsHtml +
           '<div class="divider"></div>' +
           '<div class="form-group">' +
-            '<div class="form-label">手动发布记录<span class="opt">与墙上「已做」标记相互独立</span></div>' +
+            '<div class="form-label">原卡手动发布记录<span class="opt">与墙上「已做」标签独立</span></div>' +
             '<input id="editCardPubUrl" type="url" class="input-field" placeholder="抖音作品链接（选填）" value="' + escapeHtml(mp.publishUrl) + '" />' +
             (safePubUrl ? '<div style="margin-top:5px; font-size:12px;"><a class="record-link" href="' + escapeHtml(safePubUrl) + '" target="_blank" rel="noopener noreferrer">打开作品链接 ↗</a></div>' : '') +
             '<textarea id="editCardFeedback" class="textarea-field" style="min-height:66px; margin-top:8px;" placeholder="发布后观众反馈（选填）…">' + escapeHtml(mp.feedbackText) + '</textarea>' +
@@ -2322,7 +3509,6 @@
             '<button type="button" class="btn-primary" id="btnDoneCardEdit">完成</button>' +
           '</div>';
 
-        // 绑定详情弹窗输入事件（不改变 createdAt）
         const bindEdit = function (elId, fn) {
           const el = document.getElementById(elId);
           if (!el) return;
@@ -2330,19 +3516,24 @@
             fn(el.value);
             card.updatedAt = Date.now();
             saveState();
+            renderPicksSection();
             renderWall();
           });
         };
         bindEdit('editCardTitle', function (v) { card.title = v; });
         bindEdit('editCardAngle', function (v) { card.angle = v; });
         bindEdit('editCardQuote', function (v) { card.quote = v; });
-        bindEdit('editCardSourceUrl', function (v) {
-          card.sourceUrl = v;
-          card.sourceKind = safeExternalUrl(v) ? 'verified' : 'candidate';
-        });
+        bindEdit('editCardSourceUrl', function (v) { card.sourceUrl = v; card.sourceKind = safeExternalUrl(v) ? 'verified' : 'candidate'; });
         bindEdit('editCardSourceNote', function (v) { card.sourceNote = v; });
         bindEdit('editCardPubUrl', function (v) { card.manualPublish.publishUrl = v; });
         bindEdit('editCardFeedback', function (v) { card.manualPublish.feedbackText = v; });
+
+        body.querySelectorAll('[data-open-assoc-work]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.getElementById('modalCardEdit').classList.remove('open');
+            openWorkPolishModal(btn.getAttribute('data-open-assoc-work'));
+          });
+        });
 
         const btnPub = document.getElementById('btnManualConfirmPub');
         if (btnPub) {
@@ -2357,9 +3548,9 @@
           });
         }
 
-        const btnUndoPub = document.getElementById('btnManualUndoPub');
-        if (btnUndoPub) {
-          btnUndoPub.addEventListener('click', function () {
+        const btnUndo = document.getElementById('btnManualUndoPub');
+        if (btnUndo) {
+          btnUndo.addEventListener('click', function () {
             card.manualPublish.published = false;
             card.updatedAt = Date.now();
             saveState();
@@ -2369,7 +3560,7 @@
           });
         }
 
-        document.querySelectorAll('#cardEditBody [data-preview-shot]').forEach(function (img) {
+        body.querySelectorAll('[data-preview-shot]').forEach(function (img) {
           img.addEventListener('click', function () {
             const id = img.getAttribute('data-preview-shot');
             const src = mediaCache[id] || img.getAttribute('src');
@@ -2394,6 +3585,7 @@
             editingModalCardId = null;
             saveState();
             document.getElementById('modalCardEdit').classList.remove('open');
+            renderPicksSection();
             renderWall();
             showToast('已删除该条卡片');
           }
@@ -2405,15 +3597,14 @@
       }
 
       /* =========================================================
-         7. 备份导出、兼容 V1/V2/V3 导入与旧资料档案查看
+         11. 备份导出、兼容 V1/V2/V3/V4 导入与历史资料留档
          ========================================================= */
       function exportBackupJson() {
         const msgEl = document.getElementById('backupMsg');
         document.getElementById('backupConfirmContainer').innerHTML = '';
 
         const mediaBundle = {};
-        const allCards = state.cards.concat(state.archivedLegacyCards || []);
-        allCards.forEach(function (c) {
+        state.cards.concat(state.archivedLegacyCards || []).forEach(function (c) {
           (c.screenshots || []).forEach(function (s) {
             const dataUrl = mediaCache[s.id] || s.inlineDataUrl;
             if (isValidImageDataUrl(dataUrl)) mediaBundle[s.id] = dataUrl;
@@ -2447,13 +3638,13 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'douyin-gpt-wall-v3-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+          a.download = 'douyin-gpt-wall-backup-' + getBeijingDateKey() + '.json';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
           msgEl.style.color = 'var(--sage)';
-          msgEl.textContent = '已导出 V3 备份（含 ' + state.cards.length + ' 条收录卡、' + Object.keys(mediaBundle).length + ' 张截图与全部历史资料）。';
+          msgEl.textContent = '已导出备份（含 ' + state.cards.length + ' 条收录卡、' + Object.keys(state.works).length + ' 个精选作品、' + Object.keys(mediaBundle).length + ' 张截图及创作约定）。';
         } catch (err) {
           msgEl.style.color = 'var(--danger)';
           msgEl.textContent = '导出失败，请重试。';
@@ -2474,7 +3665,7 @@
           }
           return { ok: false, reason: '该备份不属于「抖音 GPT 创作墙」，已拒绝导入，现有数据未受影响。' };
         }
-        if (parsed.schemaVersion !== 1 && parsed.schemaVersion !== 2 && parsed.schemaVersion !== 3) {
+        if ([1, 2, 3, 4].indexOf(parsed.schemaVersion) === -1) {
           return { ok: false, reason: '不支持的备份版本号，已保留现有数据。' };
         }
         if (!parsed.state || typeof parsed.state !== 'object' || !Array.isArray(parsed.state.cards)) {
@@ -2489,7 +3680,6 @@
         return {
           ok: true,
           sourceVersion: parsed.schemaVersion,
-          exportedAt: typeof parsed.exportedAt === 'string' ? parsed.exportedAt : '',
           state: parsed.state,
           media: safeMedia
         };
@@ -2501,19 +3691,19 @@
         const box = document.getElementById('backupConfirmContainer');
         msgEl.textContent = '';
 
-        const migratedPreview = migrateStateToV3(validated.state);
-        const cardCount = migratedPreview.cards.length;
-        const archCount = migratedPreview.archivedLegacyCards.length;
+        const preview = migrateStateToV4(validated.state);
+        const cardCount = preview.cards.length;
+        const workCount = Object.keys(preview.works).length;
         const shotCount = Object.keys(validated.media).length;
 
         box.innerHTML =
           '<div class="confirm-box">' +
             '<div style="font-weight:600; color:var(--accent); margin-bottom:4px;">校验通过（v' + validated.sourceVersion + ' 备份）· 请确认恢复</div>' +
             '<div>' +
-              '将恢复：' + cardCount + ' 条收录墙卡片' +
-              (archCount > 0 ? (' + ' + archCount + ' 条归档旧资料') : '') +
-              '、' + shotCount + ' 张截图、创作经验及历史资料。<br />' +
-              '<span style="color:#F7C7C7;">注意：确认后会覆盖当前浏览器中现有的 ' + state.cards.length + ' 条记录。</span>' +
+              '将恢复：' + cardCount + ' 条收录卡' +
+              (workCount > 0 ? ('、' + workCount + ' 个精选作品') : '') +
+              '、' + shotCount + ' 张截图、创作约定与历史资料。<br />' +
+              '<span style="color:var(--text-alert);">注意：确认后会覆盖当前浏览器中现有的 ' + state.cards.length + ' 条记录。</span>' +
             '</div>' +
             '<div class="action-row" style="margin-top:10px;">' +
               '<button type="button" class="btn-primary" id="btnConfirmImport">确认恢复并覆盖</button>' +
@@ -2535,11 +3725,11 @@
         const payload = pendingImportPayload;
         pendingImportPayload = null;
 
-        if (payload.sourceVersion < 3) {
-          preservePreV3SnapshotIfNeeded(JSON.stringify(payload.state));
+        if (payload.sourceVersion < SCHEMA_VERSION) {
+          preservePreV4SnapshotIfNeeded(JSON.stringify(payload.state));
         }
 
-        const nextState = migrateStateToV3(payload.state);
+        const nextState = migrateStateToV4(payload.state);
         idbReplaceAllImages(payload.media).then(function (ok) {
           if (!ok) {
             nextState.cards.concat(nextState.archivedLegacyCards).forEach(function (c) {
@@ -2548,11 +3738,15 @@
               });
             });
           }
+          loadFailedDoNotOverwrite = false;
           state = nextState;
+          viewingDateKey = getBeijingDateKey();
           openReplyCardId = null;
           editingResponseKey = null;
           saveState();
           document.getElementById('inputExperience').value = state.experience || '';
+          renderCreedStrip();
+          renderPicksSection();
           renderWall();
           renderLegacyArchiveSection();
 
@@ -2567,19 +3761,13 @@
       function renderLegacyArchiveSection() {
         const slot = document.getElementById('legacyArchiveSection');
         if (!slot) return;
-
         let hasSnap = false;
-        try { hasSnap = Boolean(localStorage.getItem(PRE_V3_SNAPSHOT_KEY)); } catch (e) {}
+        try { hasSnap = Boolean(localStorage.getItem(PRE_V4_SNAPSHOT_KEY)); } catch (e) {}
         const hasPos = Boolean(state.legacyPositioningMain.trim() || state.legacyPositioningNote.trim());
         const archCards = state.archivedLegacyCards || [];
-
-        if (!hasSnap && !hasPos && archCards.length === 0) {
-          slot.innerHTML = '';
-          return;
-        }
+        if (!hasSnap && !hasPos && archCards.length === 0) { slot.innerHTML = ''; return; }
 
         let html = '<div class="divider"></div><div style="font-size:13.5px; font-weight:600; color:var(--text-main); margin-bottom:10px;">历史资料留档</div>';
-
         if (hasPos) {
           html +=
             '<div class="legacy-block">' +
@@ -2588,7 +3776,6 @@
               (state.legacyPositioningNote ? '<div style="white-space:pre-wrap; margin-top:6px;">' + escapeHtml(state.legacyPositioningNote) + '</div>' : '') +
             '</div>';
         }
-
         if (archCards.length > 0) {
           html +=
             '<div class="legacy-block">' +
@@ -2603,15 +3790,13 @@
               }).join('') +
             '</div>';
         }
-
         if (hasSnap) {
           html +=
             '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--text-sub);">' +
-              '<span>已保留升级 V3 前的原始数据快照</span>' +
-              '<button type="button" class="btn-subtle" id="btnDownloadPreV3Snap">下载原件快照</button>' +
+              '<span>已保留迁移前的原始数据快照</span>' +
+              '<button type="button" class="btn-subtle" id="btnDownloadPreV4Snap">下载原件快照</button>' +
             '</div>';
         }
-
         slot.innerHTML = html;
 
         slot.querySelectorAll('[data-restore-archived]').forEach(function (btn) {
@@ -2620,9 +3805,7 @@
             const idx = state.archivedLegacyCards.findIndex(function (c) { return c.id === id; });
             if (idx === -1) return;
             const restored = state.archivedLegacyCards.splice(idx, 1)[0];
-            if (!state.cards.some(function (c) { return c.id === restored.id; })) {
-              state.cards.unshift(restored);
-            }
+            if (!state.cards.some(function (c) { return c.id === restored.id; })) state.cards.unshift(restored);
             saveState();
             renderWall();
             renderLegacyArchiveSection();
@@ -2630,17 +3813,17 @@
           });
         });
 
-        const btnSnap = document.getElementById('btnDownloadPreV3Snap');
+        const btnSnap = document.getElementById('btnDownloadPreV4Snap');
         if (btnSnap) {
           btnSnap.addEventListener('click', function () {
             try {
-              const raw = localStorage.getItem(PRE_V3_SNAPSHOT_KEY);
+              const raw = localStorage.getItem(PRE_V4_SNAPSHOT_KEY);
               if (!raw) return;
               const blob = new Blob([raw], { type: 'application/json' });
               const url = URL.createObjectURL(blob);
               const a = document.createElement('a');
               a.href = url;
-              a.download = 'douyin-gpt-wall-pre-v3-snapshot.json';
+              a.download = 'douyin-gpt-wall-pre-migration-snapshot.json';
               document.body.appendChild(a);
               a.click();
               document.body.removeChild(a);
@@ -2651,28 +3834,56 @@
       }
 
       /* =========================================================
-         8. 初始化与全局事件绑定
+         12. 初始化与事件绑定
          ========================================================= */
+      function applyTheme(theme) {
+        const mode = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', mode);
+        const btn = document.getElementById('btnToggleTheme');
+        if (btn) {
+          btn.textContent = mode === 'light' ? '☾ 夜间版' : '☀ 白天版';
+          btn.setAttribute('aria-pressed', String(mode === 'light'));
+        }
+        try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = 'dark';
+        try {
+          const v = localStorage.getItem(THEME_KEY);
+          if (v === 'light' || v === 'dark') saved = v;
+        } catch (e) {}
+        applyTheme(saved);
+        const btn = document.getElementById('btnToggleTheme');
+        if (btn) {
+          btn.addEventListener('click', function () {
+            const cur = document.documentElement.getAttribute('data-theme');
+            applyTheme(cur === 'light' ? 'dark' : 'light');
+          });
+        }
+      }
+
       function init() {
+        initTheme();
         loadState();
+        viewingDateKey = getBeijingDateKey();
         document.getElementById('inputExperience').value = state.experience || '';
+        renderCreedStrip();
+        renderPicksSection();
         renderWall();
 
         idbLoadAllImages().then(function () {
           if (editingModalCardId) renderCardEditModal();
         });
 
-        // 顶部「收录墙」直达输入处
         document.getElementById('btnJumpWall').addEventListener('click', function () {
-          const sec = document.getElementById('wallSection');
-          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          document.getElementById('wallSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
           setTimeout(function () {
             const inp = document.getElementById('wallQuickInput');
             if (inp) inp.focus();
           }, 260);
         });
 
-        // 顶部「我的创作经验」
         document.getElementById('btnOpenExperience').addEventListener('click', function () {
           document.getElementById('inputExperience').value = state.experience || '';
           document.getElementById('modalExperience').classList.add('open');
@@ -2683,7 +3894,6 @@
           saveState();
         });
 
-        // 顶部「导出/导入备份」
         document.getElementById('btnOpenBackup').addEventListener('click', function () {
           document.getElementById('backupMsg').textContent = '';
           document.getElementById('backupConfirmContainer').innerHTML = '';
@@ -2692,7 +3902,6 @@
           document.getElementById('modalBackup').classList.add('open');
         });
 
-        // 可选字段展开收起
         document.getElementById('btnToggleComposerExtras').addEventListener('click', function () {
           const grid = document.getElementById('composerExtrasGrid');
           const opened = grid.classList.toggle('is-open');
@@ -2701,7 +3910,6 @@
             : '＋ 附来源链接、原话或切入角度（可选）';
         });
 
-        // 收录新卡片
         const quickInput = document.getElementById('wallQuickInput');
         const extraUrl = document.getElementById('wallExtraUrl');
         const extraAngle = document.getElementById('wallExtraAngle');
@@ -2709,11 +3917,7 @@
 
         function handleQuickSubmit() {
           const text = quickInput.value.trim();
-          if (!text) {
-            showToast('先记一句话吧');
-            quickInput.focus();
-            return;
-          }
+          if (!text) { showToast('先记一句话吧'); quickInput.focus(); return; }
           const card = createNewCard({
             title: text,
             sourceUrl: extraUrl.value.trim(),
@@ -2722,7 +3926,6 @@
           });
           state.cards.unshift(card);
           saveState();
-
           quickInput.value = '';
           extraUrl.value = '';
           extraAngle.value = '';
@@ -2746,6 +3949,7 @@
             document.getElementById(id).classList.remove('open');
             if (id === 'modalBackup') pendingImportPayload = null;
             if (id === 'modalCardEdit') editingModalCardId = null;
+            if (id === 'modalWorkPolish') polishingWorkId = null;
           });
         });
         document.querySelectorAll('.modal-backdrop').forEach(function (bg) {
@@ -2754,6 +3958,7 @@
               bg.classList.remove('open');
               if (bg.id === 'modalBackup') pendingImportPayload = null;
               if (bg.id === 'modalCardEdit') editingModalCardId = null;
+              if (bg.id === 'modalWorkPolish') polishingWorkId = null;
             }
           });
         });
@@ -2764,11 +3969,11 @@
               openModal.classList.remove('open');
               if (openModal.id === 'modalBackup') pendingImportPayload = null;
               if (openModal.id === 'modalCardEdit') editingModalCardId = null;
+              if (openModal.id === 'modalWorkPolish') polishingWorkId = null;
             }
           }
         });
 
-        // 导出与导入事件
         document.getElementById('btnExportJson').addEventListener('click', exportBackupJson);
         document.getElementById('inputImportJson').addEventListener('change', function (e) {
           const file = e.target.files && e.target.files[0];
