@@ -1273,6 +1273,226 @@
     }
 
     /* =========================================================
+       素材积木墙（参考博主与可复用表达积木）
+       ========================================================= */
+    .bricks-section {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-subtle);
+      scroll-margin-top: 74px;
+    }
+
+    .bricks-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .bricks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .brick-creator-card {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(244, 238, 228, 0.028) 0%, rgba(244, 238, 228, 0) 48%), var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px 20px 18px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 200ms var(--ease-out);
+      min-width: 0;
+    }
+
+    .brick-creator-card:nth-child(3n+2) {
+      background: linear-gradient(180deg, rgba(226, 174, 110, 0.032) 0%, rgba(226, 174, 110, 0) 52%), var(--bg-card-alt);
+    }
+
+    .brick-creator-card:hover {
+      border-color: var(--border-medium);
+    }
+
+    .brick-creator-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brick-creator-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .brick-creator-order {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    .brick-creator-name {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .brick-creator-insight {
+      font-size: var(--fs-sm);
+      color: var(--text-soft);
+      line-height: 1.68;
+      word-break: break-word;
+      text-wrap: pretty;
+    }
+
+    .brick-creator-note {
+      margin-top: 8px;
+      padding-left: 10px;
+      border-left: 2px solid var(--accent-border);
+      font-size: var(--fs-xs);
+      color: var(--accent);
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .brick-list {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .brick-item {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 12px 10px;
+      transition: border-color 160ms var(--ease-out);
+    }
+
+    .brick-item:hover {
+      border-color: var(--border-medium);
+    }
+
+    .brick-item-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .brick-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      padding: 1px 6px;
+      margin-top: 2px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      line-height: 1.4;
+    }
+
+    .brick-title {
+      font-size: var(--fs-base);
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.55;
+      word-break: break-word;
+      text-wrap: pretty;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brick-notes-list {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .brick-note-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+    }
+
+    .brick-note-text {
+      font-size: var(--fs-xs);
+      color: var(--text-soft);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .brick-note-foot {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .brick-item-actions {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brick-note-count {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .brick-action-btns {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .brick-edit-row {
+      display: grid;
+      grid-template-columns: 68px minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    /* =========================================================
        弹窗（选入/合并作品、打磨作品与版本历史、卡片编辑、经验、备份）
        ========================================================= */
     .modal-backdrop {
@@ -1518,6 +1738,10 @@
       .wall-masonry {
         column-count: 2;
       }
+
+      .bricks-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 980px) {
@@ -1579,6 +1803,14 @@
       .wall-masonry {
         column-count: 1;
       }
+
+      .bricks-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brick-edit-row {
+        grid-template-columns: 58px minmax(0, 1fr) auto;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1609,6 +1841,7 @@
     </div>
     <nav class="topbar-right" aria-label="页面导航">
       <button type="button" class="nav-link nav-link-accent tabular" id="btnJumpWall">收录墙</button>
+      <button type="button" class="nav-link tabular" id="btnJumpBricks">素材积木墙</button>
       <button type="button" class="nav-link" id="btnOpenExperience">我的创作经验</button>
       <button type="button" class="nav-link" id="btnOpenBackup">导出/导入备份</button>
       <button type="button" class="theme-toggle" id="btnToggleTheme" aria-label="切换白天或夜间主题">☀ 白天版</button>
@@ -1783,6 +2016,31 @@
 
       <div id="wallBoard"></div>
     </section>
+
+    <!-- 素材积木墙（参考博主与可复用表达积木） -->
+    <section class="bricks-section" id="bricksSection" aria-label="素材积木墙">
+      <div class="bricks-header">
+        <div>
+          <h2 class="wall-heading">
+            素材积木墙<span class="wall-count" id="bricksCountLabel"></span>
+          </h2>
+          <p class="wall-sub">把值得反复学习的表达结构与视觉积木摊在墙上：点任一块可随手记案例，或直接带入收录墙切入角度。</p>
+        </div>
+        <button type="button" class="btn-ghost" id="btnAddBrickCreator">＋ 添加参考博主</button>
+      </div>
+      <div id="bricksBoard"></div>
+    </section>
+  </div>
+
+  <!-- 弹窗：编辑或新增素材积木墙参考博主 -->
+  <div class="modal-backdrop" id="modalBrickCreator" role="dialog" aria-modal="true" aria-label="编辑参考博主与积木">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="brickCreatorModalTitle">编辑参考博主</div>
+        <button type="button" class="btn-subtle" data-close-modal="modalBrickCreator">关闭</button>
+      </div>
+      <div id="brickCreatorModalBody"></div>
+    </div>
   </div>
 
   <!-- 弹窗：从收录墙选入或合并成一个精选作品 -->
@@ -1845,7 +2103,7 @@
         <button type="button" class="btn-subtle" data-close-modal="modalBackup">关闭</button>
       </div>
       <p style="font-size:13px; color:var(--text-sub); margin-bottom:14px;">
-        导出内容覆盖我的创作约定、每日精选（含往日版本）、合并作品与发布记录、全部收录卡片、回应、三项制作标记、截图、创作经验及旧版历史资料。兼容恢复 V1 / V2 / V3 / V4 备份，加载或恢复失败绝不覆盖现有记录。
+        导出内容覆盖我的创作约定、每日精选（含往日版本）、合并作品与发布记录、全部收录卡片、回应、三项制作标记、素材积木墙（含个人案例笔记）、截图、创作经验及旧版历史资料。兼容恢复 V1 / V2 / V3 / V4 / V5 备份，加载或恢复失败绝不覆盖现有记录。
       </p>
       <div class="action-row" style="margin-top:0; margin-bottom:14px;">
         <button type="button" class="btn-primary" id="btnExportJson">导出 JSON 备份</button>
@@ -1882,7 +2140,7 @@
          ========================================================= */
       const APP_ID = 'douyin-gpt-wall';
       const APP_NAME = '抖音 GPT 创作墙';
-      const SCHEMA_VERSION = 4;
+      const SCHEMA_VERSION = 5;
       const STORAGE_KEY = 'douyin_gpt_wall_v1';
       const THEME_KEY = 'douyin_gpt_wall_theme_v1';
       const PRE_V4_SNAPSHOT_KEY = 'douyin_gpt_wall_pre_v4_snapshot';
@@ -1932,6 +2190,96 @@
         { key: 'video', idle: '视频', done: '✓ 视频已做' }
       ];
 
+      const CN_NUMS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十'];
+
+      function createDefaultBrickWall() {
+        return [
+          {
+            id: 'creator_janis_ozolins',
+            name: 'Janis Ozolins',
+            insight: '最值得学的是如何用一张图，让人瞬间理解一个道理。',
+            note: '',
+            blocks: [
+              { id: 'brick_01', code: '01', title: '流程图里的意外转折', notes: [] },
+              { id: 'brick_02', code: '02', title: '用相同的素材展示两种结果', notes: [] }
+            ]
+          },
+          {
+            id: 'creator_liz_fosslien',
+            name: 'Liz Fosslien',
+            insight: '最值得学的是把普通人说不清楚的感受表达出来。',
+            note: '',
+            blocks: [
+              { id: 'brick_03', code: '03', title: '从表面的行为写到内心的恐惧', notes: [] },
+              { id: 'brick_04', code: '04', title: '把眼前的小事和长时间的变化放在一起', notes: [] }
+            ]
+          },
+          {
+            id: 'creator_jack_butcher',
+            name: 'Jack Butcher',
+            insight: '最值得学的是删减。',
+            note: '这和你喜欢的海明威式白描很契合。',
+            blocks: [
+              { id: 'brick_05', code: '05', title: '在关键位置标出一句真实的内心独白', notes: [] },
+              { id: 'brick_06', code: '06', title: '通过大小、高低、距离表达差异，减少解释', notes: [] }
+            ]
+          },
+          {
+            id: 'creator_dan_koe',
+            name: 'Dan Koe',
+            insight: '我们已经在他身上获得过一些正向反馈，可以继续深入研究。',
+            note: '',
+            blocks: [
+              { id: 'brick_07', code: '07', title: '明确的收益加上具体的时间范围', notes: [] },
+              { id: 'brick_08', code: '08', title: '把抽象的能力变成可以积累、可以调用的东西', notes: [] }
+            ]
+          },
+          {
+            id: 'creator_ethan_mollick',
+            name: 'Ethan Mollick',
+            insight: '他特别擅长通过自己的实验，让普通人理解模型究竟进步了多少。',
+            note: '',
+            blocks: [
+              { id: 'brick_09', code: '09', title: '把复杂的技术变化拆成普通人的选择题', notes: [] },
+              { id: 'brick_10', code: '10', title: '用一个可以亲自检查的结果证明能力提升', notes: [] }
+            ]
+          },
+          {
+            id: 'creator_tim_urban',
+            name: 'Tim Urban',
+            insight: '最值得学的是从个人经历中提炼普遍的人性。',
+            note: '',
+            blocks: [
+              { id: 'brick_11', code: '11', title: '把熟悉的事情换一个衡量单位', notes: [] },
+              { id: 'brick_12', code: '12', title: '把看不见的心理活动变成看得见的动作', notes: [] }
+            ]
+          }
+        ];
+      }
+
+      function normalizeBrickWall(raw) {
+        if (!Array.isArray(raw)) return createDefaultBrickWall();
+        return raw.filter(function (c) { return c && typeof c === 'object'; }).map(function (c, idx) {
+          const blocks = Array.isArray(c.blocks)
+            ? c.blocks.filter(function (b) { return b && typeof b === 'object' && typeof b.title === 'string' && b.title.trim(); }).map(function (b, bIdx) {
+                return {
+                  id: (typeof b.id === 'string' && b.id) ? b.id : uid('brick'),
+                  code: (typeof b.code === 'string' && b.code.trim()) ? b.code.trim() : String(idx * 2 + bIdx + 1).padStart(2, '0'),
+                  title: b.title.trim(),
+                  notes: normalizeResponses(b.notes)
+                };
+              })
+            : [];
+          return {
+            id: (typeof c.id === 'string' && c.id) ? c.id : uid('creator'),
+            name: (typeof c.name === 'string' && c.name.trim()) ? c.name.trim() : '未命名博主',
+            insight: typeof c.insight === 'string' ? c.insight.trim() : '',
+            note: typeof c.note === 'string' ? c.note.trim() : '',
+            blocks: blocks
+          };
+        });
+      }
+
       function getBeijingDateKey(dateObj) {
         const d = dateObj || new Date();
         try {
@@ -1966,6 +2314,7 @@
           dailyPicks: {}, // { 'YYYY-MM-DD': { opinion: workId|null, hotspot: workId|null, video: workId|null } }
           works: {},      // { [workId]: WorkObj }
           cards: [],
+          brickWall: createDefaultBrickWall(),
           archivedLegacyCards: []
         };
       }
@@ -2034,6 +2383,11 @@
       let polishingWorkId = null;
       let highlightedCardId = null;
       let pendingDeleteCardId = null;
+      let openBrickNoteKey = null;     // `${creatorId}::${blockId}`
+      let editingBrickNoteKey = null;  // `${creatorId}::${blockId}::${noteId}`
+      let editingBrickCreatorId = null; // creatorId or '__NEW__'
+      let draftBrickCreator = null;
+      let pendingDeleteCreatorId = null;
       let pendingImportPayload = null;
       let storageHasError = false;
       let loadFailedDoNotOverwrite = false;
@@ -2467,6 +2821,10 @@
             };
           });
         }
+
+        next.brickWall = parsed.brickWall !== undefined
+          ? normalizeBrickWall(parsed.brickWall)
+          : createDefaultBrickWall();
 
         return next;
       }
@@ -3597,6 +3955,444 @@
       }
 
       /* =========================================================
+         10.5 素材积木墙（6 位参考博主 + 12 块积木、就地记案例与编辑）
+         ========================================================= */
+      function getTotalBrickBlocks(list) {
+        return (list || []).reduce(function (sum, creator) {
+          return sum + (Array.isArray(creator.blocks) ? creator.blocks.length : 0);
+        }, 0);
+      }
+
+      function getNextBrickCode() {
+        let maxNum = 0;
+        (state.brickWall || []).forEach(function (c) {
+          (c.blocks || []).forEach(function (b) {
+            const n = parseInt(b.code, 10);
+            if (!isNaN(n) && n > maxNum) maxNum = n;
+          });
+        });
+        return String(maxNum + 1).padStart(2, '0');
+      }
+
+      function findBrickTarget(creatorId, blockId) {
+        const creator = (state.brickWall || []).find(function (c) { return c.id === creatorId; });
+        if (!creator) return null;
+        const block = (creator.blocks || []).find(function (b) { return b.id === blockId; });
+        if (!block) return null;
+        return { creator: creator, block: block };
+      }
+
+      function renderBrickWall() {
+        const creators = Array.isArray(state.brickWall) ? state.brickWall : [];
+        const totalBlocks = getTotalBrickBlocks(creators);
+        const navBtn = document.getElementById('btnJumpBricks');
+        const countEl = document.getElementById('bricksCountLabel');
+        if (navBtn) navBtn.textContent = totalBlocks > 0 ? ('素材积木墙 · ' + totalBlocks) : '素材积木墙';
+        if (countEl) {
+          countEl.textContent = creators.length > 0
+            ? (creators.length + ' 位博主 · ' + totalBlocks + ' 块积木')
+            : '';
+        }
+
+        const board = document.getElementById('bricksBoard');
+        if (!board) return;
+
+        if (creators.length === 0) {
+          board.innerHTML =
+            '<div class="wall-empty">' +
+              '<div class="wall-empty-title">素材积木墙还是空的</div>' +
+              '<div class="wall-empty-desc">点击右上角「＋ 添加参考博主」，把值得学习的创作者与表达积木钉在墙上。</div>' +
+            '</div>';
+          return;
+        }
+
+        board.innerHTML =
+          '<div class="bricks-grid">' +
+            creators.map(function (creator, idx) {
+              const orderLabel = (CN_NUMS[idx] || String(idx + 1)) + '、';
+              const blocksHtml = (creator.blocks || []).map(function (block) {
+                const pairKey = creator.id + '::' + block.id;
+                const isAddingNote = openBrickNoteKey === pairKey;
+                const notes = Array.isArray(block.notes) ? block.notes : [];
+
+                let notesHtml = '';
+                if (notes.length > 0) {
+                  notesHtml =
+                    '<div class="brick-notes-list">' +
+                      notes.map(function (n) {
+                        const editKey = pairKey + '::' + n.id;
+                        if (editingBrickNoteKey === editKey) {
+                          return (
+                            '<div class="inline-reply-box" style="margin-top:0;">' +
+                              '<textarea class="inline-reply-textarea" data-edit-bnote-input="' + escapeHtml(editKey) + '">' + escapeHtml(n.text) + '</textarea>' +
+                              '<div class="inline-reply-actions">' +
+                                '<button type="button" class="btn-subtle" data-cancel-edit-bnote="1">取消</button>' +
+                                '<button type="button" class="btn-primary" style="padding:4px 10px; font-size:12px;" data-save-edit-bnote="' + escapeHtml(editKey) + '">保存</button>' +
+                              '</div>' +
+                            '</div>'
+                          );
+                        }
+                        return (
+                          '<div class="brick-note-item">' +
+                            '<div class="brick-note-text">' + escapeHtml(n.text) + '</div>' +
+                            '<div class="brick-note-foot">' +
+                              '<span>' + escapeHtml(formatTime(n.createdAt)) + '</span>' +
+                              '<div style="display:flex; gap:6px;">' +
+                                '<button type="button" class="response-edit-link" data-start-edit-bnote="' + escapeHtml(editKey) + '">编辑</button>' +
+                                '<button type="button" class="response-edit-link" data-del-bnote="' + escapeHtml(editKey) + '">删</button>' +
+                              '</div>' +
+                            '</div>' +
+                          '</div>'
+                        );
+                      }).join('') +
+                    '</div>';
+                }
+
+                const noteBoxHtml = isAddingNote
+                  ? '<div class="inline-reply-box">' +
+                      '<textarea class="inline-reply-textarea" id="brickNoteInput_' + escapeHtml(block.id) + '" placeholder="记一条这套积木的好案例、拆解笔记，或准备拿来套用的 GPT 选题…"></textarea>' +
+                      '<div class="inline-reply-actions">' +
+                        '<button type="button" class="btn-subtle" data-cancel-bnote="1">取消</button>' +
+                        '<button type="button" class="btn-primary" style="padding:4px 10px; font-size:12px;" data-submit-bnote="' + escapeHtml(pairKey) + '">存下案例</button>' +
+                      '</div>' +
+                    '</div>'
+                  : '';
+
+                return (
+                  '<div class="brick-item" data-brick-id="' + escapeHtml(block.id) + '">' +
+                    '<div class="brick-item-top">' +
+                      '<span class="brick-code">' + escapeHtml(block.code) + '</span>' +
+                      '<div class="brick-title">' + escapeHtml(block.title) + '</div>' +
+                    '</div>' +
+                    notesHtml +
+                    noteBoxHtml +
+                    '<div class="brick-item-actions">' +
+                      (notes.length > 0 ? '<span class="brick-note-count">' + notes.length + ' 条案例</span>' : '<span></span>') +
+                      '<div class="brick-action-btns">' +
+                        '<button type="button" class="card-op-btn" data-open-bnote="' + escapeHtml(pairKey) + '">记案例</button>' +
+                        '<button type="button" class="card-op-btn" data-apply-brick="' + escapeHtml(pairKey) + '">带入收录墙</button>' +
+                      '</div>' +
+                    '</div>' +
+                  '</div>'
+                );
+              }).join('');
+
+              return (
+                '<article class="brick-creator-card" data-creator-id="' + escapeHtml(creator.id) + '">' +
+                  '<div class="brick-creator-head">' +
+                    '<div class="brick-creator-title-wrap">' +
+                      '<span class="brick-creator-order">' + escapeHtml(orderLabel) + '</span>' +
+                      '<h3 class="brick-creator-name">' + escapeHtml(creator.name) + '</h3>' +
+                    '</div>' +
+                    '<button type="button" class="card-op-btn" data-edit-creator="' + escapeHtml(creator.id) + '">编辑</button>' +
+                  '</div>' +
+                  (creator.insight ? '<div class="brick-creator-insight">' + escapeHtml(creator.insight) + '</div>' : '') +
+                  (creator.note ? '<div class="brick-creator-note">' + escapeHtml(creator.note) + '</div>' : '') +
+                  '<div class="brick-list">' +
+                    (blocksHtml || '<div style="font-size:12.5px; color:var(--text-muted);">暂未添加积木，点右上角「编辑」补充。</div>') +
+                  '</div>' +
+                '</article>'
+              );
+            }).join('') +
+          '</div>';
+
+        bindBrickWallEvents();
+      }
+
+      function bindBrickWallEvents() {
+        document.querySelectorAll('[data-open-bnote]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const key = btn.getAttribute('data-open-bnote');
+            editingBrickNoteKey = null;
+            openBrickNoteKey = (openBrickNoteKey === key) ? null : key;
+            renderBrickWall();
+            if (openBrickNoteKey) {
+              const parts = key.split('::');
+              const ta = document.getElementById('brickNoteInput_' + parts[1]);
+              if (ta) ta.focus();
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-cancel-bnote]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openBrickNoteKey = null;
+            renderBrickWall();
+          });
+        });
+
+        document.querySelectorAll('[data-submit-bnote]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const key = btn.getAttribute('data-submit-bnote');
+            const parts = key.split('::');
+            const target = findBrickTarget(parts[0], parts[1]);
+            const ta = document.getElementById('brickNoteInput_' + parts[1]);
+            if (!target || !ta) return;
+            const text = ta.value.trim();
+            if (!text) { showToast('先写一条案例或笔记吧'); ta.focus(); return; }
+            const now = Date.now();
+            if (!Array.isArray(target.block.notes)) target.block.notes = [];
+            target.block.notes.push({ id: uid('bnote'), text: text, createdAt: now, updatedAt: now });
+            openBrickNoteKey = null;
+            saveState();
+            renderBrickWall();
+            showToast('已存入积木案例');
+          });
+        });
+
+        document.querySelectorAll('[data-start-edit-bnote]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openBrickNoteKey = null;
+            editingBrickNoteKey = btn.getAttribute('data-start-edit-bnote');
+            renderBrickWall();
+            const ta = document.querySelector('[data-edit-bnote-input="' + editingBrickNoteKey + '"]');
+            if (ta) ta.focus();
+          });
+        });
+
+        document.querySelectorAll('[data-cancel-edit-bnote]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            editingBrickNoteKey = null;
+            renderBrickWall();
+          });
+        });
+
+        document.querySelectorAll('[data-save-edit-bnote]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const key = btn.getAttribute('data-save-edit-bnote');
+            const parts = key.split('::');
+            const target = findBrickTarget(parts[0], parts[1]);
+            const ta = document.querySelector('[data-edit-bnote-input="' + key + '"]');
+            if (!target || !ta) return;
+            const text = ta.value.trim();
+            if (!text) { showToast('内容不能为空'); ta.focus(); return; }
+            const note = (target.block.notes || []).find(function (n) { return n.id === parts[2]; });
+            if (note) {
+              note.text = text;
+              note.updatedAt = Date.now();
+              editingBrickNoteKey = null;
+              saveState();
+              renderBrickWall();
+              showToast('已更新案例');
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-del-bnote]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const key = btn.getAttribute('data-del-bnote');
+            const parts = key.split('::');
+            const target = findBrickTarget(parts[0], parts[1]);
+            if (!target || !Array.isArray(target.block.notes)) return;
+            target.block.notes = target.block.notes.filter(function (n) { return n.id !== parts[2]; });
+            saveState();
+            renderBrickWall();
+            showToast('已移除该条案例');
+          });
+        });
+
+        document.querySelectorAll('[data-apply-brick]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const parts = btn.getAttribute('data-apply-brick').split('::');
+            const target = findBrickTarget(parts[0], parts[1]);
+            if (!target) return;
+            const angleValue = target.block.code + ' ' + target.block.title + ' · ' + target.creator.name;
+            const extrasGrid = document.getElementById('composerExtrasGrid');
+            const toggleBtn = document.getElementById('btnToggleComposerExtras');
+            const angleInput = document.getElementById('wallExtraAngle');
+            const mainInput = document.getElementById('wallQuickInput');
+            if (extrasGrid && !extrasGrid.classList.contains('is-open')) {
+              extrasGrid.classList.add('is-open');
+              if (toggleBtn) toggleBtn.textContent = '－ 收起可选项';
+            }
+            if (angleInput) angleInput.value = angleValue;
+            document.getElementById('wallSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(function () { if (mainInput) mainInput.focus(); }, 260);
+            showToast('已把「' + target.block.code + ' ' + target.block.title + '」带入收录墙切入角度');
+          });
+        });
+
+        document.querySelectorAll('[data-edit-creator]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openBrickCreatorModal(btn.getAttribute('data-edit-creator'));
+          });
+        });
+      }
+
+      function openBrickCreatorModal(creatorId) {
+        pendingDeleteCreatorId = null;
+        if (creatorId === '__NEW__') {
+          editingBrickCreatorId = '__NEW__';
+          draftBrickCreator = {
+            id: uid('creator'),
+            name: '',
+            insight: '',
+            note: '',
+            blocks: [{ id: uid('brick'), code: getNextBrickCode(), title: '', notes: [] }]
+          };
+        } else {
+          const found = (state.brickWall || []).find(function (c) { return c.id === creatorId; });
+          if (!found) return;
+          editingBrickCreatorId = creatorId;
+          draftBrickCreator = JSON.parse(JSON.stringify(found));
+        }
+        renderBrickCreatorModal();
+        document.getElementById('modalBrickCreator').classList.add('open');
+      }
+
+      function renderBrickCreatorModal() {
+        const body = document.getElementById('brickCreatorModalBody');
+        const titleEl = document.getElementById('brickCreatorModalTitle');
+        if (!body || !draftBrickCreator) return;
+
+        const isNew = editingBrickCreatorId === '__NEW__';
+        titleEl.textContent = isNew ? '添加参考博主与积木' : ('编辑 · ' + (draftBrickCreator.name || '参考博主'));
+        const isConfirmDel = !isNew && pendingDeleteCreatorId === editingBrickCreatorId;
+
+        const blocksEditorHtml = draftBrickCreator.blocks.map(function (b, idx) {
+          return (
+            '<div class="brick-edit-row" data-draft-block-idx="' + idx + '">' +
+              '<input type="text" class="input-field tabular" style="padding:7px 9px; font-size:13px; text-align:center;" placeholder="编号" value="' + escapeHtml(b.code) + '" data-draft-bcode="' + idx + '" />' +
+              '<input type="text" class="input-field" style="padding:7px 10px; font-size:13.5px;" placeholder="例如：流程图里的意外转折" value="' + escapeHtml(b.title) + '" data-draft-btitle="' + idx + '" />' +
+              '<button type="button" class="btn-subtle" data-draft-bdel="' + idx + '">删</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        body.innerHTML =
+          '<div class="form-group">' +
+            '<label class="form-label" for="brickCreatorNameInput">参考博主名称</label>' +
+            '<input id="brickCreatorNameInput" type="text" class="input-field" placeholder="例如：Janis Ozolins" value="' + escapeHtml(draftBrickCreator.name) + '" />' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label class="form-label" for="brickCreatorInsightInput">最值得学什么</label>' +
+            '<textarea id="brickCreatorInsightInput" class="textarea-field" style="min-height:68px;" placeholder="一句话写出这位博主最核心的可复用能力…">' + escapeHtml(draftBrickCreator.insight) + '</textarea>' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label class="form-label" for="brickCreatorNoteInput">个人备注<span class="opt">选填，例如与自己风格的契合点</span></label>' +
+            '<input id="brickCreatorNoteInput" type="text" class="input-field" placeholder="例如：这和你喜欢的海明威式白描很契合。" value="' + escapeHtml(draftBrickCreator.note) + '" />' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<div class="form-label"><span>素材积木列表</span><button type="button" class="btn-subtle" id="btnAddDraftBlock">＋ 添加一块积木</button></div>' +
+            '<div id="draftBlocksList">' + blocksEditorHtml + '</div>' +
+          '</div>' +
+          '<div class="divider"></div>' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">' +
+            (!isNew
+              ? '<button type="button" class="btn-danger-text" id="btnDeleteBrickCreator">' + (isConfirmDel ? '确认移除这位博主？' : '移除这位博主') + '</button>'
+              : '<span></span>') +
+            '<div style="display:flex; gap:8px;">' +
+              '<button type="button" class="btn-ghost" data-close-modal="modalBrickCreator">取消</button>' +
+              '<button type="button" class="btn-primary" id="btnSaveBrickCreator">' + (isNew ? '添加到素材积木墙' : '保存修改') + '</button>' +
+            '</div>' +
+          '</div>';
+
+        const nameInp = document.getElementById('brickCreatorNameInput');
+        const insightInp = document.getElementById('brickCreatorInsightInput');
+        const noteInp = document.getElementById('brickCreatorNoteInput');
+        nameInp.addEventListener('input', function () { draftBrickCreator.name = nameInp.value; });
+        insightInp.addEventListener('input', function () { draftBrickCreator.insight = insightInp.value; });
+        noteInp.addEventListener('input', function () { draftBrickCreator.note = noteInp.value; });
+
+        body.querySelectorAll('[data-draft-bcode]').forEach(function (inp) {
+          inp.addEventListener('input', function () {
+            const i = Number(inp.getAttribute('data-draft-bcode'));
+            if (draftBrickCreator.blocks[i]) draftBrickCreator.blocks[i].code = inp.value;
+          });
+        });
+        body.querySelectorAll('[data-draft-btitle]').forEach(function (inp) {
+          inp.addEventListener('input', function () {
+            const i = Number(inp.getAttribute('data-draft-btitle'));
+            if (draftBrickCreator.blocks[i]) draftBrickCreator.blocks[i].title = inp.value;
+          });
+        });
+        body.querySelectorAll('[data-draft-bdel]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const i = Number(btn.getAttribute('data-draft-bdel'));
+            draftBrickCreator.blocks.splice(i, 1);
+            renderBrickCreatorModal();
+          });
+        });
+
+        document.getElementById('btnAddDraftBlock').addEventListener('click', function () {
+          let maxN = parseInt(getNextBrickCode(), 10) - 1;
+          draftBrickCreator.blocks.forEach(function (b) {
+            const n = parseInt(b.code, 10);
+            if (!isNaN(n) && n > maxN) maxN = n;
+          });
+          draftBrickCreator.blocks.push({
+            id: uid('brick'),
+            code: String(maxN + 1).padStart(2, '0'),
+            title: '',
+            notes: []
+          });
+          renderBrickCreatorModal();
+        });
+
+        body.querySelectorAll('[data-close-modal="modalBrickCreator"]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.getElementById('modalBrickCreator').classList.remove('open');
+            editingBrickCreatorId = null;
+            draftBrickCreator = null;
+          });
+        });
+
+        const btnDel = document.getElementById('btnDeleteBrickCreator');
+        if (btnDel) {
+          btnDel.addEventListener('click', function () {
+            if (pendingDeleteCreatorId !== editingBrickCreatorId) {
+              pendingDeleteCreatorId = editingBrickCreatorId;
+              renderBrickCreatorModal();
+              return;
+            }
+            state.brickWall = (state.brickWall || []).filter(function (c) { return c.id !== editingBrickCreatorId; });
+            saveState();
+            document.getElementById('modalBrickCreator').classList.remove('open');
+            editingBrickCreatorId = null;
+            draftBrickCreator = null;
+            pendingDeleteCreatorId = null;
+            renderBrickWall();
+            showToast('已从素材积木墙移除');
+          });
+        }
+
+        document.getElementById('btnSaveBrickCreator').addEventListener('click', function () {
+          const cleanName = (draftBrickCreator.name || '').trim();
+          if (!cleanName) { showToast('请先填写参考博主名称'); nameInp.focus(); return; }
+          const cleanBlocks = (draftBrickCreator.blocks || [])
+            .filter(function (b) { return (b.title || '').trim(); })
+            .map(function (b, idx) {
+              return {
+                id: b.id || uid('brick'),
+                code: (b.code || '').trim() || String(idx + 1).padStart(2, '0'),
+                title: b.title.trim(),
+                notes: Array.isArray(b.notes) ? b.notes : []
+              };
+            });
+          const savedObj = {
+            id: draftBrickCreator.id || uid('creator'),
+            name: cleanName,
+            insight: (draftBrickCreator.insight || '').trim(),
+            note: (draftBrickCreator.note || '').trim(),
+            blocks: cleanBlocks
+          };
+          if (!Array.isArray(state.brickWall)) state.brickWall = [];
+          if (isNew) {
+            state.brickWall.push(savedObj);
+          } else {
+            const idx = state.brickWall.findIndex(function (c) { return c.id === editingBrickCreatorId; });
+            if (idx !== -1) state.brickWall[idx] = savedObj;
+          }
+          saveState();
+          document.getElementById('modalBrickCreator').classList.remove('open');
+          editingBrickCreatorId = null;
+          draftBrickCreator = null;
+          renderBrickWall();
+          showToast(isNew ? '已添加到素材积木墙' : '已保存素材积木修改');
+        });
+      }
+
+      /* =========================================================
          11. 备份导出、兼容 V1/V2/V3/V4 导入与历史资料留档
          ========================================================= */
       function exportBackupJson() {
@@ -3644,7 +4440,7 @@
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
           msgEl.style.color = 'var(--sage)';
-          msgEl.textContent = '已导出备份（含 ' + state.cards.length + ' 条收录卡、' + Object.keys(state.works).length + ' 个精选作品、' + Object.keys(mediaBundle).length + ' 张截图及创作约定）。';
+          msgEl.textContent = '已导出备份（含 ' + state.cards.length + ' 条收录卡、' + Object.keys(state.works).length + ' 个精选作品、' + getTotalBrickBlocks(state.brickWall) + ' 块素材积木、' + Object.keys(mediaBundle).length + ' 张截图及创作约定）。';
         } catch (err) {
           msgEl.style.color = 'var(--danger)';
           msgEl.textContent = '导出失败，请重试。';
@@ -3665,7 +4461,7 @@
           }
           return { ok: false, reason: '该备份不属于「抖音 GPT 创作墙」，已拒绝导入，现有数据未受影响。' };
         }
-        if ([1, 2, 3, 4].indexOf(parsed.schemaVersion) === -1) {
+        if ([1, 2, 3, 4, 5].indexOf(parsed.schemaVersion) === -1) {
           return { ok: false, reason: '不支持的备份版本号，已保留现有数据。' };
         }
         if (!parsed.state || typeof parsed.state !== 'object' || !Array.isArray(parsed.state.cards)) {
@@ -3694,6 +4490,7 @@
         const preview = migrateStateToV4(validated.state);
         const cardCount = preview.cards.length;
         const workCount = Object.keys(preview.works).length;
+        const brickCount = getTotalBrickBlocks(preview.brickWall);
         const shotCount = Object.keys(validated.media).length;
 
         box.innerHTML =
@@ -3702,7 +4499,7 @@
             '<div>' +
               '将恢复：' + cardCount + ' 条收录卡' +
               (workCount > 0 ? ('、' + workCount + ' 个精选作品') : '') +
-              '、' + shotCount + ' 张截图、创作约定与历史资料。<br />' +
+              '、' + brickCount + ' 块素材积木、' + shotCount + ' 张截图、创作约定与历史资料。<br />' +
               '<span style="color:var(--text-alert);">注意：确认后会覆盖当前浏览器中现有的 ' + state.cards.length + ' 条记录。</span>' +
             '</div>' +
             '<div class="action-row" style="margin-top:10px;">' +
@@ -3743,11 +4540,14 @@
           viewingDateKey = getBeijingDateKey();
           openReplyCardId = null;
           editingResponseKey = null;
+          openBrickNoteKey = null;
+          editingBrickNoteKey = null;
           saveState();
           document.getElementById('inputExperience').value = state.experience || '';
           renderCreedStrip();
           renderPicksSection();
           renderWall();
+          renderBrickWall();
           renderLegacyArchiveSection();
 
           document.getElementById('backupConfirmContainer').innerHTML = '';
@@ -3871,6 +4671,7 @@
         renderCreedStrip();
         renderPicksSection();
         renderWall();
+        renderBrickWall();
 
         idbLoadAllImages().then(function () {
           if (editingModalCardId) renderCardEditModal();
@@ -3882,6 +4683,14 @@
             const inp = document.getElementById('wallQuickInput');
             if (inp) inp.focus();
           }, 260);
+        });
+
+        document.getElementById('btnJumpBricks').addEventListener('click', function () {
+          document.getElementById('bricksSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        document.getElementById('btnAddBrickCreator').addEventListener('click', function () {
+          openBrickCreatorModal('__NEW__');
         });
 
         document.getElementById('btnOpenExperience').addEventListener('click', function () {
@@ -3950,6 +4759,7 @@
             if (id === 'modalBackup') pendingImportPayload = null;
             if (id === 'modalCardEdit') editingModalCardId = null;
             if (id === 'modalWorkPolish') polishingWorkId = null;
+            if (id === 'modalBrickCreator') { editingBrickCreatorId = null; draftBrickCreator = null; pendingDeleteCreatorId = null; }
           });
         });
         document.querySelectorAll('.modal-backdrop').forEach(function (bg) {
@@ -3959,6 +4769,7 @@
               if (bg.id === 'modalBackup') pendingImportPayload = null;
               if (bg.id === 'modalCardEdit') editingModalCardId = null;
               if (bg.id === 'modalWorkPolish') polishingWorkId = null;
+              if (bg.id === 'modalBrickCreator') { editingBrickCreatorId = null; draftBrickCreator = null; pendingDeleteCreatorId = null; }
             }
           });
         });
@@ -3970,6 +4781,7 @@
               if (openModal.id === 'modalBackup') pendingImportPayload = null;
               if (openModal.id === 'modalCardEdit') editingModalCardId = null;
               if (openModal.id === 'modalWorkPolish') polishingWorkId = null;
+              if (openModal.id === 'modalBrickCreator') { editingBrickCreatorId = null; draftBrickCreator = null; pendingDeleteCreatorId = null; }
             }
           }
         });
